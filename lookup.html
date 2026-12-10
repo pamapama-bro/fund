@@ -522,7 +522,7 @@ function drawSide() {
   const s = curSite(), on = !!KEYC && !!s;
   const d = new Date(); $('#phD').textContent = `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()} (${'일월화수목금토'[d.getDay()]})`;
   if (!on) { $('#stats').innerHTML = ''; $('#sideBox').innerHTML = KEYC ? '<b>현장 자료가 없습니다</b><br>현장 자료 · 설정에서 불러오세요.' : ''; return; }
-  const withOpt = UNITS.filter(u => u.opts.length || u.optTotal).length;
+  const withOpt = UNITS.filter(u => u.opts.some(o => !/발코니|확장/.test(o[0])) || u.optTotal).length;
   $('#stats').innerHTML =
     `<div class="stc c1"><div><div class="k">전체 세대</div><div class="v">${UNITS.length}<small>세대</small></div><div class="s">${esc(s.name)}</div></div>${ICO.bld}</div>` +
     `<div class="stc c2"><div><div class="k">옵션 선택</div><div class="v">${withOpt}<small>세대</small></div><div class="s">선택한 옵션이 있는 세대</div></div>${ICO.ok}</div>` +
