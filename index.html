@@ -1253,6 +1253,112 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
   .sheet,.docpage{box-shadow:none;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sheet .hand{color:#fff}
 }
+/* ===== 디자인: Storm Gray · Pale Sky · Sun Yellow (+ 오류만 빨강) ===== */
+:root{--navy:#2C3540;--side:#2C3540;--acc:#2C3540;--bg:#DCE7F0;--line:#d3dde7;--ink:#1d242c;--ink2:#5b6672}
+body{background:#DCE7F0!important;color:#1d242c!important}
+.top{background:#2C3540!important;color:#fff!important;box-shadow:none!important}
+.brand .k1{color:#FFD21F!important}.brand h1{color:#fff!important}
+#sTag{background:#FFD21F!important;color:#2C3540!important}
+.top button{background:rgba(255,255,255,.08)!important;color:#ffb4a8!important;border:1px solid rgba(255,255,255,.15)!important;border-radius:12px!important}
+.fsz{color:#aab4bf!important}
+.steps{background:#DCE7F0!important;border:0!important}
+.steps button{background:#fff!important;border:0!important;border-radius:999px!important;color:#5b6672!important;box-shadow:none!important}
+.steps button.on{background:#2C3540!important;color:#fff!important}
+.steps button b{background:#e6edf3!important;color:#5b6672!important}.steps button.on b{background:#FFD21F!important;color:#2C3540!important}
+.steps::after{background:#FFD21F!important;height:4px!important}
+.card{background:#fff!important;border:0!important;border-radius:18px!important;box-shadow:0 2px 0 #c9d6e2!important}
+.card h2{font-weight:900!important;letter-spacing:-.02em}
+.f{border-top:1px solid #edf1f5!important}
+input.tx,.amt input{background:#f4f8fb!important;border:2px solid #dce7f0!important;border-radius:12px!important}
+input:focus{border-color:#2C3540!important;box-shadow:0 0 0 3px #FFD21F88!important}
+.no{background:#2C3540!important;color:#FFD21F!important;border-radius:8px!important}
+.ord{background:#2C3540!important}
+.req{background:#fff3c2!important;color:#8a6a00!important}.req::before{color:#e0a800}
+.opt{background:#edf1f5!important;color:#5b6672!important}
+.chk{background:#fff!important;border:2px solid #dce7f0!important;border-radius:12px!important}
+.chk:has(input:checked){background:#FFF6CC!important;border-color:#FFD21F!important;color:#2C3540!important}
+.chk input{accent-color:#2C3540!important}
+.btn{border-radius:14px!important;background:#e6edf3!important;color:#2C3540!important}
+.btn.pri{background:#FFD21F!important;color:#2C3540!important;font-weight:900!important}
+.sum{background:#2C3540!important;border:0!important;box-shadow:none!important}
+.sum .k{color:#aab4bf!important}.sum .v{color:#fff!important}
+.gap.na{background:rgba(255,255,255,.1)!important;color:#dce7f0!important}.gap.ok{background:#FFD21F!important;color:#2C3540!important}
+.legend{color:#5b6672!important}
+.gbox #gateOk{background:#FFD21F!important;color:#2C3540!important}
+.gap.no{background:rgba(255,120,100,.15)!important;color:#ffb4a8!important;white-space:nowrap}.sum .gap{font-size:14px!important}
+/* ---- 아이콘도 3색으로 ---- */
+.sic svg rect[opacity],.hic svg rect[opacity],.stc svg rect[opacity],.logo rect[opacity]{display:none}
+.sic svg path[fill^="url"],.hic svg path[fill^="url"],.stc svg path[fill^="url"],.logo path[fill^="url"]{display:none}
+.sic svg rect[fill^="url"],.hic svg rect[fill^="url"],.stc svg rect[fill^="url"]{fill:#2C3540!important}
+.sic svg [fill="#fff"],.hic svg [fill="#fff"],.stc svg [fill="#fff"]{fill:#FFD21F!important}
+.sic svg :not([fill="#fff"]):not([fill^="url"]):not([fill="none"]):not(svg),.hic svg :not([fill="#fff"]):not([fill^="url"]):not([fill="none"]):not(svg),.stc svg :not([fill="#fff"]):not([fill^="url"]):not([fill="none"]):not(svg){fill:#2C3540!important}
+.steps button.on .sic svg rect[fill^="url"]{fill:#FFD21F!important}
+.steps button.on .sic svg [fill="#fff"]{fill:#2C3540!important}
+.steps button.on .sic svg :not([fill="#fff"]):not([fill^="url"]):not([fill="none"]):not(svg){fill:#FFD21F!important}
+.logo rect[fill^="url"]{fill:#FFD21F!important}
+.logo rect[fill="#fff"]{fill:#2C3540!important}
+.logo rect[fill="#b9c7ea"],.logo rect[fill="#d5ddf2"]{fill:#FFD21F!important}
+.logo circle{fill:#2C3540!important;stroke:#FFD21F!important}
+.logo path[stroke]{stroke:#FFD21F!important}
+.glogo rect:first-child{fill:#2C3540!important}.glogo circle{fill:#FFD21F!important}.glogo path[stroke]{stroke:#2C3540!important}.glogo rect[fill="#9db4ee"]{fill:#DCE7F0!important}
+.gk{color:#2C3540!important}
+.gt{background:#DCE7F0!important;border-color:#DCE7F0!important;color:#2C3540!important}
+/* ---- 빨강·초록·파랑 없애기 ---- */
+.steps button.done b{background:#FFD21F!important;color:#2C3540!important}
+.steps button.bad b{background:#2C3540!important;color:#FFD21F!important}
+.steps button.on.bad b{background:#FFD21F!important;color:#2C3540!important}
+.err.on{background:#FFF4C2!important;color:#2C3540!important;border-left:4px solid #FFD21F;font-weight:700}
+.err.on::before{content:"! "!important}
+.req{background:#FFD21F!important;color:#2C3540!important}.req::before{color:#2C3540!important}
+.amt .ko,.ko{color:#5b6672!important}
+.top button#resetBtn,.top button{color:#DCE7F0!important}
+.gap.no{background:#FFD21F!important;color:#2C3540!important}
+.uhint.ok,.iss.ok{background:#DCE7F0!important;color:#2C3540!important}
+.uhint.no,.iss.e{background:#FFF4C2!important;color:#2C3540!important}
+.iss button{background:#2C3540!important;color:#FFD21F!important}
+.hint{color:#5b6672!important}
+.lead b,.disc b{color:#2C3540}
+input:focus{border-color:#2C3540!important;box-shadow:0 0 0 3px rgba(255,210,31,.6)!important}
+.dlg .box .btn.pri{background:#FFD21F!important;color:#2C3540!important}
+.dlg .box{border-top:6px solid #FFD21F}
+.f.off .t{color:#8b96a3!important}
+/* 오류만 빨강 */
+.err.on{background:#FDECEC!important;color:#D23A3A!important;border-left:4px solid #D23A3A!important}
+.err.on::before{content:"✕ "!important}
+.iss.e{background:#FDECEC!important;color:#D23A3A!important}
+.iss.e button{background:#D23A3A!important;color:#fff!important}
+.steps button.bad b,.steps button.on.bad b{background:#D23A3A!important;color:#fff!important}
+.gap.no{background:#D23A3A!important;color:#fff!important}
+input.bad,.f.has-e input.bad{border-color:#D23A3A!important;background:#fffafa!important}
+.sum .gap{white-space:normal!important;max-width:150px;font-size:13px!important;line-height:1.25!important}
+.sum-in>.gap{flex:0 1 128px!important;display:block!important;height:auto!important;min-height:0!important;padding:6px 10px!important;text-align:center}
+
+
+/* PC(가로) 화면 */
+.stc.c1 .v,.stc.c2 .v,.stc.c3 .v{color:#2C3540!important}
+.stc.c4 .v{color:#D23A3A!important}.stc.c4.zero .v{color:#2C3540!important}
+.pbar{background:#DCE7F0!important}.pbar i{background:#2C3540!important}.pbar i.ok{background:#FFD21F!important}
+@media (orientation:landscape) and (min-width:900px){
+  .steps{background:transparent!important}
+  .steps::after{display:none!important}
+  .steps button{background:transparent!important;color:#c9d2dc!important}
+  .steps button:hover{background:rgba(255,255,255,.06)!important}
+  .steps button.on{background:#3a4552!important;color:#fff!important}
+  .steps button b{background:#3a4552!important;color:#c9d2dc!important}
+  .steps button.on b{background:#FFD21F!important;color:#2C3540!important}
+  .steps button.done b{background:#FFD21F!important;color:#2C3540!important}
+  .steps button.bad b{background:#D23A3A!important;color:#fff!important}
+  .top .fsz{background:rgba(255,255,255,.06)!important}
+  .top button{color:#e6ecf2!important}
+  .side .gap.no{background:#D23A3A!important;color:#fff!important}
+}
+.sv-wait svg rect{fill:#2C3540!important}.sv-wait svg g{stroke:#FFD21F!important}.sv-wait svg [fill="#fff"]{fill:#FFD21F!important}
+/* 글자 크기 버튼 */
+.fsz{display:inline-flex!important;align-items:center;gap:6px}
+.fsz .fl{font-size:12.5px;color:#aab4bf}
+.fsz button{width:34px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.2)!important;background:rgba(255,255,255,.08)!important;color:#fff!important;font-weight:800;font-size:14px;padding:0!important;line-height:1;cursor:pointer}
+.fsz button small{font-size:11px;margin-left:1px;color:#FFD21F}
+.fsz b{min-width:24px;text-align:center;color:#FFD21F;font-size:14px}
 </style>
 </head>
 <body>
@@ -1277,7 +1383,7 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
   <button type="button" id="logBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>기록 · 엑셀</button>
   <button type="button" id="loadBtn" hidden style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>코드 불러오기</button>
   <button type="button" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>입력 내용 초기화</button>
-  <label class="fsz">글자 크기 <span><input id="fsz" type="number" min="13" max="26" step="1" value="17"> px</span></label>
+  <div class="fsz"><span class="fl">글자 크기</span><button type="button" id="fszDn" aria-label="글자 작게">가<small>−</small></button><input id="fsz" type="hidden" value="17"><b id="fszV">17</b><button type="button" id="fszUp" aria-label="글자 크게">가<small>+</small></button></div>
 </header>
 <nav class="steps" id="steps"></nav>
 
@@ -1304,11 +1410,11 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
     <p class="hint">공급계약서에 적힌 분양가격 총액을 숫자로 적어 주세요.</p>
     <div class="err" data-e="price"></div></div>
   <div class="f"><label class="t">발코니 확장 금액</label>
-    <div class="amt"><input data-a="bal" inputmode="numeric" placeholder="예: 12,000,000"><span class="ko" data-ko="bal"></span></div>
+    <div class="amt"><input data-a="bal" inputmode="numeric" placeholder="예: 9,800,000"><span class="ko" data-ko="bal"></span></div>
     <p class="hint">공급계약서의 발코니 확장 금액을 적어 주세요.</p>
     <div class="err" data-e="bal"></div></div>
   <div class="f"><label class="t">옵션 금액</label>
-    <div class="amt"><input data-a="opt" inputmode="numeric" placeholder="예: 9,500,000"><span class="ko" data-ko="opt"></span></div>
+    <div class="amt"><input data-a="opt" inputmode="numeric" placeholder="예: 50,000,000"><span class="ko" data-ko="opt"></span></div>
     <p class="hint">추가 선택품목 금액을 적어 주세요. 선택한 옵션이 없으면 '옵션 없음'에 체크해 주세요.</p>
     <div class="chks" style="margin-top:8px"><label class="chk"><input type="checkbox" data-c="optNone">옵션 없음</label></div>
     <div class="err" data-e="opt"></div>
@@ -1444,6 +1550,7 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
   <div class="qrbox" id="qrBox" hidden>
     <h3>휴대폰으로 쓰셨나요? 창구에서 인쇄해 드립니다</h3>
     <p class="hint" style="margin:0">'인쇄하러 가기'를 누르면 QR이 뜹니다. 창구 노트북 카메라에 화면을 비추면 적은 내용이 그대로 넘어가 바로 인쇄됩니다. 연락처를 주고받을 필요가 없고, 주민등록번호는 들어 있지 않습니다. 적은 내용은 <b>오늘 밤 12시에 이 휴대폰에서 자동으로 지워집니다.</b></p>
+    <div class="chks okc" style="margin-top:12px"><label class="chk"><input type="checkbox" id="okChk">입력한 내용을 직접 확인했으며 틀린 곳이 없습니다.</label></div>
     <div class="row"><button type="button" class="btn pri big" id="qrBtn">인쇄하러 가기 (QR 보기)</button><button type="button" class="btn" id="wipeBtn">다 끝났어요 · 내 휴대폰에서 지우기</button></div>
   </div>
   <details style="margin-top:12px"><summary class="hint" style="cursor:pointer">QR이 안 될 때 · 상담 코드</summary>
@@ -1486,7 +1593,7 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
 <div class="smx" id="sm" hidden><div class="in">
   <h3>현장 · 입주일 관리</h3>
   <p class="hint" style="margin:0">현장 이름을 적고 <b>QR</b>을 누르면 그 현장의 손님용 '쉽게 쓰기' QR 안내문이 만들어집니다. <b>입주 년·월</b>을 적어 두면 그 QR로 들어온 손님은 입주 시기가 자동으로 들어갑니다(비워 두면 손님이 직접 적음). <b>기본</b>으로 고른 현장은 이 PC에서 새 손님마다 자동으로 들어갑니다.</p>
-  <table><thead><tr><th style="width:48px">기본</th><th style="width:40%">현장 이름</th><th>입주 년</th><th>월</th><th>분양가 엑셀</th><th></th></tr></thead><tbody id="smBody"></tbody></table>
+  <table><thead><tr><th style="width:48px">기본</th><th style="width:40%">현장 이름</th><th>입주 년</th><th>월</th><th title="투기과열지구·조정대상지역이면 체크 (금액 관계없이 제출)">규제지역</th><th>분양가 엑셀</th><th></th></tr></thead><tbody id="smBody"></tbody></table>
   <p class="hint" style="margin:0 0 10px"><b>분양가 엑셀</b>을 올려 두면 창구에서 1단계 동호수를 칠 때 분양가격과 발코니 확장·옵션 금액이 자동으로 들어갑니다. 엑셀은 <b>이 PC에만</b> 저장되고 손님 휴대폰에는 가지 않습니다. 동·호·분양가·옵션(확장) 열이 있으면 됩니다.</p>
   <input type="file" id="xlFile" accept=".xlsx,.xls,.xlsm,.csv" hidden>
   <div class="bt" style="justify-content:space-between"><span style="display:flex;gap:8px"><button type="button" class="btn mini" id="smAdd">+ 현장 추가</button><button type="button" class="btn mini" id="smAll">공용 QR (현장 없음)</button></span><span style="display:flex;gap:8px"><button type="button" class="btn" id="smX">닫기</button><button type="button" class="btn pri" id="smSave">저장</button></span></div>
@@ -1581,6 +1688,7 @@ function check() {
   { const g = String(D.site || '').match(/\d+/g) || []; if (!String(D.site || '').trim()) e(1, 'site', '동호수를 적어 주세요.'); else if (!(g.length >= 2 || (g.length === 1 && g[0].length >= 6))) e(1, 'site', '동과 호수를 모두 적어 주세요. (예: 101동 1203호)'); }
   if (!C.price) e(1, 'price', '분양가격을 적어 주세요.');
   if (!A('bal')) e(1, 'bal', '발코니 확장 금액을 적어 주세요.');
+  if (C.price && A('bal') && C.total < 6e8 && !(D.fixSite && D.fixSite.r)) e(1, 'price', `총 거래금액(분양가+발코니+옵션)이 ${ko(C.total)}으로 6억 원 미만입니다. 이 경우 자금조달계획서 제출 대상이 아니므로 작성하지 않으셔도 됩니다. 금액을 잘못 적었다면 다시 확인해 주세요.`);
   if (!A('opt') && !D.optNone) e(1, 'opt', '옵션 금액을 적거나, 없으면 \'옵션 없음\'을 골라 주세요.');
   else if (C.price < 1e7) e(1, 'price', `분양가격이 ${ko(C.price)}입니다. 금액을 다시 확인해 주세요. (예: 325,000,000)`);
   // 금액 이상 (너무 작음 / 분양가보다 큼 / 자기자금이 총액 초과)
@@ -1780,6 +1888,10 @@ function go(s) {
 }
 document.addEventListener('click', e => { if (!e.target.closest('#gateOk')) return; D.agree = true; if (!D.agreeAt) { const d = new Date(), z = n => String(n).padStart(2, '0'); D.agreeAt = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; } save(); refresh(); scrollTo({ top: 0 }); });
 /* 앞으로 갈 때: 지금 단계에 빨간 곳이 있으면 팝업으로 알리고 못 넘어가게 */
+function verCheck(o) {
+  const v = o && o.__v;
+  if (v && v > APP_VER) setTimeout(() => ask(`이 노트북(PC)의 프로그램이 손님 휴대폰보다 예전 버전입니다.\n(휴대폰 ${v} / 이 PC ${APP_VER})\n\n빨간 오류가 잘못 나오거나 인쇄가 다르게 될 수 있습니다. 바탕화면 '분양업무' 폴더의 새 파일로 바꿔 주세요.`, '확인'), 600);
+}
 async function goChecked(t) {
   if (!D.agree && !(DESK && /[?&]mode=scan/.test(location.search))) { refresh(); return; }
   if (t > STEP && STEP < 6) {
@@ -1835,7 +1947,7 @@ $('#resetBtn').addEventListener('click', async () => {
 });
 /* 홈 · 다음 손님 (창구 PC): 인쇄했으면 바로 지우고 1단계로, 아니면 한 번 묻기 */
 let PRINTED = false;
-const hasData = () => Object.keys(D).some(k => !k.startsWith('_') && !['fixSite', 'mvY', 'mvM', 'noSite', 'agree', 'agreeAt'].includes(k) && D[k] !== '' && D[k] != null && D[k] !== false && D[k] !== 0);
+const hasData = () => Object.keys(D).some(k => !k.startsWith('_') && !['fixSite', 'mvY', 'mvM', 'noSite', 'agree', 'agreeAt', 'confirmAt'].includes(k) && D[k] !== '' && D[k] != null && D[k] !== false && D[k] !== 0);
 async function nextGuest() {
   if (hasData() && !PRINTED && !await ask('아직 인쇄하지 않았습니다.\n적은 내용을 지우고 다음 손님을 받을까요?', '지우고 다음 손님')) return;
   wipeAll(); PRINTED = false; FROMQR = false; $('#nextBox').hidden = true; scrollTo(0, 0); setAdmin(false);
@@ -1849,7 +1961,7 @@ const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/'))
 async function pipe(u8, T) { const st = new Blob([u8]).stream().pipeThrough(new T('deflate-raw')); return new Uint8Array(await new Response(st).arrayBuffer()); }
 async function makeCode() {
   if (!D._rid) { D._rid = Date.now().toString(36).toUpperCase(); save(); }
-  const o = {}; Object.keys(D).forEach(k => { if ((!k.startsWith('_') || k === '_rid') && D[k] !== '' && D[k] !== false && D[k] != null && D[k] !== 0) o[k] = D[k]; });
+  const o = { __v: APP_VER }; Object.keys(D).forEach(k => { if ((!k.startsWith('_') || k === '_rid') && D[k] !== '' && D[k] !== false && D[k] != null && D[k] !== 0) o[k] = D[k]; });
   const raw = new TextEncoder().encode(JSON.stringify(o));
   try { if (window.CompressionStream) return 'FP2.' + b64(await pipe(raw, CompressionStream)); } catch (_) { }
   return 'FP1.' + b64(raw);
@@ -1863,7 +1975,7 @@ async function updCode() { try { $('#codeOut').value = await makeCode(); } catch
 $('#copyBtn').addEventListener('click', async () => { const t = $('#codeOut'); try { await navigator.clipboard.writeText(t.value); $('#copyBtn').textContent = '복사했습니다 ✓'; } catch (_) { t.focus(); t.select(); try { document.execCommand('copy'); $('#copyBtn').textContent = '복사했습니다 ✓'; } catch (__) { $('#copyBtn').textContent = '코드를 길게 눌러 복사하세요'; } } setTimeout(() => $('#copyBtn').textContent = '코드 복사', 2500); });
 $('#loadBtn').addEventListener('click', async () => {
   if (!await ask('손님 휴대폰의 상담 코드를 붙여 넣으세요.\n(손님 휴대폰 QR 화면 아래 \'코드 복사\' → 카톡·문자로 받아서 붙여 넣기)\n코드는 수백 자라 손으로 칠 수 없습니다.\n지금 적힌 내용은 코드 내용으로 바뀝니다.', '불러오기', '<textarea class="code" id="codeIn" style="margin-bottom:14px"></textarea>')) return;
-  try { const o = await readCode($('#codeIn') ? $('#codeIn').value : ''); D = o; for (let i = 1; i < 6; i++) D['_v' + i] = 1; FROMQR = true; fill(); go(6); if (typeof SCAN_MODE !== 'undefined' && SCAN_MODE) renderScan(); }
+  try { const o = await readCode($('#codeIn') ? $('#codeIn').value : ''); verCheck(o); delete o.__v; D = o; for (let i = 1; i < 6; i++) D['_v' + i] = 1; FROMQR = true; fill(); go(6); if (typeof SCAN_MODE !== 'undefined' && SCAN_MODE) renderScan(); }
   catch (e) { await ask('코드를 읽지 못했습니다. 처음부터 끝까지 빠짐없이 복사했는지 확인해 주세요.', '닫기'); }
 });
 /* 완성본 크게 보기 */
@@ -1925,7 +2037,7 @@ addEventListener('afterprint', async () => {
 let FROMQR = false;
 async function makeBin() {
   if (!D._rid) { D._rid = Date.now().toString(36).toUpperCase(); save(); }
-  const o = {}; Object.keys(D).forEach(k => { if ((!k.startsWith('_') || k === '_rid') && D[k] !== '' && D[k] !== false && D[k] != null && D[k] !== 0) o[k] = D[k]; });
+  const o = { __v: APP_VER }; Object.keys(D).forEach(k => { if ((!k.startsWith('_') || k === '_rid') && D[k] !== '' && D[k] !== false && D[k] != null && D[k] !== 0) o[k] = D[k]; });
   const raw = new TextEncoder().encode(JSON.stringify(o));
   let body = raw, z = 0; try { if (window.CompressionStream) { body = await pipe(raw, CompressionStream); z = 1; } } catch (_) { }
   const out = new Uint8Array(body.length + 3); out.set([70, 81, z]); out.set(body, 3); return out;
@@ -1942,6 +2054,10 @@ $('#qrBtn').addEventListener('click', async () => {
   if (!D.agree && !(typeof SCAN_MODE !== 'undefined' && SCAN_MODE)) { refresh(); return; }
   const E = check().L.filter(x => x.lv === 'e');
   if (E.length) { await ask(`빨간색으로 표시된 고칠 곳이 ${E.length}개 있습니다.\n${E.slice(0, 5).map(x => '· ' + x.msg).join('\n')}${E.length > 5 ? '\n외 ' + (E.length - 5) + '개' : ''}\n\n모두 고친 뒤 '인쇄하러 가기'를 눌러 주세요.`, '확인'); return; }
+  if (!(typeof SCAN_MODE !== 'undefined' && SCAN_MODE)) {
+    if (!$('#okChk').checked) { await ask('QR을 만들기 전에 입력한 내용을 한 번 더 확인해 주세요.\n\n확인했으면 \'입력한 내용을 직접 확인했으며 틀린 곳이 없습니다\'에 체크한 뒤 다시 눌러 주세요.', '확인'); $('#okChk').closest('label').scrollIntoView({ block: 'center' }); return; }
+    { const d = new Date(), z = n => String(n).padStart(2, '0'); D.confirmAt = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; save(); }
+  }
   const bin = await makeBin(), str = String.fromCharCode(...bin);
   let q = null;
   for (const lv of (bin.length > 400 ? ['L'] : ['M', 'L'])) { try { q = qrcode(0, lv); q.addData(str, 'Byte'); q.make(); break; } catch (_) { q = null; } }
@@ -1953,6 +2069,8 @@ $('#qrBtn').addEventListener('click', async () => {
   $('#qv').hidden = false; $('#qvCode').hidden = true; $('#qvCopy').textContent = '코드 복사'; try { $('#qvCode').value = await makeCode(); } catch (_) { }
   try { wakeL = await navigator.wakeLock.request('screen'); } catch (_) { }
 });
+/* 최종 확인 뒤에 내용을 고치면 체크를 다시 받음 */
+['input', 'change'].forEach(t => document.addEventListener(t, e => { const el = e.target; if (!el || el.id === 'okChk' || !el.closest('[data-step], .card, main')) return; if (el.closest('#gate, #dlg, .top, .fsz')) return; const c = $('#okChk'); if (c && c.checked) c.checked = false; }, true));
 $('#qvCopy').addEventListener('click', async () => { const t = $('#qvCode'); try { await navigator.clipboard.writeText(t.value); $('#qvCopy').textContent = '복사했습니다 ✓ 직원에게 보내 주세요'; } catch (_) { t.hidden = false; t.focus(); t.select(); try { document.execCommand('copy'); $('#qvCopy').textContent = '복사했습니다 ✓'; } catch (__) { $('#qvCopy').textContent = '아래 코드를 길게 눌러 복사하세요'; } } });
 $('#qvX').addEventListener('click', () => { $('#qv').hidden = true; try { wakeL && wakeL.release(); } catch (_) { } wakeL = null; });
 $('#wipeBtn').addEventListener('click', async () => { if (!await ask('이 휴대폰에 적어 둔 내용을 지금 모두 지울까요?\n(창구에서 인쇄를 마친 뒤에 지우세요)', '지우기')) return; wipeAll(); await ask('지웠습니다. 이 휴대폰에는 아무 내용도 남아 있지 않습니다.', '확인'); });
@@ -1986,7 +2104,7 @@ async function scanStart() {
     const isFQ = r.binaryData[0] === 70 && r.binaryData[1] === 81, isFP = /^FP[12]\./.test(r.data || '');
     if (!isFQ && !isFP) { if (t - warned > 2500) { warned = t; scMsg('자금조달계획서 QR이 아닙니다. 손님 휴대폰에서 \'인쇄하러 가기\'를 눌러 주세요.', true); } return; }
     scBusy = true;
-    try { const o = isFQ ? await readBin(r.binaryData) : await readCode(r.data); $('#scVw').classList.add('ok'); beep(); scStop(); D = o; for (let i = 1; i < 6; i++) D['_v' + i] = 1; FROMQR = true; fill(); go(6); if (SCAN_MODE) renderScan(); }
+    try { const o = isFQ ? await readBin(r.binaryData) : await readCode(r.data); $('#scVw').classList.add('ok'); beep(); scStop(); verCheck(o); delete o.__v; D = o; for (let i = 1; i < 6; i++) D['_v' + i] = 1; FROMQR = true; fill(); go(6); if (SCAN_MODE) renderScan(); }
     catch (_) { scMsg('QR을 다 읽지 못했습니다. 조금 더 가까이, 흔들리지 않게 비춰 주세요.', true); }
     scBusy = false;
   };
@@ -2002,6 +2120,10 @@ addEventListener('resize', setHH); setHH();
 const fz = $('#fsz'); function setFs(v) { v = Math.max(13, Math.min(26, +v || 17)); document.documentElement.style.setProperty('--fs', v + 'px'); try { localStorage.setItem('fundplan.fs', v); } catch (_) { } }
 try { const v = localStorage.getItem('fundplan.fs'); if (v) fz.value = v; } catch (_) { } setFs(fz.value);
 fz.addEventListener('input', () => setFs(fz.value));
+const fzShow = () => { $('#fszV').textContent = fz.value; };
+$('#fszDn').addEventListener('click', () => { fz.value = Math.max(13, (+fz.value || 17) - 1); setFs(fz.value); fzShow(); });
+$('#fszUp').addEventListener('click', () => { fz.value = Math.min(26, (+fz.value || 17) + 1); setFs(fz.value); fzShow(); });
+fzShow();
 /* ---------- 입력 순서 번호 · 필수/선택 표시 ---------- */
 (function markFields() {
   const REQ = ['name', 'phone', 'addr', 'site', 'price', 'bal', 'opt', 'mv'], AUTO = ['xfer'];
@@ -2021,17 +2143,18 @@ fz.addEventListener('input', () => setFs(fz.value));
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
+const APP_VER = '20261210-1805'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
 const fromHex = h => new TextDecoder().decode(Uint8Array.from(h.match(/../g).map(x => parseInt(x, 16))));
-const siteHash = f => 's-' + toHex(JSON.stringify([f.n, +f.y, +f.m]));
-const FIX_HASH = (() => { try { const h = location.hash.replace(/^#/, ''); if (!/^s-([0-9a-f]{2})+$/i.test(h)) return null; const a = JSON.parse(fromHex(h.slice(2))); if (!a[0]) return null; const ok = a[1] >= 2026 && a[2] >= 1 && a[2] <= 12; return { n: String(a[0]).slice(0, 60), y: ok ? +a[1] : 0, m: ok ? +a[2] : 0 }; } catch (_) { return null; } })();
+const siteHash = f => 's-' + toHex(JSON.stringify(f.r ? [f.n, +f.y, +f.m, 1] : [f.n, +f.y, +f.m]));
+const FIX_HASH = (() => { try { const h = location.hash.replace(/^#/, ''); if (!/^s-([0-9a-f]{2})+$/i.test(h)) return null; const a = JSON.parse(fromHex(h.slice(2))); if (!a[0]) return null; const ok = a[1] >= 2026 && a[2] >= 1 && a[2] <= 12; return { n: String(a[0]).slice(0, 60), y: ok ? +a[1] : 0, m: ok ? +a[2] : 0, r: a[3] ? 1 : 0 }; } catch (_) { return null; } })();
 function getSites() { try { return JSON.parse(localStorage.getItem(SKEY) || '[]').filter(x => x && x.n); } catch (_) { return []; } }
 function setSites(a) { try { localStorage.setItem(SKEY, JSON.stringify(a)); } catch (_) { } }
 function applyFix() {
   if (FIX_HASH) D.fixSite = FIX_HASH;
-  else if (DESK && !D.fixSite && !D.noSite) { const dn = getDef(), ds = dn && getSites().find(x => x.n === dn); if (ds) D.fixSite = { n: ds.n, y: ds.y, m: ds.m }; }
+  else if (DESK && !D.fixSite && !D.noSite) { const dn = getDef(), ds = dn && getSites().find(x => x.n === dn); if (ds) D.fixSite = { n: ds.n, y: ds.y, m: ds.m, r: ds.r ? 1 : 0 }; }
   const f = D.fixSite; if (f && f.y) { D.mvY = String(f.y); D.mvM = String(f.m); }
   delete D.co; delete D.share;
 }
@@ -2074,7 +2197,7 @@ $('#dongIn').addEventListener('input', dhInput); $('#hoIn').addEventListener('in
 $('#dongIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#hoIn').focus(); } });
 $('#sitePick').addEventListener('change', e => {
   const s = getSites()[+e.target.value];
-  if (e.target.value === '') { if (D.fixSite && D.fixSite.y) { D.mvY = ''; D.mvM = ''; } delete D.fixSite; D.noSite = 1; } else if (s) { D.fixSite = { n: s.n, y: +s.y || 0, m: +s.m || 0 }; delete D.noSite; } else return;
+  if (e.target.value === '') { if (D.fixSite && D.fixSite.y) { D.mvY = ''; D.mvM = ''; } delete D.fixSite; D.noSite = 1; } else if (s) { D.fixSite = { n: s.n, y: +s.y || 0, m: +s.m || 0, r: s.r ? 1 : 0 }; delete D.noSite; } else return;
   save(); fill(); refresh();
 });
 /* ---------- 현장 분양가 엑셀 (PC 전용, 손님 휴대폰엔 없음) ---------- */
@@ -2209,8 +2332,8 @@ function applyUnit() {
   box.className = 'uhint ok'; box.textContent = `✓ ${r.d}동 ${r.h}호 · 엑셀에서 분양가격 ${comma(r.price)}원${r.bal ? `, 발코니 ${comma(r.bal)}원` : ''}${r.opt ? `, 옵션 ${comma(r.opt)}원` : ', 옵션 없음'}을 넣었습니다.`;
 }
 /* 관리 창 (창구 PC) */
-function smRow(x = {}) { return `<tr><td style="text-align:center"><input type="radio" name="smDef" class="def" data-f="d"${x.n && x.n === getDef() ? ' checked' : ''}></td><td><input data-f="n" value="${esc(x.n || '')}" placeholder="예: 화성동탄 A-1블록"></td><td><input data-f="y" inputmode="numeric" maxlength="4" value="${esc(x.y || '')}" placeholder="2029"></td><td><input data-f="m" inputmode="numeric" maxlength="2" value="${esc(x.m || '')}" placeholder="10"></td><td style="white-space:nowrap"><button type="button" class="btn mini" data-xl>${unitInfo(x.n)}</button></td><td style="white-space:nowrap"><button type="button" class="btn mini" data-qr>QR</button> <button type="button" class="btn mini" data-del>삭제</button></td></tr>`; }
-function smRead() { return $$('#smBody tr').map(tr => { const g = k => tr.querySelector(`[data-f="${k}"]`).value.trim(); return { n: g('n'), y: parseInt(g('y')) || 0, m: parseInt(g('m')) || 0, d: tr.querySelector('[data-f="d"]').checked }; }).filter(x => x.n); }
+function smRow(x = {}) { return `<tr><td style="text-align:center"><input type="radio" name="smDef" class="def" data-f="d"${x.n && x.n === getDef() ? ' checked' : ''}></td><td><input data-f="n" value="${esc(x.n || '')}" placeholder="예: 화성동탄 A-1블록"></td><td><input data-f="y" inputmode="numeric" maxlength="4" value="${esc(x.y || '')}" placeholder="2029"></td><td><input data-f="m" inputmode="numeric" maxlength="2" value="${esc(x.m || '')}" placeholder="10"></td><td style="text-align:center"><input type="checkbox" data-f="r"${x.r ? ' checked' : ''}></td><td style="white-space:nowrap"><button type="button" class="btn mini" data-xl>${unitInfo(x.n)}</button></td><td style="white-space:nowrap"><button type="button" class="btn mini" data-qr>QR</button> <button type="button" class="btn mini" data-del>삭제</button></td></tr>`; }
+function smRead() { return $$('#smBody tr').map(tr => { const g = k => tr.querySelector(`[data-f="${k}"]`).value.trim(); return { n: g('n'), y: parseInt(g('y')) || 0, m: parseInt(g('m')) || 0, r: tr.querySelector('[data-f="r"]').checked ? 1 : 0, d: tr.querySelector('[data-f="d"]').checked }; }).filter(x => x.n); }
 function smBad(a) { return a.find(x => (x.y || x.m) && (!(x.y >= 2026 && x.y <= 2045) || !(x.m >= 1 && x.m <= 12))); }
 function getDef() { try { return localStorage.getItem('fundplan.defSite') || ''; } catch (_) { return ''; } }
 function setDef(n) { try { n ? localStorage.setItem('fundplan.defSite', n) : localStorage.removeItem('fundplan.defSite'); } catch (_) { } }
@@ -2220,9 +2343,9 @@ $('#smX').addEventListener('click', () => { $('#sm').hidden = true; });
 $('#smSave').addEventListener('click', async () => {
   const a = smRead(), bad = smBad(a); if (bad) { await ask(`'${bad.n}' 현장의 입주 년·월을 바르게 적어 주세요. (예: 2029년 10월)\n입주일을 정하지 않으려면 년·월을 모두 비워 두세요.`, '닫기'); return; }
   const def = a.find(x => x.d); setDef(def ? def.n : '');
-  setSites(a.map(({ n, y, m }) => ({ n, y, m })));
-  if (!FIX_HASH && def) { const cur = D.fixSite && D.fixSite.n; if (!cur || cur !== def.n) { D.fixSite = { n: def.n, y: def.y, m: def.m }; delete D.noSite; } }
-  else if (!FIX_HASH && D.fixSite) { const s2 = a.find(x => x.n === D.fixSite.n); if (s2) D.fixSite = { n: s2.n, y: s2.y, m: s2.m }; }
+  setSites(a.map(({ n, y, m, r }) => ({ n, y, m, r })));
+  if (!FIX_HASH && def) { const cur = D.fixSite && D.fixSite.n; if (!cur || cur !== def.n) { D.fixSite = { n: def.n, y: def.y, m: def.m, r: def.r }; delete D.noSite; } }
+  else if (!FIX_HASH && D.fixSite) { const s2 = a.find(x => x.n === D.fixSite.n); if (s2) D.fixSite = { n: s2.n, y: s2.y, m: s2.m, r: s2.r }; }
   $('#sm').hidden = true; save(); fill(); refresh();
 });
 $('#smAll').addEventListener('click', () => showSiteQR(null));
@@ -2262,7 +2385,7 @@ $('#xlFile').addEventListener('change', async e => {
 $('#smBody').addEventListener('click', async e => {
   const tr = e.target.closest('tr'); if (!tr) return;
   if (e.target.matches('[data-qr]')) {
-    const g = k => tr.querySelector(`[data-f="${k}"]`).value.trim(), f = { n: g('n'), y: parseInt(g('y')), m: parseInt(g('m')) };
+    const g = k => tr.querySelector(`[data-f="${k}"]`).value.trim(), f = { n: g('n'), y: parseInt(g('y')), m: parseInt(g('m')), r: tr.querySelector('[data-f="r"]').checked ? 1 : 0 };
     if (!f.n) { await ask('현장 이름을 먼저 적어 주세요.', '닫기'); return; }
     if ((f.y || f.m) && smBad([{ ...f, y: f.y || 0, m: f.m || 0 }])) { await ask('입주 년·월을 바르게 적어 주세요. 정하지 않으려면 둘 다 비워 두세요.', '닫기'); return; }
     f.y = f.y || 0; f.m = f.m || 0;
@@ -2331,7 +2454,7 @@ function logRow() {
   const C = calc(), E = check().L.filter(x => x.lv === 'e').length, n = v => v || 0, d = new Date();
   const ts = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   return [
-    ['기록번호', D._rid], ['저장일시', ts], ['구분', (typeof SCAN_MODE !== 'undefined' && SCAN_MODE) ? '휴대폰(QR)' : (FROMQR ? '휴대폰(QR·코드)' : 'PC 작성')], ['책임 안내 동의', D.agree ? '동의' : ''], ['동의 일시', D.agreeAt || ''],
+    ['기록번호', D._rid], ['저장일시', ts], ['구분', (typeof SCAN_MODE !== 'undefined' && SCAN_MODE) ? '휴대폰(QR)' : (FROMQR ? '휴대폰(QR·코드)' : 'PC 작성')], ['책임 안내 동의', D.agree ? '동의' : ''], ['동의 일시', D.agreeAt || ''], ['최종 확인', D.confirmAt ? '확인' : ''], ['최종 확인 일시', D.confirmAt || ''],
     ['현장', D.fixSite ? D.fixSite.n : ''], ['동호수', D.site || ''], ['성명', D.name || ''], ['휴대폰', fmtPhone(D.phone)], ['주소', D.addr || ''],
     ['분양가격', n(A('price'))], ['발코니 확장 금액', n(A('bal'))], ['옵션(추가품목) 금액', n(A('opt'))], ['옵션 없음', YN(D.optNone)], ['총 거래금액', n(C.total)],
     ['② 금융기관 예금액', n(A('dep'))], ['② 해외송금', YN(D.depOvOn)], ['② 해외 금융기관명', D.depOvOn ? D.depOvBank || '' : ''], ['② 해외송금액', D.depOvOn ? n(A('depOv')) : 0],

@@ -63,6 +63,7 @@ main{flex:1;padding:14px 14px 30px}
 .won{font-size:.8em;font-weight:600;opacity:.8;margin-left:2px}
 .kor{display:block;font-size:12px;font-weight:500;color:var(--ink3)}
 .tot .kor{color:rgba(255,255,255,.7)}
+.six{display:flex;flex-direction:column;gap:2px;padding:12px 18px;background:#eef1f5;color:#2C3540}.six b{font-size:17px}.six span{font-size:14px}.six small{display:block;font-size:12px;opacity:.75}.six.on{background:#FFD21F}
 .note{margin:10px 2px 0;font-size:13px;color:var(--org);background:var(--orgbg);border-radius:10px;padding:8px 12px}
 .acts{display:flex;gap:8px;margin-top:12px}
 .btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px}
@@ -569,7 +570,11 @@ function detail(u) {
   else h += `<div class="rw"><span class="l">선택한 옵션 없음</span><span class="v">0<span class="won">원</span></span></div>`;
   h += `</div>`;
   if (u.show.length) h += `<div class="sec">기타</div><div class="rows">` + u.show.map(s => `<div class="rw sub"><span class="l">${esc(s[0])}</span><span class="v">${esc(typeof s[1] === 'number' ? fmt(s[1]) : s[1])}</span></div>`).join('') + `</div>`;
-  h += `<div class="tot"><span class="l">분양가 + 옵션</span><span class="v">${money(total)}</span></div></div>`;
+  h += `<div class="tot"><span class="l">합계<small style="display:block;font-size:12px;font-weight:500;opacity:.75;margin-top:2px">주택가격 + 발코니 + 추가품목</small></span><span class="v">${money(total)}</span></div>`;
+  if (u.price != null) h += total >= 6e8
+    ? `<div class="six on"><b>✓ 6억 원 이상</b><span>자금조달계획서 작성 대상입니다</span></div>`
+    : `<div class="six"><b>6억 원 미만</b><span>자금조달계획서 작성 대상이 아닙니다 <small>(규제지역 현장은 금액과 상관없이 작성)</small></span></div>`;
+  h += `</div>`;
   if (u.opts.length && u.optTotal != null && Math.round(u.optTotal) !== Math.round(optSum)) h += `<div class="note">엑셀의 '옵션 합계'(${fmt(u.optTotal)}원)와 항목을 더한 값(${fmt(optSum)}원)이 다릅니다. 엑셀을 확인해 주세요.</div>`;
   if (u.price == null) h += `<div class="note">이 세대의 분양가 칸이 비어 있습니다.</div>`;
   return h;
