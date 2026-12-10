@@ -1252,7 +1252,7 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
   <button type="button" id="backScan" class="home" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-5-5 5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>다 고쳤어요 · 완성본으로</button>
   <button type="button" id="logBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>기록 · 엑셀</button>
   <button type="button" id="loadBtn" class="adm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>코드 불러오기</button>
-  <button type="button" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>내용 전체 삭제</button>
+  <button type="button" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>입력 내용 초기화</button>
   <label class="fsz">글자 크기 <span><input id="fsz" type="number" min="13" max="26" step="1" value="17"> px</span></label>
 </header>
 <nav class="steps" id="steps"></nav>
@@ -1743,8 +1743,8 @@ function ask(msg, ok = '확인', extra = '') {
   });
 }
 $('#resetBtn').addEventListener('click', async () => {
-  if (!await ask(DESK ? '적은 내용을 모두 지울까요?\n지운 내용은 되돌릴 수 없습니다.' : '이 휴대폰에 적은 내용을 모두 지울까요?\n지운 내용은 되돌릴 수 없습니다.', '전체 삭제')) return;
-  wipeAll(); PRINTED = false; await ask('모두 지웠습니다.', '확인');
+  if (!await ask(DESK ? '입력한 내용을 초기화합니다.\n처음 빈 화면으로 돌아가며, 되돌릴 수 없습니다.' : '이 휴대폰에 입력한 내용을 초기화합니다.\n처음 빈 화면으로 돌아가며, 되돌릴 수 없습니다.', '초기화')) return;
+  wipeAll(); PRINTED = false; await ask('입력한 내용을 초기화했습니다.', '확인');
 });
 /* 홈 · 다음 손님 (창구 PC): 인쇄했으면 바로 지우고 1단계로, 아니면 한 번 묻기 */
 let PRINTED = false;
@@ -2284,7 +2284,7 @@ const AKEY = 'fundplan.admin';
 let ADMIN = false;
 async function sha(t) { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))), b => b.toString(16).padStart(2, '0')).join(''); }
 function getAdm() { try { return JSON.parse(localStorage.getItem(AKEY) || 'null'); } catch (_) { return null; } }
-function setAdmin(on) { ADMIN = !!on; $$('.adm').forEach(b => b.hidden = !ADMIN); $('#admBtn').classList.toggle('on', ADMIN); $('#admT').textContent = ADMIN ? '관리자 잠그기' : '관리자'; if (!ADMIN) { $('#sm').hidden = true; $('#sq').hidden = true; } }
+function setAdmin(on) { ADMIN = !!on; $$('.adm').forEach(b => b.hidden = !ADMIN); $('#logBtn').hidden = !(DESK && !FRAMED) || !(ADMIN || SCAN_MODE); $('#admBtn').classList.toggle('on', ADMIN); $('#admT').textContent = ADMIN ? '관리자 잠그기' : '관리자'; if (!ADMIN) { $('#sm').hidden = true; $('#sq').hidden = true; } }
 async function adminLogin() {
   if (ADMIN) { setAdmin(false); return; }
   const a = getAdm();
@@ -2310,7 +2310,7 @@ document.addEventListener('click', async e => {
   if (!FIX_HASH) { delete D.fixSite; } fill(); refresh(); adminLogin();
 });
 $('#admBtn').addEventListener('click', adminLogin);
-if (DESK && !FRAMED) { $('#homeBtn').hidden = false; $('#admBtn').hidden = false; $('#logBtn').hidden = false; setAdmin(false); $('.brand').style.cursor = 'pointer'; $('.brand').addEventListener('click', nextGuest); }
+if (DESK && !FRAMED) { $('#homeBtn').hidden = false; $('#admBtn').hidden = false; setAdmin(false); $('.brand').style.cursor = 'pointer'; $('.brand').addEventListener('click', nextGuest); }
 /* QR 인식 인쇄 전용 모드 (?mode=scan): 켜면 바로 카메라, 인쇄·지우기 뒤 다음 손님 대기 */
 function renderScan() {
   const v = $('#scanView'), has = hasData(); v.hidden = false;
