@@ -38,6 +38,7 @@ button,input,select{font:inherit;color:inherit}
 .f{padding:14px 0;border-top:1px solid #eef0f4}
 .f:first-of-type{border-top:0}
 .f>label.t,.f>.t{display:block;font-weight:600;margin-bottom:6px}
+.f>.t small.hint{font-weight:500;margin-left:4px;font-size:.85em}
 .no{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;background:#eef1f7;color:var(--navy);font-size:13px;font-weight:800;margin-right:6px;padding:0 5px}
 .hint{font-size:14px;color:var(--ink2);margin:4px 0 0}
 .amt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -215,6 +216,7 @@ body.scanmode .top .grp.g1{margin-top:0}
 .legend{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink2);margin:-6px 0 10px}
 .legend .req,.legend .opt{margin-left:0}
 /* 기록 엑셀 */
+.rcbox{font:800 24px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-align:center;background:#f1f4fb;border:2px dashed #9fb1d8;border-radius:12px;padding:14px 8px;margin:0 0 12px;color:#16244a;user-select:all}
 .logbox{font-size:15px;line-height:1.6}
 .logbox .num{font-size:28px;font-weight:800;color:var(--navy)}
 #printBtn.blocked{background:#f3d6d6;color:#a12b2b;cursor:not-allowed}
@@ -1277,74 +1279,74 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
     <div class="uhint" id="unitHint" hidden></div><div class="err" data-e="site"></div></div>
   <div class="f"><label class="t">분양가격 (공급가격)</label>
     <div class="amt"><input data-a="price" inputmode="numeric" placeholder="예: 3억 2500만"><span class="ko" data-ko="price"></span></div>
-    <p class="hint">공급계약서에 적힌 분양가격 총액입니다. "3억 2500만"처럼 한글 단위로 써도 됩니다.</p>
+    <p class="hint">공급계약서에 적힌 분양가격 총액입니다. "3억 2500만"처럼 한글 단위로 적으셔도 됩니다.</p>
     <div class="err" data-e="price"></div></div>
   <div class="f"><label class="t">발코니 확장 · 추가 선택품목 금액 <small class="hint">(옵션이 없으면 '옵션 없음'에 체크)</small></label>
     <div class="amt"><input data-a="opt" inputmode="numeric" placeholder="예: 950만"><span class="ko" data-ko="opt"></span></div>
     <div class="chks" style="margin-top:8px"><label class="chk"><input type="checkbox" data-c="optNone">옵션 없음</label></div>
     <div class="err" data-e="opt"></div>
-    <p class="hint">거래금액에 옵션을 포함할지는 현장 안내에 따릅니다. 잘 모르시면 직원에게 물어보세요.</p></div>
+    <p class="hint">옵션 금액의 거래금액 포함 여부는 현장 안내에 따릅니다. 궁금하신 점은 직원에게 문의해 주세요.</p></div>
 
   <div class="nav"><span></span><span class="navr"><button type="button" class="btn tolast" data-go="6" hidden>확인 화면으로 ⏭</button><button type="button" class="btn pri" data-go="2">다음 →</button></span></div>
 </section>
 
 <!-- 2. 자기자금 -->
 <section class="step card" data-s="2">
-  <h2>2. 자기자금 <small>(가진 돈 · 가지고 있거나 받은 돈)</small></h2>
-  <p class="lead">빌린 돈이 아니라 원래 가지고 있거나 받은 돈입니다. 해당하는 것만 적고, 나머지는 비워 두세요. <b>같은 돈을 두 번 적지 마세요.</b></p>
-  <div class="f"><span class="t"><span class="no">②</span>은행 예금·적금</span>
+  <h2>2. 자기자금 <small>(본인 보유 자금 · 증여·상속받은 자금)</small></h2>
+  <p class="lead">차입금이 아닌, 본인이 보유하고 있거나 증여·상속받은 자금입니다. 해당하는 항목만 적고 나머지는 비워 두세요. <b>같은 자금을 중복해서 적지 않도록 해 주세요.</b></p>
+  <div class="f"><span class="t"><span class="no">②</span>금융기관 예금액 <small class="hint">(예금·적금)</small></span>
     <div class="amt"><input data-a="dep" inputmode="numeric"><span class="ko" data-ko="dep"></span></div>
-    <p class="hint">본인 명의 통장에 있는 돈입니다. 청약통장도 여기에 포함합니다.</p>
-    <label class="chk" style="margin-top:8px"><input type="checkbox" data-c="depOvOn">해외 계좌의 돈을 국내로 보낸 경우</label>
-    <div class="sub-box" data-show="depOvOn"><div class="row"><span class="l">해외 금융기관 이름</span><input class="tx" data-k="depOvBank"></div><div class="row"><span class="l">그중 해외에서 보낸 금액</span><div class="amt"><input data-a="depOv" inputmode="numeric"><span class="ko" data-ko="depOv"></span></div></div></div>
+    <p class="hint">본인 명의 예금·적금 잔액입니다. 주택청약종합저축도 여기에 포함합니다.</p>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" data-c="depOvOn">해외 금융기관에서 국내로 송금한 경우</label>
+    <div class="sub-box" data-show="depOvOn"><div class="row"><span class="l">해외 금융기관 이름</span><input class="tx" data-k="depOvBank"></div><div class="row"><span class="l">그중 해외에서 송금한 금액</span><div class="amt"><input data-a="depOv" inputmode="numeric"><span class="ko" data-ko="depOv"></span></div></div></div>
     <div class="err" data-e="dep"></div></div>
-  <div class="f"><span class="t"><span class="no">③</span>주식·채권·가상화폐 판 돈</span>
+  <div class="f"><span class="t"><span class="no">③</span>주식·채권·가상화폐 매각대금</span>
     <div class="amt"><input data-a="stk" inputmode="numeric"><span class="ko" data-ko="stk"></span></div>
     <div class="chks" style="margin-top:8px"><label class="chk"><input type="checkbox" data-c="stkS">주식·채권</label><label class="chk"><input type="checkbox" data-c="stkC">가상화폐(코인)</label></div>
     <div class="err" data-e="stk"></div></div>
-  <div class="f"><span class="t"><span class="no">④</span>증여·상속 (부모님 등에게 <b>받은</b> 돈)</span>
+  <div class="f"><span class="t"><span class="no">④</span>증여·상속 <small class="hint">(가족 등에게 받은 자금)</small></span>
     <div class="sub-box">
       <div class="row"><span class="l">증여받은 금액</span><div class="amt"><input data-a="gift" inputmode="numeric"><span class="ko" data-ko="gift"></span></div></div>
-      <div class="row" data-show="gift>0"><span class="l">증여세 신고</span><label class="chk"><input type="radio" name="giftTax" data-r="giftTax" value="y">신고함</label><label class="chk"><input type="radio" name="giftTax" data-r="giftTax" value="n">아직 안 함</label></div>
+      <div class="row" data-show="gift>0"><span class="l">증여세 신고</span><label class="chk"><input type="radio" name="giftTax" data-r="giftTax" value="y">신고</label><label class="chk"><input type="radio" name="giftTax" data-r="giftTax" value="n">미신고</label></div>
       <div class="row"><span class="l">상속받은 금액</span><div class="amt"><input data-a="inh" inputmode="numeric"><span class="ko" data-ko="inh"></span></div></div>
-      <div class="row" data-show="inh>0"><span class="l">상속세 신고</span><label class="chk"><input type="radio" name="inhTax" data-r="inhTax" value="y">신고함</label><label class="chk"><input type="radio" name="inhTax" data-r="inhTax" value="n">아직 안 함</label></div>
-      <div class="row" data-show="g4>0"><span class="l">준 사람과의 관계</span><label class="chk"><input type="checkbox" data-c="r4Sp">배우자</label><label class="chk"><input type="checkbox" data-c="r4Li">부모·자녀 등 직계</label><label class="chk"><input type="checkbox" data-c="r4Ot">그 밖의 관계</label></div>
+      <div class="row" data-show="inh>0"><span class="l">상속세 신고</span><label class="chk"><input type="radio" name="inhTax" data-r="inhTax" value="y">신고</label><label class="chk"><input type="radio" name="inhTax" data-r="inhTax" value="n">미신고</label></div>
+      <div class="row" data-show="g4>0"><span class="l">증여·상속한 분과의 관계</span><label class="chk"><input type="checkbox" data-c="r4Sp">배우자</label><label class="chk"><input type="checkbox" data-c="r4Li">부모·자녀 등 직계</label><label class="chk"><input type="checkbox" data-c="r4Ot">그 밖의 관계</label></div>
       <div class="row" data-show="r4Li|r4Ot"><span class="l">관계 (예: 부, 모, 조부)</span><input class="tx" data-k="r4Rel"></div>
     </div>
     <div class="err" data-e="g4"></div><div class="warn" data-w="g4"></div></div>
   <div class="f"><span class="t"><span class="no">⑤</span>현금 등 그 밖의 자금</span>
     <div class="amt"><input data-a="etc" inputmode="numeric"><span class="ko" data-ko="etc"></span></div>
-    <p class="hint">집에 있는 현금, 외화, 그 밖의 자산입니다.</p>
+    <p class="hint">보유 현금, 외화, 그 밖의 자산(예금 외 금융상품 등)입니다.</p>
     <div class="chks" style="margin-top:8px"><label class="chk"><input type="checkbox" data-c="etcCash">보유 현금</label><label class="chk"><input type="checkbox" data-c="etcAsset">그 밖의 자산</label><label class="chk"><input type="checkbox" data-c="fxOn">외화</label></div>
     <div class="sub-box" data-show="etcAsset|fxOn">
       <div class="row" data-show="etcAsset"><span class="l">자산 종류</span><input class="tx" data-k="etcKind" placeholder="예: 보험 해지환급금"></div>
       <div class="row" data-show="fxOn"><span class="l">외화 금액 (원화로)</span><div class="amt"><input data-a="fx" inputmode="numeric"><span class="ko" data-ko="fx"></span></div></div>
-      <div class="row" data-show="fxOn"><span class="l">외화 반입 신고</span><label class="chk"><input type="radio" name="fxRep" data-r="fxRep" value="y">신고함</label><label class="chk"><input type="radio" name="fxRep" data-r="fxRep" value="n">안 함</label></div>
+      <div class="row" data-show="fxOn"><span class="l">외화 반입 신고</span><label class="chk"><input type="radio" name="fxRep" data-r="fxRep" value="y">신고</label><label class="chk"><input type="radio" name="fxRep" data-r="fxRep" value="n">미신고</label></div>
     </div>
     <div class="err" data-e="etc"></div><div class="warn" data-w="etc"></div></div>
-  <div class="f"><span class="t"><span class="no">⑥</span>부동산 판 돈 등</span>
+  <div class="f"><span class="t"><span class="no">⑥</span>부동산 처분대금 등 <small class="hint">(주택·토지 매각, 보증금 회수 등)</small></span>
     <div class="amt"><input data-a="re" inputmode="numeric"><span class="ko" data-ko="re"></span></div>
-    <div class="chks" style="margin-top:8px"><label class="chk"><input type="checkbox" data-c="reH">집·땅 판 돈</label><label class="chk"><input type="checkbox" data-c="reD">돌려받을 전세·월세 보증금</label><label class="chk"><input type="checkbox" data-c="reE">기타</label></div>
+    <div class="chks" style="margin-top:8px"><label class="chk"><input type="checkbox" data-c="reH">주택·토지 매각대금</label><label class="chk"><input type="checkbox" data-c="reD">임대보증금 회수(취득주택 외)</label><label class="chk"><input type="checkbox" data-c="reE">기타</label></div>
     <div class="sub-box" data-show="reE"><div class="row"><span class="l">기타 종류</span><input class="tx" data-k="reKind"></div></div>
-    <p class="hint">지금 사는 집 전세보증금을 돌려받아 내는 경우도 여기에 적습니다.</p>
+    <p class="hint">현재 거주 중인 주택의 전세보증금을 돌려받아 납부하는 경우도 여기에 적습니다.</p>
     <div class="err" data-e="re"></div><div class="warn" data-w="re"></div></div>
   <div class="nav"><button type="button" class="btn" data-go="1">← 이전</button><span class="navr"><button type="button" class="btn tolast" data-go="6" hidden>확인 화면으로 ⏭</button><button type="button" class="btn pri" data-go="3">다음 →</button></span></div>
 </section>
 
 <!-- 3. 차입금 -->
 <section class="step card" data-s="3">
-  <h2>3. 차입금 <small>(빌린 돈 · 대출 등)</small></h2>
-  <p class="lead">대출받을 돈이나 남에게 빌리는 돈입니다. <b>아직 대출을 안 받았어도 받을 예정 금액</b>을 적습니다.</p>
+  <h2>3. 차입금 <small>(금융기관 대출 · 빌린 자금)</small></h2>
+  <p class="lead">금융기관 대출이나 다른 분께 빌리는 자금입니다. <b>아직 대출 실행 전이라도 받을 예정인 금액</b>을 적습니다.</p>
   <div class="f"><span class="t"><span class="no">⑧</span>금융기관 대출</span>
-    <p class="hint" style="margin-top:0">중도금 집단대출·잔금대출을 어느 칸에 적을지는 현장 직원 안내를 따르세요. 대출마다 은행 이름을 꼭 적어야 합니다.</p>
+    <p class="hint" style="margin-top:0">중도금 집단대출·잔금대출을 적을 항목은 현장 직원 안내에 따라 주세요. 대출마다 금융기관명을 꼭 적어야 합니다.</p>
     <div class="sub-box">
       <div class="row"><span class="l">주택담보대출</span><div class="amt"><input data-a="lnM" inputmode="numeric"><span class="ko" data-ko="lnM"></span></div></div>
-      <div class="row" data-show="lnM>0"><span class="l">└ 은행 이름</span><input class="tx" data-k="lnMB" placeholder="예: 국민은행"></div>
-      <div class="row" data-show="lnM>0"><span class="l">└ 지금 가진 집</span><label class="chk"><input type="radio" name="own" data-r="own" value="no">없음</label><label class="chk"><input type="radio" name="own" data-r="own" value="yes">있음</label><span data-show="own=yes"><input class="tx" data-k="ownN" inputmode="numeric" style="width:70px;text-align:right"> 채</span></div>
+      <div class="row" data-show="lnM>0"><span class="l">└ 금융기관명</span><input class="tx" data-k="lnMB" placeholder="예: 국민은행"></div>
+      <div class="row" data-show="lnM>0"><span class="l">└ 기존 주택 보유 여부</span><label class="chk"><input type="radio" name="own" data-r="own" value="no">없음</label><label class="chk"><input type="radio" name="own" data-r="own" value="yes">있음</label><span data-show="own=yes"><input class="tx" data-k="ownN" inputmode="numeric" style="width:70px;text-align:right"> 채</span></div>
       <div class="row"><span class="l">신용대출</span><div class="amt"><input data-a="lnC" inputmode="numeric"><span class="ko" data-ko="lnC"></span></div></div>
-      <div class="row" data-show="lnC>0"><span class="l">└ 은행 이름</span><input class="tx" data-k="lnCB"></div>
+      <div class="row" data-show="lnC>0"><span class="l">└ 금융기관명</span><input class="tx" data-k="lnCB"></div>
       <div class="row"><span class="l">사업자대출</span><div class="amt"><input data-a="lnB" inputmode="numeric"><span class="ko" data-ko="lnB"></span></div></div>
-      <div class="row" data-show="lnB>0"><span class="l">└ 은행 이름</span><input class="tx" data-k="lnBB"></div>
+      <div class="row" data-show="lnB>0"><span class="l">└ 금융기관명</span><input class="tx" data-k="lnBB"></div>
       <div class="row"><span class="l">해외 금융기관 대출</span><div class="amt"><input data-a="lnO" inputmode="numeric"><span class="ko" data-ko="lnO"></span></div></div>
       <div class="row" data-show="lnO>0"><span class="l">└ 금융기관 이름</span><input class="tx" data-k="lnOB"></div>
       <div class="row"><span class="l">그 밖의 대출</span><div class="amt"><input data-a="lnE" inputmode="numeric"><span class="ko" data-ko="lnE"></span></div></div>
@@ -1352,18 +1354,18 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
       <div class="row"><span class="l"><b>대출 합계</b></span><b data-out="g8"></b></div>
     </div>
     <div class="err" data-e="g8"></div><div class="warn" data-w="g8"></div></div>
-  <div class="f"><span class="t"><span class="no">⑨</span>이 집을 세놓고 받는 보증금</span>
+  <div class="f"><span class="t"><span class="no">⑨</span>취득주택의 임대보증금 <small class="hint">(이 집을 세놓고 받는 보증금)</small></span>
     <div class="amt"><input data-a="rent" inputmode="numeric"><span class="ko" data-ko="rent"></span></div>
-    <p class="hint">새로 사는 이 집에 세입자를 들여 받는 보증금입니다. 대부분은 0원입니다.</p>
+    <p class="hint">취득하는 이 주택에 임차인을 들여 받는 보증금입니다. 대부분 해당하지 않습니다.</p>
     <div class="warn" data-w="rent"></div></div>
   <div class="f"><span class="t"><span class="no">⑩</span>회사 지원금 · 사채</span>
     <div class="amt"><input data-a="comp" inputmode="numeric"><span class="ko" data-ko="comp"></span></div>
-    <div class="chks" style="margin-top:8px"><label class="chk"><input type="checkbox" data-c="compS">회사 지원금</label><label class="chk"><input type="checkbox" data-c="compP">사채(개인·업체에서 빌림)</label></div>
+    <div class="chks" style="margin-top:8px"><label class="chk"><input type="checkbox" data-c="compS">회사 지원금</label><label class="chk"><input type="checkbox" data-c="compP">사채 (개인·업체 차입)</label></div>
     <div class="err" data-e="comp"></div></div>
-  <div class="f"><span class="t"><span class="no">⑪</span>그 밖에 빌리는 돈 (가족 등)</span>
+  <div class="f"><span class="t"><span class="no">⑪</span>그 밖의 차입금 <small class="hint">(가족 등에게 빌린 자금)</small></span>
     <div class="amt"><input data-a="bor" inputmode="numeric"><span class="ko" data-ko="bor"></span></div>
-    <p class="hint">부모님께 <b>빌려서 갚을</b> 돈은 여기, 그냥 <b>받는</b> 돈은 ④ 증여에 적습니다.</p>
-    <div class="sub-box" data-show="bor>0"><div class="row"><span class="l">빌려준 사람과의 관계</span><label class="chk"><input type="checkbox" data-c="r11Sp">배우자</label><label class="chk"><input type="checkbox" data-c="r11Li">부모·자녀 등 직계</label><label class="chk"><input type="checkbox" data-c="r11Ot">그 밖의 관계</label></div>
+    <p class="hint"><b>갚아야 하는</b> 차입금은 여기에, <b>갚지 않는</b> 자금은 ④ 증여에 적습니다.</p>
+    <div class="sub-box" data-show="bor>0"><div class="row"><span class="l">빌려준 분과의 관계</span><label class="chk"><input type="checkbox" data-c="r11Sp">배우자</label><label class="chk"><input type="checkbox" data-c="r11Li">부모·자녀 등 직계</label><label class="chk"><input type="checkbox" data-c="r11Ot">그 밖의 관계</label></div>
       <div class="row" data-show="r11Li|r11Ot"><span class="l">관계</span><input class="tx" data-k="r11Rel"></div></div>
     <div class="err" data-e="bor"></div><div class="warn" data-w="bor"></div></div>
   <div class="nav"><button type="button" class="btn" data-go="2">← 이전</button><span class="navr"><button type="button" class="btn tolast" data-go="6" hidden>확인 화면으로 ⏭</button><button type="button" class="btn pri" data-go="4">다음 →</button></span></div>
@@ -1371,17 +1373,17 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
 
 <!-- 4. 지급 방식 -->
 <section class="step card" data-s="4">
-  <h2>4. 돈을 내는 방법</h2>
-  <p class="lead">LH 분양대금은 보통 <b>지정 계좌로 이체</b>합니다. 그렇다면 그대로 두시면 자동으로 채워집니다.</p>
+  <h2>4. 조달자금 지급방식 <small>(분양대금 납부 방법)</small></h2>
+  <p class="lead">분양대금은 보통 <b>지정 계좌로 이체</b>하여 납부합니다. 계좌이체로 납부하시면 금액이 자동으로 채워지니 그대로 두시면 됩니다.</p>
   <div class="f"><span class="t"><span class="no">⑮</span>계좌이체 금액</span>
     <div class="amt"><input data-a="xfer" inputmode="numeric"><span class="ko" data-ko="xfer"></span></div>
-    <p class="hint">총 거래금액에서 ⑯·⑰을 뺀 만큼 자동으로 들어갑니다.</p></div>
+    <p class="hint">총 거래금액에서 ⑯·⑰을 뺀 금액이 자동으로 입력됩니다.</p></div>
   <div class="f"><span class="t"><span class="no">⑯</span>보증금·대출 승계 금액</span>
     <div class="amt"><input data-a="asm" inputmode="numeric"><span class="ko" data-ko="asm"></span></div>
-    <p class="hint">새 아파트 분양은 대부분 0원입니다.</p><div class="warn" data-w="asm"></div></div>
-  <div class="f"><span class="t"><span class="no">⑰</span>현금 등 그 밖의 방법으로 내는 금액</span>
+    <p class="hint">신규 분양은 대부분 해당하지 않습니다(0원).</p><div class="warn" data-w="asm"></div></div>
+  <div class="f"><span class="t"><span class="no">⑰</span>현금 및 그 밖의 지급방식 금액 <small class="hint">(현금·수표 등)</small></span>
     <div class="amt"><input data-a="cashPay" inputmode="numeric"><span class="ko" data-ko="cashPay"></span></div>
-    <div class="sub-box" data-show="cashPay>0"><div class="row"><span class="l">계좌이체가 아닌 이유</span><input class="tx" data-k="cashWhy" style="width:min(100%,420px)"></div></div>
+    <div class="sub-box" data-show="cashPay>0"><div class="row"><span class="l">지급 사유 (계좌이체가 아닌 이유)</span><input class="tx" data-k="cashWhy" style="width:min(100%,420px)"></div></div>
     <div class="err" data-e="pay"></div><div class="warn" data-w="pay"></div></div>
   <div class="nav"><button type="button" class="btn" data-go="3">← 이전</button><span class="navr"><button type="button" class="btn tolast" data-go="6" hidden>확인 화면으로 ⏭</button><button type="button" class="btn pri" data-go="5">다음 →</button></span></div>
 </section>
@@ -1389,12 +1391,12 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
 <!-- 5. 입주 계획 -->
 <section class="step card" data-s="5">
   <h2>5. 입주 계획</h2>
-  <p class="lead">계약 후 <b>처음 들어가 살 사람</b> 기준으로 고르세요.</p>
-  <div class="f"><span class="t"><span class="no">⑱</span>누가 들어가 사나요?</span>
+  <p class="lead">계약 후 <b>처음 입주하는 분</b>을 기준으로 골라 주세요.</p>
+  <div class="f"><span class="t"><span class="no">⑱</span>입주 계획 <small class="hint">(처음 입주하는 분 기준)</small></span>
     <div class="chks"><label class="chk"><input type="radio" name="mv" data-r="mv" value="self">본인 입주 (같은 세대)</label><label class="chk"><input type="radio" name="mv" data-r="mv" value="fam">본인 외 가족 입주</label><label class="chk"><input type="radio" name="mv" data-r="mv" value="rent">임대 (전·월세)</label><label class="chk"><input type="radio" name="mv" data-r="mv" value="etc">그 밖의 경우</label></div>
-    <p class="hint">'본인 입주'는 주민등록상 같은 세대가 들어가는 경우, '가족 입주'는 세대가 분리된 가족이 들어가는 경우입니다.</p>
+    <p class="hint">'본인 입주'는 매수인과 주민등록상 같은 세대가 함께 입주하는 경우, '가족 입주'는 세대가 분리된 가족이 입주하는 경우입니다.</p>
     <div class="sub-box" data-show="mv=self|mv=fam"><div class="row" id="mvRow"><span class="l">입주 예정 시기</span><input class="tx" data-k="mvY" inputmode="numeric" maxlength="4" style="width:90px;text-align:right" placeholder="2029"> 년 <input class="tx" data-k="mvM" inputmode="numeric" maxlength="2" style="width:64px;text-align:right" placeholder="10"> 월</div>
-      <p class="hint" style="margin:0" id="mvHint">입주자모집공고의 입주 예정 시기를 적으면 됩니다.</p></div>
+      <p class="hint" style="margin:0" id="mvHint">입주자모집공고의 입주 예정 시기를 적어 주세요.</p></div>
     <div class="err" data-e="mv"></div><div class="warn" data-w="mv"></div></div>
   <div class="nav"><button type="button" class="btn" data-go="4">← 이전</button><span class="navr"><button type="button" class="btn pri" data-go="6">확인하기 →</button></span></div>
 </section>
@@ -1535,51 +1537,51 @@ function check() {
   if (!A('opt') && !D.optNone) e(1, 'opt', '옵션 금액을 적거나, 없으면 \'옵션 없음\'을 골라 주세요.');
   else if (C.price < 1e7) e(1, 'price', `분양가격이 ${ko(C.price)}입니다. 금액 단위를 다시 확인하세요. (예: 3억 2500만)`);
   // 2
-  if (D.depOvOn) { if (!D.depOvBank) e(2, 'dep', '해외 금융기관 이름을 적어 주세요.'); if (!A('depOv')) e(2, 'dep', '해외에서 보낸 금액을 적어 주세요.'); else if (A('depOv') > A('dep')) e(2, 'dep', '해외에서 보낸 금액이 ② 예금액보다 큽니다. ② 예금액에 포함해서 적어야 합니다.'); }
+  if (D.depOvOn) { if (!D.depOvBank) e(2, 'dep', '해외 금융기관 이름을 적어 주세요.'); if (!A('depOv')) e(2, 'dep', '해외에서 송금한 금액을 적어 주세요.'); else if (A('depOv') > A('dep')) e(2, 'dep', '해외에서 송금한 금액이 ② 예금액보다 큽니다. ② 예금액에 포함해서 적어야 합니다.'); }
   if (A('stk') && !D.stkS && !D.stkC) e(2, 'stk', '주식·채권인지, 가상화폐인지 골라 주세요.');
-  if (!A('stk') && (D.stkS || D.stkC)) e(2, 'stk', '③ 금액이 비어 있습니다. 판 금액을 적거나 체크를 풀어 주세요.');
+  if (!A('stk') && (D.stkS || D.stkC)) e(2, 'stk', '③ 금액이 비어 있습니다. 매각대금을 적거나 체크를 풀어 주세요.');
   if (A('gift') && !D.giftTax) e(2, 'g4', '증여세를 신고했는지 골라 주세요.');
   if (A('inh') && !D.inhTax) e(2, 'g4', '상속세를 신고했는지 골라 주세요.');
-  if (C.g4 && !D.r4Sp && !D.r4Li && !D.r4Ot) e(2, 'g4', '돈을 준 사람과의 관계를 골라 주세요.');
+  if (C.g4 && !D.r4Sp && !D.r4Li && !D.r4Ot) e(2, 'g4', '증여·상속한 분과의 관계를 골라 주세요.');
   if (C.g4 && (D.r4Li || D.r4Ot) && !D.r4Rel) e(2, 'g4', '관계를 적어 주세요. (예: 부, 모)');
-  if (A('gift') && D.giftTax === 'n') w(2, 'g4', '증여세는 증여받은 달의 말일부터 3개월 안에 신고해야 합니다. 신고 후 신고서를 증빙으로 냅니다.');
+  if (A('gift') && D.giftTax === 'n') w(2, 'g4', '증여세는 증여받은 달의 말일부터 3개월 안에 신고해야 합니다. 신고 후 신고서를 증빙으로 제출합니다.');
   if (A('etc') && !D.etcCash && !D.etcAsset && !D.fxOn) e(2, 'etc', '보유 현금인지, 그 밖의 자산인지 골라 주세요.');
   if (D.etcAsset && !D.etcKind) e(2, 'etc', '그 밖의 자산 종류를 적어 주세요.');
   if (D.fxOn && !A('fx')) e(2, 'etc', '외화 금액을 적어 주세요.');
   if (D.fxOn && A('fx') && !D.fxRep) e(2, 'etc', '외화 반입을 신고했는지 골라 주세요.');
   if (A('fx') > A('etc')) e(2, 'etc', '외화 금액이 ⑤ 금액보다 큽니다. ⑤ 금액에 포함해서 적어야 합니다.');
-  if (D.etcCash && A('etc') >= 1e7) w(2, 'etc', '현금이 많으면 출처를 물어볼 수 있습니다. 소득 증명 서류(원천징수영수증 등)를 준비하세요.');
-  if (A('re') && !D.reH && !D.reD && !D.reE) e(2, 're', '집·땅 판 돈인지, 보증금인지, 기타인지 골라 주세요.');
+  if (D.etcCash && A('etc') >= 1e7) w(2, 'etc', '현금 비중이 크면 자금 출처 확인을 요청받을 수 있습니다. 소득 증명 서류(원천징수영수증 등)를 준비해 주세요.');
+  if (A('re') && !D.reH && !D.reD && !D.reE) e(2, 're', '주택·토지 매각대금인지, 임대보증금인지, 기타인지 골라 주세요.');
   if (D.reE && !D.reKind) e(2, 're', '기타 종류를 적어 주세요.');
-  if (A('re')) w(2, 're', '아직 집을 팔지 않았다면 매매계약서·임대차계약서를 준비하고, 계약 전이라면 사유서를 냅니다.');
+  if (A('re')) w(2, 're', '매매계약서·임대차계약서를 준비해 주세요. 아직 계약 전이라면 사유서를 제출합니다.');
   // 3
   [['lnM', 'lnMB', '주택담보대출'], ['lnC', 'lnCB', '신용대출'], ['lnB', 'lnBB', '사업자대출'], ['lnO', 'lnOB', '해외 금융기관 대출']].forEach(([a, b, n]) => { if (A(a) && !D[b]) e(3, 'g8', `${n}의 은행(금융기관) 이름을 적어 주세요.`); });
   if (A('lnE') && !D.lnEK) e(3, 'g8', '그 밖의 대출 종류를 적어 주세요.');
   if (A('lnM') && !D.own) e(3, 'g8', '주택담보대출이 있으면 지금 집을 가지고 있는지 골라 주세요.');
   if (A('lnM') && D.own === 'yes' && !(parseInt(D.ownN) > 0)) e(3, 'g8', '가지고 있는 집이 몇 채인지 적어 주세요.');
-  if (C.g8) w(3, 'g8', '대출 실행 전이라면 대출신청서·금융거래확인서를 내거나, 아직 없으면 사유서를 냅니다.');
-  if (A('rent')) w(3, 'rent', '공공분양 주택은 거주의무기간이 있을 수 있습니다. 세를 놓아도 되는지 입주자모집공고를 꼭 확인하세요.');
+  if (C.g8) w(3, 'g8', '대출 실행 전이라면 대출신청서·금융거래확인서를 제출하고, 아직 없으면 사유서를 제출합니다.');
+  if (A('rent')) w(3, 'rent', '공공분양 주택은 거주의무기간이 있을 수 있습니다. 임대가 가능한지 입주자모집공고를 꼭 확인해 주세요.');
   if (A('comp') && !D.compS && !D.compP) e(3, 'comp', '회사 지원금인지 사채인지 골라 주세요.');
-  if (A('bor') && !D.r11Sp && !D.r11Li && !D.r11Ot) e(3, 'bor', '빌려준 사람과의 관계를 골라 주세요.');
+  if (A('bor') && !D.r11Sp && !D.r11Li && !D.r11Ot) e(3, 'bor', '빌려준 분과의 관계를 골라 주세요.');
   if (A('bor') && (D.r11Li || D.r11Ot) && !D.r11Rel) e(3, 'bor', '관계를 적어 주세요. (예: 부, 모)');
-  if (A('bor') && (D.r11Li || D.r11Sp)) w(3, 'bor', '가족에게 빌린 돈은 차용증, 이자를 주고받은 기록, 갚는 기록이 있어야 합니다. 없으면 증여로 볼 수 있습니다.');
+  if (A('bor') && (D.r11Li || D.r11Sp)) w(3, 'bor', '가족 간 차입금은 차용증, 이자 지급 내역, 상환 내역이 있어야 합니다. 없으면 증여로 볼 수 있습니다.');
   // 합계
   if (C.target && C.g13 !== C.target) e(3, 'total', C.g13 < C.target ? `조달 금액 합계(⑬)가 ${ko(C.target - C.g13)} 모자랍니다. ${D.co === 'co' ? '내 몫' : '분양가격'}과 같아야 합니다.` : `조달 금액 합계(⑬)가 ${ko(C.g13 - C.target)} 많습니다. 같은 돈을 두 번 적지 않았는지 보세요.`);
   // 4
-  if (C.target && C.paySum !== C.target) e(4, 'pay', `내는 방법 금액의 합(⑮+⑯+⑰)이 ${ko(C.paySum)}입니다. ${ko(C.target)}이 되어야 합니다.`);
-  if (A('cashPay') && !D.cashWhy) e(4, 'pay', '계좌이체가 아닌 이유를 적어 주세요.');
-  if (A('cashPay')) w(4, 'pay', 'LH 분양대금은 보통 지정 계좌로만 받습니다. 현금으로 낼 수 있는지 직원에게 확인하세요.');
-  if (A('asm')) w(4, 'asm', '새로 분양받는 집은 승계할 보증금·대출이 보통 없습니다. 맞는지 확인하세요.');
+  if (C.target && C.paySum !== C.target) e(4, 'pay', `지급방식 금액의 합(⑮+⑯+⑰)이 ${ko(C.paySum)}입니다. ${ko(C.target)}이 되어야 합니다.`);
+  if (A('cashPay') && !D.cashWhy) e(4, 'pay', '계좌이체가 아닌 지급 사유를 적어 주세요.');
+  if (A('cashPay')) w(4, 'pay', '분양대금은 보통 지정 계좌로만 납부합니다. 현금 납부 가능 여부는 직원에게 확인해 주세요.');
+  if (A('asm')) w(4, 'asm', '신규 분양은 승계할 보증금·대출이 보통 없습니다. 맞는지 확인해 주세요.');
   // 5
   if (!D.mv) e(5, 'mv', '입주 계획을 골라 주세요.');
   if ((D.mv === 'self' || D.mv === 'fam')) { const y = parseInt(D.mvY), m = parseInt(D.mvM); if (!(y >= 2026 && y <= 2040) || !(m >= 1 && m <= 12)) e(5, 'mv', '입주 예정 년·월을 바르게 적어 주세요. (예: 2029년 10월)'); }
-  if (D.mv === 'rent') w(5, 'mv', '공공분양 주택은 거주의무기간이 있을 수 있습니다. 입주자모집공고를 꼭 확인하세요.');
+  if (D.mv === 'rent') w(5, 'mv', '공공분양 주택은 거주의무기간이 있을 수 있습니다. 입주자모집공고를 꼭 확인해 주세요.');
   return { L, C };
 }
 
 /* ---------- 화면 그리기 ---------- */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const STEPS = ['기본 정보', '자기자금 (가진 돈)', '차입금 (빌린 돈)', '내는 방법', '입주 계획', '확인 · 인쇄'];
+const STEPS = ['기본 정보', '자기자금 (가진 돈)', '차입금 (빌린 돈)', '조달자금 지급방식', '입주 계획', '확인 · 인쇄'];
 function showCond(expr) { // "co=co", "gift>0", "a|b"
   return expr.split('|').some(x => { let m;
     if ((m = x.match(/^(\w+)=(\w+)$/))) return D[m[1]] === m[2];
@@ -1666,7 +1668,7 @@ function docList() {
   if (A('re')) L.push('⑥ 부동산 처분대금: 부동산 매매계약서 또는 임대차계약서');
   if (calc().g8) L.push('⑧ 대출: 금융거래확인서, 부채증명서 또는 대출신청서');
   if (A('rent')) L.push('⑨ 임대보증금: 부동산 임대차계약서');
-  if (A('comp') + A('bor')) L.push('⑩·⑪ 빌린 돈: 차용증 등 빌린 사실과 금액을 확인할 수 있는 서류' + (A('bor') ? ' · 이자 지급 내역' : ''));
+  if (A('comp') + A('bor')) L.push('⑩·⑪ 차입금: 차용증 등 빌린 사실과 금액을 확인할 수 있는 서류' + (A('bor') ? ' · 이자 지급 내역' : ''));
   return L;
 }
 
@@ -1968,7 +1970,7 @@ function drawFix() {
   const fd = !!(f && f.y);
   $('#mvRow').classList.toggle('fixed', fd);
   $$('#mvRow input').forEach(i => { i.readOnly = fd; });
-  $('#mvHint').innerHTML = fd ? `<b>${esc(f.n)}</b> 현장의 입주 예정 시기입니다. 고치지 않아도 됩니다.` : '입주자모집공고의 입주 예정 시기를 적으면 됩니다.';
+  $('#mvHint').innerHTML = fd ? `<b>${esc(f.n)}</b> 현장의 입주 예정 시기입니다. 고치지 않아도 됩니다.` : '입주자모집공고의 입주 예정 시기를 적어 주세요.';
 }
 function dhInput(e) {
   const dI = $('#dongIn'), hI = $('#hoIn');
@@ -2257,13 +2259,16 @@ function logRow() {
 function saveLog() {
   if (!DESK || FRAMED) return;
   if (!D._rid) { D._rid = Date.now().toString(36).toUpperCase(); save(); }
-  const row = logRow(), a = LOG.get(), i = a.findIndex(r => r[0] === D._rid), vals = row.map(x => x[1]);
+  const vals = logRow().map(x => x[1]);
+  if (getK()) { encPut(vals).catch(() => { }); const a = LOG.get(), j = a.findIndex(r => r[0] === D._rid); if (j >= 0) { a.splice(j, 1); LOG.set(a); } return; }
+  const a = LOG.get(), i = a.findIndex(r => r[0] === D._rid);
   if (i >= 0) a[i] = vals; else a.push(vals);
   LOG.set(a);
 }
 async function logMenu() {
   if (!ADMIN) { await adminLogin(); if (!ADMIN) return; }
-  const a = LOG.get(), first = a[0] && a[0][1], last = a.length && a[a.length - 1][1];
+  const a = PRIV ? await decAll() : LOG.get(); a.sort((x, y) => String(x[1]).localeCompare(String(y[1])));
+  const first = a[0] && a[0][1], last = a.length && a[a.length - 1][1];
   const ok = await ask(`이 PC에 저장된 작성 기록`, '엑셀 받기', `<div class="logbox"><span class="num">${a.length}</span>건${a.length ? `<br>${esc(String(first).slice(0, 10))} ~ ${esc(String(last).slice(0, 10))}` : ''}<br><span class="hint">인쇄할 때마다 한 줄씩 쌓입니다. PC 작성·QR 인식 엑셀은 열 순서가 같아서 아래로 붙이면 합쳐집니다.</span><br><button type="button" class="lnk" id="logClear" style="margin-top:8px">기록 모두 지우기</button></div>`);
   if (!ok) return;
   if (!a.length) { await ask('아직 저장된 기록이 없습니다.', '닫기'); return; }
@@ -2283,15 +2288,70 @@ document.addEventListener('click', async e => {
   if (!e.target.closest('#logClear')) return;
   $('#dlgNo').click();
   if (!await ask('이 PC에 저장된 작성 기록을 모두 지울까요?\n먼저 엑셀로 받아 두셨는지 확인해 주세요. 되돌릴 수 없습니다.', '모두 지우기')) return;
-  LOG.set([]); await ask('기록을 모두 지웠습니다.', '확인');
+  LOG.set([]); L2.set([]); await ask('기록을 모두 지웠습니다.', '확인');
 });
 $('#logBtn').addEventListener('click', logMenu);
+
+/* ---------- 저장 자료 암호화 ----------
+   기록은 공개키로 잠가서 저장(인쇄할 때 비밀번호 없이 저장 가능), 여는 열쇠(개인키)는
+   관리자 비밀번호와 복구 코드 두 가지로 각각 잠가 둠 → 둘 중 하나만 있으면 열림 */
+const KKEY = 'fundplan.key', L2KEY = 'fundplan.log2', FKEY = 'fundplan.fail';
+let PRIV = null;
+const b64e = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+const b64d = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const getK = () => { try { return JSON.parse(localStorage.getItem(KKEY) || 'null'); } catch (_) { return null; } };
+const L2 = { get() { try { return JSON.parse(localStorage.getItem(L2KEY) || '[]'); } catch (_) { return []; } }, set(a) { try { localStorage.setItem(L2KEY, JSON.stringify(a)); } catch (_) { ask('PC 저장 공간이 부족해 기록을 저장하지 못했습니다. 기록을 엑셀로 받은 뒤 지워 주세요.', '닫기'); } } };
+async function kdf(secret, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function wrapPriv(pk8, secret) { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); const k = await kdf(secret, salt); return { salt: b64e(salt), iv: b64e(iv), ct: b64e(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, pk8)) }; }
+async function unwrapPriv(w, secret) {
+  try { const k = await kdf(secret, b64d(w.salt)); const pk8 = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(w.iv) }, k, b64d(w.ct)); return { key: await crypto.subtle.importKey('pkcs8', pk8, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']), pk8 }; } catch (_) { return null; }
+}
+const normRC = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+function newRC() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(16)); let t = ''; r.forEach((x, i) => { t += A[x % A.length]; if (i % 4 === 3 && i < 15) t += '-'; }); return t; }
+async function makeKeys(pw) {
+  const kp = await crypto.subtle.generateKey({ name: 'RSA-OAEP', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['encrypt', 'decrypt']);
+  const pk8 = await crypto.subtle.exportKey('pkcs8', kp.privateKey), pub = await crypto.subtle.exportKey('jwk', kp.publicKey), rc = newRC();
+  localStorage.setItem(KKEY, JSON.stringify({ pub, wPw: await wrapPriv(pk8, pw), wRc: await wrapPriv(pk8, normRC(rc)) }));
+  PRIV = await crypto.subtle.importKey('pkcs8', pk8, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']);
+  // 예전에 암호 없이 저장된 기록이 있으면 잠가서 옮김
+  const old = LOG.get(); if (old.length) { for (const r of old) await encPut(r); localStorage.removeItem(LKEY); }
+  await showRC(rc);
+}
+async function encPut(vals) {
+  const K = getK(); if (!K) return false;
+  const pub = await crypto.subtle.importKey('jwk', K.pub, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+  const ak = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const aes = await crypto.subtle.importKey('raw', ak, 'AES-GCM', false, ['encrypt']);
+  const rec = { rid: vals[0], ts: vals[1], ek: b64e(await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, pub, ak)), iv: b64e(iv), ct: b64e(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, new TextEncoder().encode(JSON.stringify(vals)))) };
+  const a = L2.get(), i = a.findIndex(r => r.rid === rec.rid); if (i >= 0) a[i] = rec; else a.push(rec); L2.set(a); return true;
+}
+async function decAll() {
+  const out = [];
+  for (const r of L2.get()) {
+    try { const ak = await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, PRIV, b64d(r.ek)); const aes = await crypto.subtle.importKey('raw', ak, 'AES-GCM', false, ['decrypt']); out.push(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(r.iv) }, aes, b64d(r.ct))))); } catch (_) { }
+  }
+  return out.concat(LOG.get());
+}
+function saveRCFile(rc) {
+  const blob = new Blob([`자금조달계획서 프로그램 복구 코드\r\n\r\n${rc}\r\n\r\n관리자 비밀번호를 잊었을 때 '비밀번호를 잊었어요'에서 이 코드를 넣으면 기록을 열고 새 비밀번호를 정할 수 있습니다.\r\n이 파일은 이 PC가 아닌 안전한 곳(개인 USB, 수첩 등)에 보관하세요.\r\n만든 날: ${new Date().toLocaleString('ko-KR')}\r\n`], { type: 'text/plain' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '자금조달_복구코드.txt'; document.body.appendChild(a); a.click(); a.remove();
+}
+async function showRC(rc) {
+  document.addEventListener('click', function h(e) { if (e.target.closest('#rcSave')) saveRCFile(rc); });
+  await ask('복구 코드가 만들어졌습니다.\n관리자 비밀번호를 잊었을 때 이 코드로 기록을 열고 새 비밀번호를 정할 수 있습니다. 이 코드는 지금 한 번만 보여 드립니다.', '적어 두었습니다',
+    `<div class="rcbox">${rc}</div><button type="button" class="btn" id="rcSave" style="width:100%;margin:0 0 12px">복구 코드 파일로 저장 (다운로드 폴더)</button><p class="hint" style="margin:0 0 12px">파일은 이 PC가 아닌 개인 USB·수첩 등에 따로 보관하세요.</p>`);
+}
+/* 비밀번호 틀림 5번 → 5분 잠금 */
+const FAIL = { get() { try { return JSON.parse(localStorage.getItem(FKEY) || '{"n":0,"until":0}'); } catch (_) { return { n: 0, until: 0 }; } }, set(o) { try { localStorage.setItem(FKEY, JSON.stringify(o)); } catch (_) { } } };
 /* ---------- 관리자 (현장 관리·QR 만들기·코드 불러오기) ---------- */
 const AKEY = 'fundplan.admin';
 let ADMIN = false;
 async function sha(t) { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))), b => b.toString(16).padStart(2, '0')).join(''); }
 function getAdm() { try { return JSON.parse(localStorage.getItem(AKEY) || 'null'); } catch (_) { return null; } }
-function setAdmin(on) { ADMIN = !!on; $$('.adm').forEach(b => b.hidden = !ADMIN); $('#logBtn').hidden = !(DESK && !FRAMED) || !(ADMIN || SCAN_MODE); $('#admBtn').classList.toggle('on', ADMIN); $('#admT').textContent = ADMIN ? '관리자 잠그기' : '관리자'; if (!ADMIN) { $('#sm').hidden = true; $('#sq').hidden = true; } }
+function setAdmin(on) { ADMIN = !!on; if (!ADMIN) PRIV = null; $$('.adm').forEach(b => b.hidden = !ADMIN); $('#logBtn').hidden = !(DESK && !FRAMED) || !(ADMIN || SCAN_MODE); $('#admBtn').classList.toggle('on', ADMIN); $('#admT').textContent = ADMIN ? '관리자 잠그기' : '관리자'; if (!ADMIN) { $('#sm').hidden = true; $('#sq').hidden = true; } }
 async function adminLogin() {
   if (ADMIN) { setAdmin(false); return; }
   const a = getAdm();
@@ -2301,20 +2361,46 @@ async function adminLogin() {
     if (p1.length < 4) { await ask('비밀번호는 4자 이상으로 정해 주세요.', '닫기'); return adminLogin(); }
     if (p1 !== p2) { await ask('두 번 넣은 비밀번호가 다릅니다.', '닫기'); return adminLogin(); }
     const salt = Math.random().toString(36).slice(2); try { localStorage.setItem(AKEY, JSON.stringify({ salt, h: await sha(salt + p1) })); } catch (_) { }
-    setAdmin(true); return;
+    setAdmin(true); if (!getK()) await makeKeys(p1); return;
   }
+  const F = FAIL.get(); if (F.until > Date.now()) { await ask(`비밀번호를 5번 틀려서 잠겨 있습니다.\n${Math.ceil((F.until - Date.now()) / 60000)}분 뒤에 다시 해 주세요.\n(복구 코드가 있으면 '비밀번호를 잊었어요'로 바로 열 수 있습니다)`, '닫기', '<button type="button" class="lnk" id="apForgot">비밀번호를 잊었어요 (복구 코드)</button>'); return; }
   const ok = await ask('관리자 비밀번호를 넣어 주세요.', '열기', '<input type="password" class="pw" id="apw" placeholder="관리자 비밀번호" autocomplete="off"><button type="button" class="lnk" id="apForgot">비밀번호를 잊었어요</button>');
   if (!ok) return;
-  if (await sha(a.salt + $('#apw').value) === a.h) setAdmin(true);
-  else { await ask('비밀번호가 맞지 않습니다.', '닫기'); }
+  const pw = $('#apw').value;
+  if (await sha(a.salt + pw) === a.h) {
+    FAIL.set({ n: 0, until: 0 }); setAdmin(true);
+    const K = getK(); if (!K) await makeKeys(pw); else { const u = await unwrapPriv(K.wPw, pw); PRIV = u && u.key; }
+  } else {
+    const f = FAIL.get(); f.n = (f.n || 0) + 1; if (f.n >= 5) { f.n = 0; f.until = Date.now() + 5 * 60000; }
+    FAIL.set(f); await ask(f.until > Date.now() ? '비밀번호를 5번 틀려서 5분 동안 잠갔습니다.' : `비밀번호가 맞지 않습니다. (${f.n}/5번)`, '닫기');
+  }
 }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#dlg').hidden && e.target.matches && e.target.matches('#apw,#ap2')) $('#dlgOk').click(); });
 document.addEventListener('click', async e => {
   if (!e.target.closest('#apForgot')) return;
   $('#dlgNo').click();
+  const K = getK();
+  if (K) {
+    const ok = await ask('복구 코드를 넣어 주세요.\n(관리자 비밀번호를 처음 정할 때 받아 둔 16자리 코드)', '열기', '<input class="pw" id="rcIn" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase">');
+    if (!ok) return;
+    const u = await unwrapPriv(K.wRc, normRC($('#rcIn').value));
+    if (!u) { if (await ask('복구 코드가 맞지 않습니다.\n\n복구 코드도 없으면 프로그램을 처음 상태로 되돌릴 수 있지만, 저장된 작성 기록은 열 수 없게 되어 함께 지워집니다.', '닫기', '<button type="button" class="lnk" id="rcReset">처음 상태로 되돌리기 (기록 삭제)</button>')) return; return; }
+    if (!await ask('복구 코드가 맞습니다. 새 관리자 비밀번호를 정해 주세요. (4자 이상)', '정하기', '<input type="password" class="pw" id="ap1" placeholder="새 비밀번호" autocomplete="new-password"><input type="password" class="pw" id="ap2" placeholder="한 번 더" autocomplete="new-password">')) return;
+    const p1 = $('#ap1').value; if (p1.length < 4 || p1 !== $('#ap2').value) { await ask('비밀번호가 4자 미만이거나 두 번 넣은 것이 다릅니다. 다시 해 주세요.', '닫기'); return; }
+    const salt = Math.random().toString(36).slice(2);
+    K.wPw = await wrapPriv(u.pk8, p1); localStorage.setItem(KKEY, JSON.stringify(K)); localStorage.setItem(AKEY, JSON.stringify({ salt, h: await sha(salt + p1) }));
+    FAIL.set({ n: 0, until: 0 }); setAdmin(true); PRIV = u.key; await ask('새 비밀번호로 바꿨습니다. 기록도 그대로 열립니다.', '확인'); return;
+  }
   if (!await ask('관리자 비밀번호를 지우고 새로 정할까요?\n보안을 위해 저장된 현장 목록과 기본 현장도 함께 지워집니다. (다시 입력하면 됩니다)', '지우고 새로 정하기')) return;
   try { localStorage.removeItem(AKEY); localStorage.removeItem(SKEY); localStorage.removeItem('fundplan.defSite'); } catch (_) { }
   if (!FIX_HASH) { delete D.fixSite; } fill(); refresh(); adminLogin();
+});
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#rcReset')) return;
+  $('#dlgNo').click();
+  if (!await ask('관리자 비밀번호, 암호 열쇠, 작성 기록, 현장 목록을 모두 지우고 처음 상태로 되돌릴까요?\n되돌릴 수 없습니다.', '모두 지우고 처음으로')) return;
+  try { [AKEY, KKEY, L2KEY, LKEY, FKEY, SKEY, 'fundplan.defSite'].forEach(k => localStorage.removeItem(k)); } catch (_) { }
+  PRIV = null; if (!FIX_HASH) { delete D.fixSite; } fill(); refresh(); adminLogin();
 });
 $('#admBtn').addEventListener('click', adminLogin);
 if (DESK && !FRAMED) { $('#homeBtn').hidden = false; $('#admBtn').hidden = false; setAdmin(false); $('.brand').style.cursor = 'pointer'; $('.brand').addEventListener('click', nextGuest); }
