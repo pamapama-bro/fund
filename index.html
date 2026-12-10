@@ -1253,7 +1253,7 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
   <button type="button" id="siteBtn" class="adm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>손님용 QR · 현장 관리</button>
   <button type="button" id="backScan" class="home" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-5-5 5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>다 고쳤어요 · 완성본으로</button>
   <button type="button" id="logBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>기록 · 엑셀</button>
-  <button type="button" id="loadBtn" class="adm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>코드 불러오기</button>
+  <button type="button" id="loadBtn" hidden style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>코드 불러오기</button>
   <button type="button" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>입력 내용 초기화</button>
   <label class="fsz">글자 크기 <span><input id="fsz" type="number" min="13" max="26" step="1" value="17"> px</span></label>
 </header>
@@ -2012,7 +2012,7 @@ function guessRole(h, colVals) {
   if (/동호|동·호|동-호|세대번호|호실번호/.test(s)) return 'dongho';
   if (/^(동|동명|동번호|동수)$/.test(s) || (/동$/.test(s) && s.length <= 3 && !/계약|변동/.test(s))) return 'dong';
   if (/^(호|호수|호실|층호|호번호)$/.test(s)) return 'ho';
-  if (/성명|이름|계약자|고객명|수분양자|명의자|^고객$/.test(s)) return 'name';
+  if (/성명|성함|이름|계약자|고객명|수분양자|분양자|명의자|당첨자|당첨인|신청자|신청인|청약자|매수인|매수자|소유자|입주자명|공급받는자|^고객$|^성$|^명$/.test(s)) return 'name';
   if (/타입|type|평형|주택형|형별|^형$/i.test(s)) return 'type';
   if (/옵션.*(명|이름|품목|내용)|^품목|품목명|선택항목|항목명/.test(s)) return 'optName';
   if (/옵션.*(합계|계$|총)|(합계|총).*옵션/.test(s)) return isNum ? 'optTotal' : 'skip';
@@ -2022,7 +2022,7 @@ function guessRole(h, colVals) {
   return 'skip';
 }
 function findHeader(aoa) {
-  const KW = /동|호|성명|이름|계약자|타입|평형|분양|공급|옵션|확장|금액|가격|품목/;
+  const KW = /동|호|성명|성함|이름|계약자|당첨자|신청자|청약자|매수인|소유자|타입|평형|분양|공급|옵션|확장|금액|가격|품목/;
   let best = -1, bs = 0;
   for (let r = 0; r < Math.min(25, aoa.length); r++) {
     const row = aoa[r] || []; const sc = row.filter(c => typeof c === 'string' && KW.test(norm(c)) && norm(c).length < 20).length;
@@ -2356,7 +2356,7 @@ async function adminLogin() {
   if (ADMIN) { setAdmin(false); return; }
   const a = getAdm();
   if (!a) {
-    if (!await ask('관리자 비밀번호를 정해 주세요. (4자 이상)\n현장 관리·손님용 QR 만들기·코드 불러오기를 쓸 때 넣습니다.', '정하기', '<input type="password" class="pw" id="ap1" placeholder="관리자 비밀번호" autocomplete="new-password"><input type="password" class="pw" id="ap2" placeholder="한 번 더" autocomplete="new-password">')) return;
+    if (!await ask('관리자 비밀번호를 정해 주세요. (4자 이상)\n현장 관리·손님용 QR 만들기·작성 기록 엑셀을 쓸 때 넣습니다.', '정하기', '<input type="password" class="pw" id="ap1" placeholder="관리자 비밀번호" autocomplete="new-password"><input type="password" class="pw" id="ap2" placeholder="한 번 더" autocomplete="new-password">')) return;
     const p1 = $('#ap1').value, p2 = $('#ap2').value;
     if (p1.length < 4) { await ask('비밀번호는 4자 이상으로 정해 주세요.', '닫기'); return adminLogin(); }
     if (p1 !== p2) { await ask('두 번 넣은 비밀번호가 다릅니다.', '닫기'); return adminLogin(); }
