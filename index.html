@@ -1778,7 +1778,7 @@ function go(s) {
   STEP = s; $$('.step').forEach(el => el.classList.toggle('on', +el.dataset.s === s));
   save(); refresh(); scrollTo({ top: 0, behavior: 'smooth' });
 }
-document.addEventListener('click', e => { if (!e.target.closest('#gateOk')) return; D.agree = true; { const d = new Date(), z = n => String(n).padStart(2, '0'); D.agreeAt = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; } save(); refresh(); scrollTo({ top: 0 }); });
+document.addEventListener('click', e => { if (!e.target.closest('#gateOk')) return; D.agree = true; if (!D.agreeAt) { const d = new Date(), z = n => String(n).padStart(2, '0'); D.agreeAt = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; } save(); refresh(); scrollTo({ top: 0 }); });
 /* 앞으로 갈 때: 지금 단계에 빨간 곳이 있으면 팝업으로 알리고 못 넘어가게 */
 async function goChecked(t) {
   if (!D.agree && !(DESK && /[?&]mode=scan/.test(location.search))) { refresh(); return; }
@@ -2314,6 +2314,8 @@ setInterval(midnightWipe, 30000); document.addEventListener('visibilitychange', 
 const Q = new URLSearchParams(location.search);
 const SCAN_MODE = DESK && Q.get('mode') === 'scan';
 load();
+/* 열 때마다 책임 안내 동의를 다시 받음 (같은 손님이 QR로 다시 들어와도) — 처음 동의 일시는 기록에 남김 */
+if (!(DESK && /[?&]mode=scan/.test(location.search))) D.agree = false;
 if (Q.get('site') && !D.site) D.site = Q.get('site');
 if (Q.get('price') && !A('price')) D.price = parseWon(Q.get('price'));
 fill(); go(STEP);
