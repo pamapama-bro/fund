@@ -1419,6 +1419,14 @@ input:focus{box-shadow:0 0 0 3px #9fb6cc88!important}
 .steps button.bad b,.steps button.on.bad b{background:#FFD21F!important;color:#2C3540!important}
 .stc.c4:not(.zero) .v{color:#2C3540!important;background:#FFD21F;display:inline-block;padding:0 10px;border-radius:8px}
 .stc.c4:not(.zero) svg rect[fill^="url"]{fill:#FFD21F!important}.stc.c4:not(.zero) svg [fill="#fff"]{fill:#2C3540!important}
+
+/* 기록 목록 */
+.loglist{list-style:none;margin:10px 0 0;padding:0;max-height:260px;overflow:auto;text-align:left;border-top:1px solid #e3e8ee}
+.loglist li{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #eef1f5;font-size:14px}
+.loglist .lt{color:#6b7785;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+.loglist .lm{flex:1;min-width:0;line-height:1.3}.loglist .lm small{display:block;color:#8a95a1;font-size:12px}
+.loglist .ldel{border:1px solid #d6dde5;background:#fff;color:#2C3540;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.loglist .ldel:hover{border-color:#D23A3A;color:#D23A3A}
 </style>
 </head>
 <body>
@@ -1538,7 +1546,7 @@ input:focus{box-shadow:0 0 0 3px #9fb6cc88!important}
     <div class="sub-box">
       <div class="row"><span class="l">주택담보대출</span><div class="amt"><input data-a="lnM" inputmode="numeric"><span class="ko" data-ko="lnM"></span></div></div>
       <div class="row" data-show="lnM>0"><span class="l">└ 금융기관명 <span class="req">필수</span></span><input class="tx" data-k="lnMB" placeholder="예: 국민은행"></div>
-      <div class="row" data-show="lnM>0"><span class="l">└ 기존 주택 보유 여부</span><label class="chk"><input type="radio" name="own" data-r="own" value="no">없음</label><label class="chk"><input type="radio" name="own" data-r="own" value="yes">있음</label><span data-show="own=yes"><input class="tx" data-k="ownN" inputmode="numeric" style="width:70px;text-align:right"> 채</span></div>
+      <div class="row" data-show="lnM>0"><span class="l">└ 기존 주택 보유 여부</span><label class="chk"><input type="radio" name="own" data-r="own" value="no">미보유</label><label class="chk"><input type="radio" name="own" data-r="own" value="yes">보유</label><span data-show="own=yes"><input class="tx" data-k="ownN" inputmode="numeric" style="width:70px;text-align:right"> 채</span></div>
       <div class="row"><span class="l">신용대출</span><div class="amt"><input data-a="lnC" inputmode="numeric"><span class="ko" data-ko="lnC"></span></div></div>
       <div class="row" data-show="lnC>0"><span class="l">└ 금융기관명 <span class="req">필수</span></span><input class="tx" data-k="lnCB"></div>
       <div class="row"><span class="l">사업자대출</span><div class="amt"><input data-a="lnB" inputmode="numeric"><span class="ko" data-ko="lnB"></span></div></div>
@@ -1853,6 +1861,9 @@ ICO.printer = '<svg viewBox="0 0 48 48"><rect x="2" y="3" width="44" height="44"
 const SICO = ['person', 'wallet', 'bank', 'card', 'key', 'printer'];
 document.querySelectorAll('section.step').forEach(sec => { const h = sec.querySelector('h2'); if (h && !h.querySelector('.hic')) h.insertAdjacentHTML('afterbegin', `<i class="hic">${ICO[SICO[+sec.dataset.s - 1]]}</i>`); });
 function refresh() {
+  /* 주택담보대출 금액이 있으면 기존 주택 보유 여부는 '미보유'로 자동 선택(공공분양) */
+  if (A('lnM')) { if (D.own !== 'no') { D.own = 'no'; D.ownN = ''; save(); } }
+  $$('[data-r="own"]').forEach(r => { r.checked = r.value === D.own; r.disabled = !!A('lnM') && r.value === 'yes'; r.closest('label')?.classList.toggle('off', r.disabled); });
   { const oi = $('[data-a="opt"]'); if (oi) { if (D.optNone && A('opt')) { D.opt = 0; oi.value = ''; } oi.disabled = !!D.optNone; } }
   drawFix(); try { applyUnit(); } catch (_) { }
   const { L, C } = check();
@@ -2207,7 +2218,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261211-0920'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261211-1015'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
@@ -2514,6 +2525,7 @@ const REL = (sp, li, ot) => [sp && '부부', li && '직계존비속', ot && '그
 const YN = x => x ? 'O' : '';
 const MVN = { self: '본인입주', fam: '본인 외 가족입주', rent: '임대(전ㆍ월세)', etc: '그 밖의 경우(재건축 등)' };
 const TAX = v => v === 'y' ? '신고' : v === 'n' ? '미신고' : '';
+const SUBA = (fl, f, g) => fl.filter(Boolean).length === 1 ? (D[f] ? A(g) : 0) : (D[f] ? A(f + 'Amt') : 0);
 function logRow() {
   const C = calc(), E = check().L.filter(x => x.lv === 'e').length, n = v => v || 0, d = new Date();
   const ts = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
@@ -2534,7 +2546,9 @@ function logRow() {
     ['⑪ 그 밖의 차입금', n(A('bor'))], ['⑪ 관계', REL(D.r11Sp, D.r11Li, D.r11Ot)], ['⑪ 직계존비속 관계', D.r11Li ? D.r11RelLi || D.r11Rel || '' : ''], ['⑪ 그 밖의 관계', D.r11Ot ? D.r11RelOt || D.r11Rel || '' : ''], ['⑫ 차입금 소계', n(C.g12)], ['⑬ 합계', n(C.g13)],
     ['⑮ 계좌이체 금액', n(C.xfer)], ['⑯ 보증금ㆍ대출 승계 금액', n(A('asm'))], ['⑰ 현금 및 그 밖의 지급방식 금액', n(A('cashPay'))], ['⑰ 지급 사유', A('cashPay') ? D.cashWhy || '' : ''],
     ['⑱ 입주 계획', MVN[D.mv] || ''], ['⑱ 입주 예정 년', (D.mv === 'self' || D.mv === 'fam') ? D.mvY || '' : ''], ['⑱ 입주 예정 월', (D.mv === 'self' || D.mv === 'fam') ? D.mvM || '' : ''],
-    ['확인할 곳(오류) 수', E]
+    ['확인할 곳(오류) 수', E],
+    ['⑥ 주택ㆍ토지 금액', SUBA([D.reH, D.reD, D.reE], 'reH', 're')], ['⑥ 임대보증금 금액', SUBA([D.reH, D.reD, D.reE], 'reD', 're')], ['⑥ 기타 금액', SUBA([D.reH, D.reD, D.reE], 'reE', 're')],
+    ['⑩ 회사지원금 금액', SUBA([D.compS, D.compP], 'compS', 'comp')], ['⑩ 사채 금액', SUBA([D.compS, D.compP], 'compP', 'comp')]
   ];
 }
 function saveLog() {
@@ -2546,11 +2560,76 @@ function saveLog() {
   if (i >= 0) a[i] = vals; else a.push(vals);
   LOG.set(a);
 }
+
+/* ---------- LH 업로드 양식 순서로 내보내기 (A 동명, B 호명, C 자금조달계획 제출구분 ~) ---------- */
+const LH_COLS = ['동명', '호명', '자금조달계획 제출구분', '금융기관예금액', '해외예금을 국내 송금한 경우', '해외금융기관명',
+  '주식채권가상화폐 매각대금-주식채권 매각대금', '주식채권가상화폐 매각대금-가상화폐 매각대금',
+  '증여,상속-증여', '증여,상속-증여세 신고여부', '증여,상속-상속', '증여,상속-상속세 신고여부', '증여,상속-부부', '증여,상속-직계존비속', '증여,상속-직계존비속(관계)', '증여,상속-그밖의관계', '증여,상속-그밖의관계(관계)',
+  '현금 등 그 밖의자금', '현금 등 그 밖의 자금-외화', '현금 등 그 밖의 자금-외화반입신고여부', '보유현금', '그 밖의 자산', '그밖의 자산 - 자산종류',
+  '부동산 처분대금 등-주택토지', '부동산 처분대금 등-임대보증금(취득주택 외)', '부동산 처분대금 등-기타', '부동산 처분대금 등-기타-종류',
+  '주택담보대출', '주택담보대출-금융기관명', '신용대출', '신용대출-금융기관명', '사업자대출', '사업자대출-금융기관명', '해외금융기관대출', '해외금융기관대출-금융기관명', '그 밖의 대출', '그 밖의 대출-대출종류',
+  '기존 주택보유여부', '보유건수', '취득주택의 임대보증금', '회사지원금', '사채',
+  '그밖의차입금', '그밖의차입금-부부', '그밖의차입금-직계존비속', '그밖의차입금-직계존비속(관계)', '그밖의차입금-그밖의관계', '그밖의차입금-그밖의관계(관계)',
+  '계좌이체 금액', '보증금및대출승계 금액', '현금및그밖의지급방식 금액', '지급사유',
+  '입주계획(본인입주)', '입주계획(가족입주)', '입주계획(임대)', '입주계획(기타,재건축 등)', '입주예정시기'];
+function lhRow(r) {
+  const H = logRow().map(x => x[0]), g = k => { const i = H.indexOf(k); return i < 0 ? '' : r[i]; }, num = k => +g(k) || 0, has = (k, w) => String(g(k) || '').includes(w), Y = v => v ? 'Y' : '';
+  const site = String(g('동호수') || ''), m = site.match(/(\d+)\s*동\D*?(\d+)\s*호/) || site.match(/^\s*(\d{2,4})\D+(\d{3,4})\s*$/) || [];
+  const one = (flags, tot, k) => { const n = flags.filter(Boolean).length; return !g(k[0]) ? 0 : (n === 1 ? tot : num(k[1])); };
+  const reFlags = [g('⑥ 주택ㆍ토지'), g('⑥ 임대보증금(취득주택 외)'), g('⑥ 기타')], cpFlags = [g('⑩ 회사지원금'), g('⑩ 사채')];
+  const mv = g('⑱ 입주 계획'), mvT = g('⑱ 입주 예정 년') ? `${g('⑱ 입주 예정 년')}-${String(g('⑱ 입주 예정 월') || '').padStart(2, '0')}` : '';
+  return [m[1] || '', m[2] || '', '제출', num('② 금융기관 예금액'), num('② 해외송금액'), g('② 해외 금융기관명'),
+    num('③ 주식ㆍ채권 금액'), num('③ 가상화폐 금액'),
+    num('④ 증여 금액'), g('④ 증여세 신고'), num('④ 상속 금액'), g('④ 상속세 신고'), Y(has('④ 관계', '부부')), Y(has('④ 관계', '직계')), g('④ 직계존비속 관계'), Y(has('④ 관계', '그 밖의')), g('④ 그 밖의 관계'),
+    num('⑤ 현금 등 그 밖의 자금'), num('⑤ 외화 금액'), g('⑤ 외화반입 신고'), Y(g('⑤ 보유 현금')), Y(g('⑤ 그 밖의 자산')), g('⑤ 자산 종류'),
+    g('⑥ 주택ㆍ토지 금액') !== '' ? num('⑥ 주택ㆍ토지 금액') : one(reFlags, num('⑥ 부동산 처분대금 등'), ['⑥ 주택ㆍ토지', '']),
+    g('⑥ 임대보증금 금액') !== '' ? num('⑥ 임대보증금 금액') : one(reFlags, num('⑥ 부동산 처분대금 등'), ['⑥ 임대보증금(취득주택 외)', '']),
+    g('⑥ 기타 금액') !== '' ? num('⑥ 기타 금액') : one(reFlags, num('⑥ 부동산 처분대금 등'), ['⑥ 기타', '']), g('⑥ 기타 종류'),
+    num('⑧ 주택담보대출'), g('⑧ 주택담보대출 기관'), num('⑧ 신용대출'), g('⑧ 신용대출 기관'), num('⑧ 사업자대출'), g('⑧ 사업자대출 기관'), num('⑧ 해외 금융기관 대출'), g('⑧ 해외 금융기관 대출 기관'), num('⑧ 그 밖의 대출'), g('⑧ 그 밖의 대출 종류'),
+    g('⑧ 기존 주택'), g('⑧ 보유 건수'), num('⑨ 취득주택의 임대보증금'),
+    g('⑩ 회사지원금 금액') !== '' ? num('⑩ 회사지원금 금액') : one(cpFlags, num('⑩ 회사지원금ㆍ사채'), ['⑩ 회사지원금', '']),
+    g('⑩ 사채 금액') !== '' ? num('⑩ 사채 금액') : one(cpFlags, num('⑩ 회사지원금ㆍ사채'), ['⑩ 사채', '']),
+    num('⑪ 그 밖의 차입금'), Y(has('⑪ 관계', '부부')), Y(has('⑪ 관계', '직계')), g('⑪ 직계존비속 관계'), Y(has('⑪ 관계', '그 밖의')), g('⑪ 그 밖의 관계'),
+    num('⑮ 계좌이체 금액'), num('⑯ 보증금ㆍ대출 승계 금액'), num('⑰ 현금 및 그 밖의 지급방식 금액'), g('⑰ 지급 사유'),
+    Y(mv === '본인입주'), Y(mv === '본인 외 가족입주'), Y(mv === '임대(전ㆍ월세)'), Y(mv === '그 밖의 경우(재건축 등)'), mvT];
+}
+async function lhExport() {
+  const a = PRIV ? await decAll() : LOG.get();
+  if (!a.length) { await ask('아직 저장된 기록이 없습니다.', '닫기'); return; }
+  await loadXLSX();
+  const rows = a.map(r => lhRow(r).map(v => v === 0 ? '' : v)).sort((x, y) => (+x[0] - +y[0]) || (+x[1] - +y[1]));
+  const ws = XLSX.utils.aoa_to_sheet([LH_COLS, ...rows]);
+  ws['!cols'] = LH_COLS.map((h, i) => ({ wch: i < 2 ? 7 : Math.max(10, Math.min(26, h.length * 1.6)) }));
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'LH양식');
+  const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  XLSX.writeFile(wb, `자금조달_LH양식_${ymd}.xlsx`);
+  await ask(`LH 양식 순서로 엑셀을 '다운로드' 폴더에 저장했습니다. (${a.length}건)\nA 동명 · B 호명 · C 자금조달계획 제출구분부터 양식과 같은 순서입니다. 동·호 순으로 정렬되어 있습니다.`, '확인');
+}
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#logLH')) return;
+  $('#dlgNo').click();
+  try { await lhExport(); } catch (err) { await ask('엑셀을 만들지 못했습니다.\n' + (err && err.message || err), '닫기'); }
+});
+/* 기록 목록(최근 것부터) + 한 건씩 삭제 */
+function logListHtml(a) {
+  if (!a.length) return '';
+  const H = logRow().map(x => x[0]), iN = H.indexOf('성명'), iS = H.indexOf('동호수'), iP = H.indexOf('휴대폰');
+  const rows = a.slice().reverse().map(r => `<li><span class="lt">${esc(String(r[1] || '').slice(5, 16))}</span><span class="lm"><b>${esc(r[iN] || '이름 없음')}</b> ${esc(r[iS] || '')}<small>${esc(r[iP] || '')}</small></span><button type="button" class="ldel" data-rid="${esc(String(r[0]))}">삭제</button></li>`).join('');
+  return `<ul class="loglist">${rows}</ul>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.ldel'); if (!b) return;
+  const rid = b.dataset.rid, nm = b.closest('li').querySelector('.lm b').textContent;
+  $('#dlgNo').click();
+  if (!await ask(`'${nm}' 기록 1건을 지울까요?\n되돌릴 수 없습니다.`, '삭제')) { logMenu(); return; }
+  L2.set(L2.get().filter(r => String(r.rid) !== rid)); LOG.set(LOG.get().filter(r => String(r[0]) !== rid));
+  logMenu();
+});
 async function logMenu() {
   if (!ADMIN) { await adminLogin(); if (!ADMIN) return; }
   const a = PRIV ? await decAll() : LOG.get(); a.sort((x, y) => String(x[1]).localeCompare(String(y[1])));
   const first = a[0] && a[0][1], last = a.length && a[a.length - 1][1];
-  const ok = await ask(`이 PC에 저장된 작성 기록`, '엑셀 받기', `<div class="logbox"><span class="num">${a.length}</span>건${a.length ? `<br>${esc(String(first).slice(0, 10))} ~ ${esc(String(last).slice(0, 10))}` : ''}<br><span class="hint">인쇄할 때마다 한 줄씩 쌓입니다. PC 작성·QR 인식 엑셀은 열 순서가 같아서 아래로 붙이면 합쳐집니다.</span><br><button type="button" class="lnk" id="logClear" style="margin-top:8px">기록 모두 지우기</button></div>`);
+  const ok = await ask(`이 PC에 저장된 작성 기록`, '엑셀 받기', `<div class="logbox"><span class="num">${a.length}</span>건${a.length ? `<br>${esc(String(first).slice(0, 10))} ~ ${esc(String(last).slice(0, 10))}` : ''}<br><span class="hint">인쇄할 때마다 한 줄씩 쌓입니다. PC 작성·QR 인식 엑셀은 열 순서가 같아서 아래로 붙이면 합쳐집니다.</span>${logListHtml(a)}<div style="display:flex;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn" id="logLH" style="padding:8px 12px">LH 양식으로 엑셀 받기</button><button type="button" class="lnk" id="logClear">기록 모두 지우기</button></div></div>`);
   if (!ok) return;
   if (!a.length) { await ask('아직 저장된 기록이 없습니다.', '닫기'); return; }
   try {
