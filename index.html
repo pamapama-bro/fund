@@ -291,10 +291,11 @@ select.tx{padding:10px 12px;border:1.5px solid #cfd5df;border-radius:10px;backgr
 .evr{display:grid;gap:6px}.evr .l{font-weight:700;font-size:15px}.evr input{width:100%}
 .evp h3{text-align:center;font-size:15pt;margin:2mm 0 6mm}
 .evp table{width:100%;border-collapse:collapse;font-size:10pt}
-.evp th,.evp td{border:.3mm solid #000;padding:2.3mm 2mm;text-align:center;vertical-align:middle}
+.evp{padding:12mm 14mm}
+.evp th,.evp td{border:.3mm solid #000;padding:1.7mm 2mm;text-align:center;vertical-align:middle}
 .evp th{background:#fbefc4;font-weight:700}
 .evp .evi{margin-bottom:5mm}.evp .evi td{text-align:left}
-.evp .evt .rs{font-weight:700;color:#a8231b}.evp .evt .rs.why{text-align:left;font-weight:500;font-size:9.5pt}
+.evp .evt .rs{font-weight:700;color:#a8231b}.evp .evt .rs.why{word-break:keep-all}
 .evp .evt .ck{font-size:12pt}
 .evp .evn{font-size:9pt;margin:3mm 0 0}
 .docpage li{margin:2mm 0}
@@ -1498,7 +1499,7 @@ input:focus{box-shadow:0 0 0 3px #9fb6cc88!important}
   <p class="lead">계약하실 집과 금액부터 적어 주세요. 주민등록번호는 여기에 적지 않고, 인쇄한 종이에 직접 쓰시면 됩니다.</p>
   <div class="f"><label class="t">성함</label><input class="tx" data-k="name" autocomplete="name"><div class="err" data-e="name"></div></div>
   <div class="f"><label class="t">휴대폰 번호 </label><input class="tx" data-k="phone" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678"><div class="err" data-e="phone"></div></div>
-  <div class="f"><label class="t">주소</label><input class="tx" data-k="addr" style="width:min(100%,560px)" placeholder="예: 경기도 양주시 회천로 00, 000동 000호"><p class="hint">주민등록등본상의 주소를 적어 주세요.</p><div class="err" data-e="addr"></div></div>
+  <div class="f"><label class="t">주소</label><input class="tx" data-k="addr" style="width:min(100%,560px)" placeholder="주민등록등본상의 주소를 적어 주세요"><div class="err" data-e="addr"></div></div>
   <div class="f"><label class="t">현장</label>
     <div class="sitefix" id="siteFix" hidden></div>
     <select class="tx" id="sitePick" hidden style="width:min(100%,560px)"></select>
@@ -1603,8 +1604,8 @@ input:focus{box-shadow:0 0 0 3px #9fb6cc88!important}
     <div class="err" data-e="comp"></div></div>
   <div class="f"><span class="t"><span class="no">⑪</span>그 밖의 차입금</span>
     <div class="amt"><input data-a="bor" inputmode="numeric"><span class="ko" data-ko="bor"></span></div>
-    <p class="hint"><b>갚아야 하는</b> 차입금은 여기에, <b>갚지 않는</b> 자금은 ④ 증여에 적습니다.</p>
-    <div class="sub-box" data-show="bor>0"><div class="row"><span class="l">빌려준 분과의 관계</span><label class="chk"><input type="checkbox" data-c="r11Sp">배우자</label><label class="chk"><input type="checkbox" data-c="r11Li">부모·자녀 등 직계</label><label class="chk"><input type="checkbox" data-c="r11Ot">그 밖의 관계</label></div>
+    <p class="hint">앞으로 <b>빌릴 예정</b>인 돈입니다. <b>갚아야 하는</b> 돈은 여기에, <b>갚지 않는</b> 자금은 ④ 증여에 적습니다.</p>
+    <div class="sub-box" data-show="bor>0"><div class="row"><span class="l">빌려줄 분과의 관계</span><label class="chk"><input type="checkbox" data-c="r11Sp">배우자</label><label class="chk"><input type="checkbox" data-c="r11Li">부모·자녀 등 직계</label><label class="chk"><input type="checkbox" data-c="r11Ot">그 밖의 관계</label></div>
       <div class="row" data-show="r11Li"><span class="l">└ 직계존비속 관계 <span class="req">필수</span></span><input class="tx" data-k="r11RelLi" placeholder="예: 부, 모"></div>
       <div class="row" data-show="r11Ot"><span class="l">└ 그 밖의 관계 <span class="req">필수</span></span><input class="tx" data-k="r11RelOt" placeholder="예: 친구, 지인"></div></div>
     <div class="err" data-e="bor"></div><div class="warn" data-w="bor"></div></div>
@@ -1632,7 +1633,8 @@ input:focus{box-shadow:0 0 0 3px #9fb6cc88!important}
   <p class="lead">계약 후 <b>처음 입주하는 분</b>을 기준으로 골라 주세요.</p>
   <div class="f"><span class="t"><span class="no">⑱</span>입주 계획</span>
     <div class="chks"><label class="chk"><input type="radio" name="mv" data-r="mv" value="self">본인입주</label><label class="chk"><input type="radio" name="mv" data-r="mv" value="fam">본인 외 가족입주</label><label class="chk"><input type="radio" name="mv" data-r="mv" value="rent">임대 (전·월세)</label><label class="chk"><input type="radio" name="mv" data-r="mv" value="etc">그 밖의 경우</label></div>
-    <p class="hint">'본인입주'는 매수인과 주민등록상 같은 세대가 함께 입주하는 경우, '본인 외 가족입주'는 세대가 분리된 가족이 입주하는 경우입니다.</p>
+    <p class="hint" data-show="_reg" style="color:#a8231b;font-weight:700">규제지역 현장은 본인입주만 선택할 수 있습니다.</p>
+    <p class="hint" data-hide="mv=rent|mv=etc">'본인입주'는 매수인과 주민등록상 같은 세대가 함께 입주하는 경우, '본인 외 가족입주'는 세대가 분리된 가족이 입주하는 경우입니다.</p>
     <div class="sub-box" data-show="mv=self|mv=fam"><div class="row" id="mvRow"><span class="l">입주 예정 시기</span><input class="tx" data-k="mvY" inputmode="numeric" maxlength="4" style="width:90px;text-align:right" placeholder="2029"> 년 <input class="tx" data-k="mvM" inputmode="numeric" maxlength="2" style="width:64px;text-align:right" placeholder="10"> 월</div>
       <p class="hint" style="margin:0" id="mvHint">입주자모집공고의 입주 예정 시기를 적어 주세요.</p></div>
     <div class="err" data-e="mv"></div><div class="warn" data-w="mv"></div></div>
@@ -1708,7 +1710,7 @@ input:focus{box-shadow:0 0 0 3px #9fb6cc88!important}
   <div class="lnk" id="sqL"></div>
   <div class="bt" style="flex-wrap:wrap"><button type="button" class="btn" id="sqCopy">링크 복사</button><button type="button" class="btn" id="sqSave">QR만 그림 저장</button><button type="button" class="btn" id="sqX">닫기</button></div>
   <div class="bt" style="flex-wrap:wrap"><button type="button" class="btn pri" id="sqP1">QR 안내판 인쇄</button></div>
-  <p class="hint" style="margin:6px 0 0">안내판 바탕 그림은 바탕화면 <b>분양업무\안내문\바탕</b> 폴더의 그림을 씁니다. 인쇄 창에서 'PDF로 저장'을 고르면 파일로도 남길 수 있습니다.</p>
+  <p class="hint" style="margin:6px 0 0">안내판 바탕 그림은 바탕화면 <b>자금조달계획서 프로그램\안내문\바탕</b> 폴더의 그림을 씁니다. 인쇄 창에서 'PDF로 저장'을 고르면 파일로도 남길 수 있습니다.</p>
 </div></div>
 <div class="full" id="full" hidden><button type="button" class="btn pri x" id="fullX">닫기</button><div id="fullIn"></div></div>
 
@@ -1786,21 +1788,32 @@ function relCheck(e, st, key, no, li, liT, ot, otT) {
    규제지역 현장이면 금액을 적은 항목마다 가져온 증빙서류를 체크하고, 없으면 미제출 사유를 적음 → 인쇄 시 '증빙자료 제출 목록' 한 장 추가 */
 const REG = () => !!(D.fixSite && D.fixSite.r);
 const EV = [
-  { k: 'dep', g: '자기자금', no: '②', n: '금융기관 예금액', st: 2, docs: ['예금잔액증명서', '기타'], ex: '예: ○개월 이내 예금잔액증명서 발급·제출 예정' },
-  { k: 'stk', g: '자기자금', no: '③', n: '주식·채권·가상화폐 매각대금', st: 2, docs: ['주식거래내역서', '예금잔액증명서 등', '기타'], ex: '예: ○개월 이내 매각 후 거래내역서 제출 예정' },
-  { k: 'g4', why: 1, g: '자기자금', no: '④', n: '증여·상속 등', st: 2, docs: ['증여·상속세 신고서', '납세증명서', '기타'], ex: '예: 증여(상속) 절차 진행 중이며, ○개월 이내 증여(상속) 신고 예정' },
-  { k: 'etc', g: '자기자금', no: '⑤', n: '현금 등 기타', st: 2, docs: ['근로소득원천징수영수증', '소득금액증명원', '기타'], ex: '예: ○개월 이내 소득금액증명원 발급·제출 예정' },
-  { k: 're', g: '자기자금', no: '⑥', n: '부동산 처분대금 등', st: 2, docs: ['부동산 매매계약서', '부동산 임대차계약서', '기타'], ex: '예: 부동산 매매계약 체결 전으로 ○개월 이내 매물 등록(또는 계약체결) 예정' },
-  { k: 'g8', why: 1, g: '차입금 등', no: '⑧', n: '금융기관 대출액', st: 3, docs: ['금융거래 확인서', '부채증명서', '금융기관 대출신청서', '기타'], ex: '예: 대출 신청 전이며, ○개월 이내 ○○은행 주택담보(신용)대출 신청 예정' },
-  { k: 'rent', g: '차입금 등', no: '⑨', n: '임대보증금(취득주택)', st: 3, docs: ['부동산 임대차계약서'], ex: '예: 잔금 지급 이후 임대매물 등록 또는 계약체결 예정' },
-  { k: 'comp', g: '차입금 등', no: '⑩', n: '회사지원금·사채', st: 3, docs: ['금전을 빌린 사실과 그 금액을 확인할 수 있는 서류 등'], ex: '예: 사내기금대출 신청 전(진행 중)이며, ○개월 이내 대출 신청(실행) 예정' },
-  { k: 'bor', why: 1, g: '차입금 등', no: '⑪', n: '그 밖의 차입금', st: 3, docs: ['금전을 빌린 사실과 그 금액을 확인할 수 있는 서류 등'], ex: '예: ○○로부터 ○개월 이내 차입 예정' }
+  { k: 'dep', m: 'chk', g: '자기자금', no: '②', n: '금융기관 예금액', st: 2, docs: ['예금잔액증명서', '기타'], ex: '예: ○개월 이내 예금잔액증명서 발급·제출 예정' },
+  { k: 'stk', m: 'chk', g: '자기자금', no: '③', n: '주식·채권·가상화폐 매각대금', st: 2, docs: ['주식거래내역서', '예금잔액증명서 등', '기타'], ex: '예: ○개월 이내 매각 후 거래내역서 제출 예정' },
+  { k: 'g4', m: 'g4', g: '자기자금', no: '④', n: '증여·상속 등', st: 2, docs: ['증여·상속세 신고서', '납세증명서', '기타'], ex: '예: 증여(상속) 절차 진행 중이며, ○개월 이내 증여(상속) 신고 예정' },
+  { k: 'etc', m: 'chk', g: '자기자금', no: '⑤', n: '현금 등 기타', st: 2, docs: ['근로소득원천징수영수증', '소득금액증명원', '기타'], ex: '예: ○개월 이내 소득금액증명원 발급·제출 예정' },
+  { k: 're', m: 'chk', g: '자기자금', no: '⑥', n: '부동산 처분대금 등', st: 2, docs: ['부동산 매매계약서', '부동산 임대차계약서', '기타'], ex: '예: 부동산 매매계약 체결 전으로 ○개월 이내 매물 등록(또는 계약체결) 예정' },
+  { k: 'g8', m: 'or', g: '차입금 등', no: '⑧', n: '금융기관 대출액', st: 3, docs: ['금융거래 확인서', '부채증명서', '금융기관 대출신청서', '기타'], ex: '예: 입주 전 2개월 이내 모기지론 신청 예정' },
+  { k: 'rent', m: 'or', g: '차입금 등', no: '⑨', n: '임대보증금(취득주택)', st: 3, docs: ['부동산 임대차계약서'], ex: '예: 잔금 지급 이후 임대매물 등록 또는 계약체결 예정' },
+  { k: 'comp', m: 'or', g: '차입금 등', no: '⑩', n: '회사지원금·사채', st: 3, docs: ['금전을 빌린 사실과 그 금액을 확인할 수 있는 서류 등'], ex: '예: 사내기금대출 신청 전(진행 중)이며, ○개월 이내 대출 신청(실행) 예정' },
+  { k: 'bor', m: 'or', g: '차입금 등', no: '⑪', n: '그 밖의 차입금', st: 3, lbl: ['빌릴 금액을 확인할 수 있는 서류 (차용증 등)'], docs: ['금전을 빌린 사실과 그 금액을 확인할 수 있는 서류 등'], ex: '예: ○○로부터 ○개월 이내 차입 예정' }
 ];
 const evAmt = x => x.k === 'g4' ? A('gift') + A('inh') : x.k === 'g8' ? A('lnM') + A('lnC') + A('lnB') + A('lnO') + A('lnE') : A(x.k);
 const evOn = (x, i) => !!D['ev_' + x.k + '_' + i];
-const evAny = x => x.docs.some((_, i) => evOn(x, i));
+/* 방식: chk = 서류 체크 필수(②③⑤⑥) / or = 체크하거나 미제출 사유(차입금 ⑧⑨⑩⑪) / g4 = 신고했으면 체크 필수, 미신고면 미제출 사유만 */
+const g4Dec = () => (A('gift') && D.giftTax === 'y') || (A('inh') && D.inhTax === 'y');
+const g4Und = () => (A('gift') && D.giftTax === 'n') || (A('inh') && D.inhTax === 'n');
+const evShowChk = x => x.m === 'g4' ? g4Dec() : true;
+const evShowWhy = x => x.m === 'g4' ? g4Und() : x.m === 'or' && !evAny(x);
+const evBox = x => REG() && evAmt(x) > 0 && (x.m !== 'g4' || g4Dec() || g4Und());
+const evAny = x => evShowChk(x) && x.docs.some((_, i) => evOn(x, i));
 const evWhy = x => String(D['evR_' + x.k] || '').trim();
-const evStat = x => !evAmt(x) ? '해당없음' : evAny(x) ? '제출완료' : x.why ? evWhy(x) : '해당없음';
+function evStat(x) {
+  if (!evAmt(x)) return '해당없음';
+  if (x.m === 'g4') { const a = []; if (g4Dec()) a.push(evAny(x) ? '제출완료' : '미제출'); if (g4Und()) a.push(evWhy(x)); return a.filter(Boolean).join(' / ') || '미제출'; }
+  if (evAny(x)) return '제출완료';
+  return x.m === 'or' ? evWhy(x) || '미제출' : '미제출';
+}
 function check() {
   D.asm = 0; D.cashPay = 0;
   const C = calc(), L = [];
@@ -1868,7 +1881,7 @@ function check() {
   if ((D.compS || D.compP) && !A('comp')) e(3, 'comp', '⑩ 항목을 골랐는데 금액이 없습니다. 금액을 적거나 체크를 풀어 주세요.');
   if ((D.r11Sp || D.r11Li || D.r11Ot) && !A('bor')) e(3, 'bor', '⑪ 관계를 골랐는데 차입금 금액이 없습니다. 금액을 적거나 체크를 풀어 주세요.');
   [['lnM', 'lnMB', '주택담보대출'], ['lnC', 'lnCB', '신용대출'], ['lnB', 'lnBB', '사업자대출'], ['lnO', 'lnOB', '해외 금융기관 대출'], ['lnE', 'lnEK', '그 밖의 대출']].forEach(([a, b, n]) => { if (!A(a) && D[b]) e(3, 'g8', `${n} 금융기관명은 적었는데 금액이 없습니다. 금액을 적거나 이름을 지워 주세요.`); });
-  if (A('bor') && !D.r11Sp && !D.r11Li && !D.r11Ot) e(3, 'bor', '빌려준 분과의 관계를 골라 주세요.');
+  if (A('bor') && !D.r11Sp && !D.r11Li && !D.r11Ot) e(3, 'bor', '빌려줄 분과의 관계를 골라 주세요.');
   if (A('bor') && D.r11Li && !String(D.r11RelLi || '').trim()) e(3, 'bor', '⑪ 직계존비속이 누구인지 적어 주세요. (예: 부, 모)');
   if (A('bor') && D.r11Ot && !String(D.r11RelOt || '').trim()) e(3, 'bor', '⑪ 그 밖의 관계가 누구인지 적어 주세요. (예: 친구, 지인)');
   if (A('bor')) relCheck(e, 3, 'bor', '⑪', D.r11Li, D.r11RelLi, D.r11Ot, D.r11RelOt);
@@ -1883,7 +1896,11 @@ function check() {
   // 5
   if (!D.mv) e(5, 'mv', '입주 계획을 골라 주세요.');
   if ((D.mv === 'self' || D.mv === 'fam')) { const y = parseInt(D.mvY), m = parseInt(D.mvM); if (!(y >= 2026 && y <= 2040) || !(m >= 1 && m <= 12)) e(5, 'mv', '입주 예정 년·월을 바르게 적어 주세요. (예: 2029년 10월)'); }
-  if (REG()) EV.forEach(x => { if (x.why && evAmt(x) && !evAny(x) && !evWhy(x)) e(x.st, x.k, `${x.no} ${x.n}의 증빙자료를 체크하거나, 없으면 미제출 사유를 적어 주세요.`); });
+  if (REG()) EV.forEach(x => { if (!evAmt(x)) return;
+    if (x.m === 'chk' && !evAny(x)) e(x.st, x.k, `${x.no} ${x.n}의 증빙자료를 체크해 주세요.`);
+    if (x.m === 'or' && !evAny(x) && !evWhy(x)) e(x.st, x.k, `${x.no} ${x.n}의 증빙자료를 체크하거나, 없으면 미제출 사유를 적어 주세요.`);
+    if (x.m === 'g4') { if (g4Dec() && !evAny(x)) e(x.st, x.k, '④ 신고한 증여·상속의 증빙자료(신고서·납세증명서 등)를 체크해 주세요.'); if (g4Und() && !evWhy(x)) e(x.st, x.k, '④ 증여·상속 미신고 사유를 적어 주세요.'); } });
+  if (REG() && D.mv && D.mv !== 'self') e(5, 'mv', '규제지역은 본인입주만 선택할 수 있습니다.');
   if (D.mv === 'rent') w(5, 'mv', '공공분양 주택은 거주의무기간이 있을 수 있습니다. 입주자모집공고를 꼭 확인해 주세요.');
   return { L, C };
 }
@@ -1891,7 +1908,8 @@ function check() {
 /* ---------- 화면 그리기 ---------- */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 EV.forEach(x => { const an = document.querySelector(`[data-e="${x.k}"]`); if (!an) return;
-  an.insertAdjacentHTML('beforebegin', `<div class="evbox" data-show="_reg&${x.k}>0"><div class="evh">${x.no} 증빙자료 <small>규제지역 제출</small></div><p class="hint" style="margin:0">${x.why ? '가져오신 서류에 체크해 주세요. 없으면 아래에 미제출 사유를 꼭 적어 주세요.' : '가져오신 서류에 체크해 주세요. 체크하지 않으면 \'해당없음\'으로 표시됩니다.'}</p><div class="chks">${x.docs.map((d, i) => `<label class="chk"><input type="checkbox" data-c="ev_${x.k}_${i}">${d}</label>`).join('')}</div>${x.why ? `<div class="evr" data-show="_evn_${x.k}"><span class="l">미제출 사유 <span class="req">필수</span></span><input class="tx" data-k="evR_${x.k}" placeholder="${esc(x.ex)}"></div>` : ''}</div>`); });
+  const hint = x.m === 'chk' ? '가져오신 서류에 체크해 주세요. <b>필수</b>입니다.' : x.m === 'or' ? '가져오신 서류에 체크해 주세요. 없으면 아래에 미제출 사유를 꼭 적어 주세요.' : '<span data-show="_evc_g4">신고하셨으면 가져오신 서류에 꼭 체크해 주세요.</span><span data-show="_evw_g4"> 미신고분은 아래에 미제출 사유를 꼭 적어 주세요.</span>';
+  an.insertAdjacentHTML('beforebegin', `<div class="evbox" data-show="_evb_${x.k}"><div class="evh">${x.no} 증빙자료 <small>규제지역 제출</small></div><p class="hint" style="margin:0">${hint}</p><div class="chks" data-show="_evc_${x.k}">${x.docs.map((d, i) => `<label class="chk"><input type="checkbox" data-c="ev_${x.k}_${i}">${(x.lbl && x.lbl[i]) || d}</label>`).join('')}</div>${x.m !== 'chk' ? `<div class="evr" data-show="_evw_${x.k}"><span class="l">${x.m === 'g4' ? '미신고 사유' : '미제출 사유'} <span class="req">필수</span></span><input class="tx" data-k="evR_${x.k}" maxlength="80" placeholder="${esc(x.ex)}"></div>` : ''}</div>`); });
 const STEPS = ['기본 정보', '자기자금', '차입금', '조달자금 지급방식', '입주 계획', '확인 · 인쇄'];
 function showCond(expr) { // "co=co", "gift>0", "a|b"
   if (expr.includes('&')) return expr.split('&').every(x => showCond(x));
@@ -1923,11 +1941,14 @@ document.querySelectorAll('section.step').forEach(sec => { const h = sec.querySe
 function refresh() {
   /* 주택담보대출 금액이 있으면 기존 주택 보유 여부는 '미보유'로 자동 선택(공공분양) */
   if (A('lnM')) { if (D.own !== 'no') { D.own = 'no'; D.ownN = ''; save(); } }
+  /* 규제지역은 본인입주만 (2026.12.11 차장님 요청) */
+  if (REG() && D.mv !== 'self') { D.mv = 'self'; save(); }
+  $$('[data-r="mv"]').forEach(r => { r.checked = r.value === D.mv; r.disabled = REG() && r.value !== 'self'; r.closest('label')?.classList.toggle('off', r.disabled); });
   $$('[data-r="own"]').forEach(r => { r.checked = r.value === D.own; r.disabled = !!A('lnM') && r.value === 'yes'; r.closest('label')?.classList.toggle('off', r.disabled); });
   { const oi = $('[data-a="opt"]'); if (oi) { if (D.optNone && A('opt')) { D.opt = 0; oi.value = ''; } oi.disabled = !!D.optNone; } }
   drawFix(); try { applyUnit(); } catch (_) { }
   const { L, C } = check();
-  D._reg = REG(); EV.forEach(x => { D['_evn_' + x.k] = !evAny(x); });
+  D._reg = REG(); EV.forEach(x => { D['_evb_' + x.k] = evBox(x); D['_evc_' + x.k] = evShowChk(x); D['_evw_' + x.k] = evShowWhy(x); });
   D._stkM = [D.stkS, D.stkC].filter(Boolean).length > 1; D._reM = [D.reH, D.reD, D.reE].filter(Boolean).length > 1; D._compM = [D.compS, D.compP].filter(Boolean).length > 1;
   $$('[data-show]').forEach(el => { el.style.display = showCond(el.dataset.show) ? '' : 'none'; });
   $$('[data-hide]').forEach(el => { el.style.display = showCond(el.dataset.hide) ? 'none' : ''; });
@@ -2016,7 +2037,7 @@ function evPageHtml() {
     its.forEach((x, xi) => {
       const st = evStat(x), cls = st === '제출완료' ? 'ok' : st === '해당없음' ? 'na' : 'why';
       x.docs.forEach((doc, i) => {
-        rows += `<tr>${xi === 0 && i === 0 ? `<td class="g" rowspan="${gn}">${g}</td>` : ''}${i === 0 ? `<td class="it" rowspan="${x.docs.length}">${x.n}</td>` : ''}<td class="dc">${doc}</td><td class="ck">${evAmt(x) && evOn(x, i) ? '○' : ''}</td>${i === 0 ? `<td class="rs ${cls}" rowspan="${x.docs.length}">${esc(st)}</td>` : ''}</tr>`;
+        rows += `<tr>${xi === 0 && i === 0 ? `<td class="g" rowspan="${gn}">${g}</td>` : ''}${i === 0 ? `<td class="it" rowspan="${x.docs.length}">${x.n}</td>` : ''}<td class="dc">${doc}</td><td class="ck">${evAmt(x) && evShowChk(x) && evOn(x, i) ? '○' : ''}</td>${i === 0 ? `<td class="rs ${cls}" rowspan="${x.docs.length}">${esc(st)}</td>` : ''}</tr>`;
       });
     });
   });
@@ -2172,7 +2193,7 @@ $('#printBtn').addEventListener('click', async () => {
     if (!await ask(`[관리자 예외 인쇄]\n고칠 곳 ${E.length}개가 남은 상태로 인쇄합니다.\n${list}\n\n이 손님만 예외로 인쇄할까요? 기록 엑셀에 '관리자 예외'로 남습니다.`, '예외로 인쇄')) return;
     D.excAt = (() => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; })(); D.excErr = E.map(x => x.msg).join(' / '); save();
   } else { delete D.excAt; delete D.excErr; }
-  $('#printRoot').innerHTML = sheetHtml() + docPageHtml() + evPageHtml();
+  $('#printRoot').innerHTML = sheetHtml() + evPageHtml(); // 유의사항(뒤쪽) 장은 인쇄 안 함 (2026.12.11 차장님 요청)
   fitPrint(); try { saveLog(); } catch (_) { }
   setTimeout(() => print(), 60);
 });
@@ -2199,6 +2220,12 @@ function fitPrint() {
     sh.style.zoom = ''; sh.style.minHeight = '0';
     const H = () => sh.scrollHeight;
     if (sh.matches('.hwpb')) fitCells(sh, 1);
+    if (sh.matches('.evp')) {
+      /* 증빙자료 목록: 폭은 A4 그대로(가운데), 넘치면 표 글씨·칸만 줄임. 긴 미제출 사유는 그 칸만 더 작게 */
+      sh.querySelectorAll('.rs.why').forEach(td => { const n = td.textContent.length; td.style.fontSize = n > 70 ? '7.5pt' : n > 40 ? '8.5pt' : ''; });
+      let fs = 10, pd = 1.7; const t = sh.querySelector('.evt');
+      while (H() > LIMIT && fs > 7) { fs -= 0.25; pd = Math.max(0.6, pd - 0.1); t.style.fontSize = fs + 'pt'; t.querySelectorAll('td,th').forEach(c => c.style.padding = pd + 'mm 2mm'); }
+    }
     if (sh.matches('.hwpf:not(.hwpb)')) {
       /* 폭은 A4 그대로 두고 글씨 크기만 줄여서 한 장에 맞춤 */
       let k = 1; fitCells(sh, 1);
@@ -2326,7 +2353,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261211-1535'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261211-1635'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
@@ -2577,7 +2604,7 @@ $('#smBody').addEventListener('click', async e => {
 });
 let SQ = null;
 /* ---------- 현장 QR 안내판 (바탕 그림 + 현장 QR + 현장명) ---------- */
-const POS_SIGN = {"qr": [0.31048387096774194, 0.47605473204104903, 0.3790322580645161, 0.26795895096921324], "site": [0.06048387096774194, 0.5645161290322581, 0.20667046750285062]}, POS_FLOW = {"qr": [0.5850546305931322, 0.43920595533498763, 0.12986872648683265, 0.09181141439205957]};
+const POS_SIGN = {"qr": [0.31048387096774194, 0.47605473204104903, 0.3790322580645161, 0.26795895096921324], "site": [0.06048387096774194, 0.5645161290322581, 0.2160775370581528]}, POS_FLOW = {"qr": [0.5850546305931322, 0.43920595533498763, 0.12986872648683265, 0.09181141439205957]};
 function qrDataURL(url, px = 1000) {
   const q = qrcode(0, 'M'); q.addData(url, 'Byte'); q.make();
   const n = q.getModuleCount(), qz = 1, cv = document.createElement('canvas'); cv.width = cv.height = px;
@@ -2588,7 +2615,7 @@ function qrDataURL(url, px = 1000) {
 function posterHtml(kind) {
   const f = SQ.f, qd = SQ.qr, P = kind === 'sign' ? POS_SIGN : POS_FLOW, [x, y, w, h] = P.qr;
   const bg = kind === 'sign' ? `../안내문/바탕/QR_안내판_${f.r ? '규제지역' : '비규제지역'}.jpg` : '../안내문/바탕/자금조달계획서_작성순서_안내.jpg';
-  return `<div class="posterP"><img class="pbg" src="${bg}" onerror="this.closest('.posterP').classList.add('nobg')"><img class="pqr" src="${qd}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">${kind === 'sign' ? `<div class="psite" style="left:${P.site[0] * 100}%;width:${(P.site[1] - P.site[0]) * 100}%;top:${P.site[2] * 100}%">${esc(f.n)}</div>` : ''}<div class="pmiss">바탕 그림을 찾지 못했습니다.<br>바탕화면 분양업무\\안내문\\바탕 폴더가 있는지 확인해 주세요.</div></div>`;
+  return `<div class="posterP"><img class="pbg" src="${bg}" onerror="this.closest('.posterP').classList.add('nobg')"><img class="pqr" src="${qd}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">${kind === 'sign' ? `<div class="psite" style="left:${P.site[0] * 100}%;width:${(P.site[1] - P.site[0]) * 100}%;top:${P.site[2] * 100}%">${esc(f.n)}</div>` : ''}<div class="pmiss">바탕 그림을 찾지 못했습니다.<br>바탕화면 자금조달계획서 프로그램\\안내문\\바탕 폴더가 있는지 확인해 주세요.</div></div>`;
 }
 async function showSiteQR(f) {
   if (!f) return;
@@ -2648,7 +2675,7 @@ function logRow() {
     ['확인할 곳(오류) 수', E],
     ['⑥ 주택ㆍ토지 금액', SUBA([D.reH, D.reD, D.reE], 'reH', 're')], ['⑥ 임대보증금 금액', SUBA([D.reH, D.reD, D.reE], 'reD', 're')], ['⑥ 기타 금액', SUBA([D.reH, D.reD, D.reE], 'reE', 're')],
     ['⑩ 회사지원금 금액', SUBA([D.compS, D.compP], 'compS', 'comp')], ['⑩ 사채 금액', SUBA([D.compS, D.compP], 'compP', 'comp')],
-    ['증빙자료 제출 여부', REG() ? EV.filter(evAmt).map(x => `${x.no} ${evStat(x) === '제출완료' ? '제출완료(' + x.docs.filter((_, i) => evOn(x, i)).join('·') + ')' : '미제출: ' + evStat(x)}`).join(' / ') : '비규제'],
+    ['증빙자료 제출 여부', REG() ? EV.filter(evAmt).map(x => `${x.no} ${evStat(x) === '제출완료' ? '제출완료(' + x.docs.filter((_, i) => evOn(x, i)).join('·') + ')' : evStat(x)}`).join(' / ') : '비규제'],
     ['관리자 예외 인쇄', D.excAt || ''], ['예외 당시 고칠 곳', D.excAt ? D.excErr || '' : '']
   ];
 }
