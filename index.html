@@ -2326,7 +2326,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261211-1525'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261211-1530'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
@@ -2352,12 +2352,12 @@ function fmtPhone(v) {
 function siteLabel() { return [D.fixSite && D.fixSite.n, D.site].filter(Boolean).join(' '); }
 function drawFix() {
   const f = D.fixSite, box = $('#siteFix'), pick = $('#sitePick'), sites = getSites();
-  box.hidden = !f; if (f) box.innerHTML = `${esc(f.n)}${f.y ? ` <span>· 입주 예정 ${f.y}년 ${f.m}월</span>` : ''}`;
-  $('#sTag').hidden = $('#phS').hidden = $('#qvS').hidden = !f; if (f) { $('#sTag').textContent = '현장 · ' + f.n; $('#phS').textContent = f.n; $('#qvS').textContent = f.n; }
+  box.hidden = !f; if (f) box.innerHTML = `${esc(f.n)}${f.y ? ` <span>· 입주 예정 ${f.y}년 ${f.m}월</span>` : ''} <span>· ${f.r ? '<b style="color:#a8231b">규제지역</b> (증빙자료 체크 나옴)' : '비규제지역'}</span>`;
+  $('#sTag').hidden = $('#phS').hidden = $('#qvS').hidden = !f; if (f) { $('#sTag').textContent = '현장 · ' + f.n + (f.r ? ' · 규제' : ''); $('#phS').textContent = f.n; $('#qvS').textContent = f.n; }
   pick.hidden = !!FIX_HASH || !DESK || !sites.length;
   if (!pick.hidden) {
     const cur = f ? f.n : '';
-    pick.innerHTML = `<option value="">현장 선택 (입주일 자동)</option>` + sites.map((x, i) => `<option value="${i}"${x.n === cur ? ' selected' : ''}>${esc(x.n)}${x.y ? ` · 입주 ${x.y}.${x.m}` : ''}</option>`).join('') + (f && !sites.some(x => x.n === f.n) ? `<option selected>${esc(f.n)} (손님 QR)</option>` : '');
+    pick.innerHTML = `<option value="">현장 선택 (입주일 자동)</option>` + sites.map((x, i) => `<option value="${i}"${x.n === cur ? ' selected' : ''}>${esc(x.n)}${x.y ? ` · 입주 ${x.y}.${x.m}` : ''}${x.r ? ' · 규제지역' : ''}</option>`).join('') + (f && !sites.some(x => x.n === f.n) ? `<option selected>${esc(f.n)} (손님 QR)</option>` : '');
   }
   $('#siteIn').placeholder = f ? '동호수 (예: 101동 1203호)' : '예: 양주회천 A-26블록 101동 1203호';
   /* 현장이 정해져 있으면 동 · 호 칸을 따로 */
