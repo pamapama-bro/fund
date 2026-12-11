@@ -1442,12 +1442,12 @@ input:focus{box-shadow:0 0 0 3px #9fb6cc88!important}
 .posterP{position:relative;width:100%;aspect-ratio:210/297;background:#DCE7F0;overflow:hidden;border-radius:6px}
 .posterP .pbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .posterP .pqr{position:absolute;image-rendering:pixelated}
-.posterP .psite{position:absolute;left:4%;right:4%;transform:translateY(-50%);text-align:center;color:#DCE7F0;font-weight:800;font-size:4.2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.posterP .psite{position:absolute;transform:translateY(-50%);text-align:left;color:#DCE7F0;font-weight:800;font-size:3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .posterP{container-type:inline-size}
 .posterP .pmiss{display:none;position:absolute;left:6%;right:6%;top:6%;padding:12px;background:#fff;border:2px solid #D23A3A;color:#D23A3A;font-weight:700;text-align:center;border-radius:10px}
 .posterP.nobg .pmiss{display:block}
 #sqPrev{margin:8px 0}
-@media print{ #printRoot .posterP{width:210mm;height:297mm;aspect-ratio:auto;border-radius:0} #printRoot .posterP .psite{font-size:8.8mm} }
+@media print{ #printRoot .posterP{width:210mm;height:297mm;aspect-ratio:auto;border-radius:0} #printRoot .posterP .psite{font-size:6.3mm} }
 </style>
 </head>
 <body>
@@ -1696,7 +1696,7 @@ input:focus{box-shadow:0 0 0 3px #9fb6cc88!important}
   <div id="sqPrev"></div>
   <div class="lnk" id="sqL"></div>
   <div class="bt" style="flex-wrap:wrap"><button type="button" class="btn" id="sqCopy">링크 복사</button><button type="button" class="btn" id="sqSave">QR만 그림 저장</button><button type="button" class="btn" id="sqX">닫기</button></div>
-  <div class="bt" style="flex-wrap:wrap"><button type="button" class="btn pri" id="sqP1">QR 안내판 인쇄</button><button type="button" class="btn pri" id="sqP2">작성 순서 안내 인쇄</button></div>
+  <div class="bt" style="flex-wrap:wrap"><button type="button" class="btn pri" id="sqP1">QR 안내판 인쇄</button></div>
   <p class="hint" style="margin:6px 0 0">안내판 바탕 그림은 바탕화면 <b>분양업무\안내문\바탕</b> 폴더의 그림을 씁니다. 인쇄 창에서 'PDF로 저장'을 고르면 파일로도 남길 수 있습니다.</p>
 </div></div>
 <div class="full" id="full" hidden><button type="button" class="btn pri x" id="fullX">닫기</button><div id="fullIn"></div></div>
@@ -2272,7 +2272,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261211-1340'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261211-1415'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
@@ -2523,7 +2523,7 @@ $('#smBody').addEventListener('click', async e => {
 });
 let SQ = null;
 /* ---------- 현장 QR 안내판 (바탕 그림 + 현장 QR + 현장명) ---------- */
-const POS_SIGN = {"qr": [0.2903225806451613, 0.3848346636259977, 0.41935483870967744, 0.29646522234891676], "site": [0.5, 0.17103762827822122]}, POS_FLOW = {"qr": [0.5850546305931322, 0.43920595533498763, 0.12986872648683265, 0.09181141439205957]};
+const POS_SIGN = {"qr": [0.31048387096774194, 0.47605473204104903, 0.3790322580645161, 0.26795895096921324], "site": [0.06048387096774194, 0.5645161290322581, 0.20667046750285062]}, POS_FLOW = {"qr": [0.5850546305931322, 0.43920595533498763, 0.12986872648683265, 0.09181141439205957]};
 function qrDataURL(url, px = 1000) {
   const q = qrcode(0, 'M'); q.addData(url, 'Byte'); q.make();
   const n = q.getModuleCount(), qz = 1, cv = document.createElement('canvas'); cv.width = cv.height = px;
@@ -2534,7 +2534,7 @@ function qrDataURL(url, px = 1000) {
 function posterHtml(kind) {
   const f = SQ.f, qd = SQ.qr, P = kind === 'sign' ? POS_SIGN : POS_FLOW, [x, y, w, h] = P.qr;
   const bg = kind === 'sign' ? `../안내문/바탕/QR_안내판_${f.r ? '규제지역' : '비규제지역'}.jpg` : '../안내문/바탕/자금조달계획서_작성순서_안내.jpg';
-  return `<div class="posterP"><img class="pbg" src="${bg}" onerror="this.closest('.posterP').classList.add('nobg')"><img class="pqr" src="${qd}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">${kind === 'sign' ? `<div class="psite" style="top:${P.site[1] * 100}%">${esc(f.n)}</div>` : ''}<div class="pmiss">바탕 그림을 찾지 못했습니다.<br>바탕화면 분양업무\\안내문\\바탕 폴더가 있는지 확인해 주세요.</div></div>`;
+  return `<div class="posterP"><img class="pbg" src="${bg}" onerror="this.closest('.posterP').classList.add('nobg')"><img class="pqr" src="${qd}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">${kind === 'sign' ? `<div class="psite" style="left:${P.site[0] * 100}%;width:${(P.site[1] - P.site[0]) * 100}%;top:${P.site[2] * 100}%">${esc(f.n)}</div>` : ''}<div class="pmiss">바탕 그림을 찾지 못했습니다.<br>바탕화면 분양업무\\안내문\\바탕 폴더가 있는지 확인해 주세요.</div></div>`;
 }
 async function showSiteQR(f) {
   if (!f) return;
@@ -2544,7 +2544,6 @@ async function showSiteQR(f) {
 }
 function printPoster(kind) { $('#printRoot').innerHTML = posterHtml(kind); setTimeout(() => print(), 300); }
 $('#sqP1').addEventListener('click', () => printPoster('sign'));
-$('#sqP2').addEventListener('click', () => printPoster('flow'));
 $('#sqX').addEventListener('click', () => { $('#sq').hidden = true; });
 $('#sqCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(SQ.url); $('#sqCopy').textContent = '복사했습니다 ✓'; } catch (_) { $('#sqCopy').textContent = '복사 실패'; } setTimeout(() => $('#sqCopy').textContent = '링크 복사', 2000); });
 $('#sqSave').addEventListener('click', () => { const a = document.createElement('a'); a.href = SQ.qr; a.download = (SQ.f.n || '현장').replace(/[^0-9A-Za-z가-힣 ._-]/g, '').trim() + '_QR.png'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1500); });
