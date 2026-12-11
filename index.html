@@ -1788,19 +1788,19 @@ const REG = () => !!(D.fixSite && D.fixSite.r);
 const EV = [
   { k: 'dep', g: '자기자금', no: '②', n: '금융기관 예금액', st: 2, docs: ['예금잔액증명서', '기타'], ex: '예: ○개월 이내 예금잔액증명서 발급·제출 예정' },
   { k: 'stk', g: '자기자금', no: '③', n: '주식·채권·가상화폐 매각대금', st: 2, docs: ['주식거래내역서', '예금잔액증명서 등', '기타'], ex: '예: ○개월 이내 매각 후 거래내역서 제출 예정' },
-  { k: 'g4', g: '자기자금', no: '④', n: '증여·상속 등', st: 2, docs: ['증여·상속세 신고서', '납세증명서', '기타'], ex: '예: 증여(상속) 절차 진행 중이며, ○개월 이내 증여(상속) 신고 예정' },
+  { k: 'g4', why: 1, g: '자기자금', no: '④', n: '증여·상속 등', st: 2, docs: ['증여·상속세 신고서', '납세증명서', '기타'], ex: '예: 증여(상속) 절차 진행 중이며, ○개월 이내 증여(상속) 신고 예정' },
   { k: 'etc', g: '자기자금', no: '⑤', n: '현금 등 기타', st: 2, docs: ['근로소득원천징수영수증', '소득금액증명원', '기타'], ex: '예: ○개월 이내 소득금액증명원 발급·제출 예정' },
   { k: 're', g: '자기자금', no: '⑥', n: '부동산 처분대금 등', st: 2, docs: ['부동산 매매계약서', '부동산 임대차계약서', '기타'], ex: '예: 부동산 매매계약 체결 전으로 ○개월 이내 매물 등록(또는 계약체결) 예정' },
-  { k: 'g8', g: '차입금 등', no: '⑧', n: '금융기관 대출액', st: 3, docs: ['금융거래 확인서', '부채증명서', '금융기관 대출신청서', '기타'], ex: '예: 대출 신청 전이며, ○개월 이내 ○○은행 주택담보(신용)대출 신청 예정' },
+  { k: 'g8', why: 1, g: '차입금 등', no: '⑧', n: '금융기관 대출액', st: 3, docs: ['금융거래 확인서', '부채증명서', '금융기관 대출신청서', '기타'], ex: '예: 대출 신청 전이며, ○개월 이내 ○○은행 주택담보(신용)대출 신청 예정' },
   { k: 'rent', g: '차입금 등', no: '⑨', n: '임대보증금(취득주택)', st: 3, docs: ['부동산 임대차계약서'], ex: '예: 잔금 지급 이후 임대매물 등록 또는 계약체결 예정' },
   { k: 'comp', g: '차입금 등', no: '⑩', n: '회사지원금·사채', st: 3, docs: ['금전을 빌린 사실과 그 금액을 확인할 수 있는 서류 등'], ex: '예: 사내기금대출 신청 전(진행 중)이며, ○개월 이내 대출 신청(실행) 예정' },
-  { k: 'bor', g: '차입금 등', no: '⑪', n: '그 밖의 차입금', st: 3, docs: ['금전을 빌린 사실과 그 금액을 확인할 수 있는 서류 등'], ex: '예: ○○로부터 ○개월 이내 차입 예정' }
+  { k: 'bor', why: 1, g: '차입금 등', no: '⑪', n: '그 밖의 차입금', st: 3, docs: ['금전을 빌린 사실과 그 금액을 확인할 수 있는 서류 등'], ex: '예: ○○로부터 ○개월 이내 차입 예정' }
 ];
 const evAmt = x => x.k === 'g4' ? A('gift') + A('inh') : x.k === 'g8' ? A('lnM') + A('lnC') + A('lnB') + A('lnO') + A('lnE') : A(x.k);
 const evOn = (x, i) => !!D['ev_' + x.k + '_' + i];
 const evAny = x => x.docs.some((_, i) => evOn(x, i));
 const evWhy = x => String(D['evR_' + x.k] || '').trim();
-const evStat = x => !evAmt(x) ? '해당없음' : evAny(x) ? '제출완료' : evWhy(x);
+const evStat = x => !evAmt(x) ? '해당없음' : evAny(x) ? '제출완료' : x.why ? evWhy(x) : '해당없음';
 function check() {
   D.asm = 0; D.cashPay = 0;
   const C = calc(), L = [];
@@ -1883,7 +1883,7 @@ function check() {
   // 5
   if (!D.mv) e(5, 'mv', '입주 계획을 골라 주세요.');
   if ((D.mv === 'self' || D.mv === 'fam')) { const y = parseInt(D.mvY), m = parseInt(D.mvM); if (!(y >= 2026 && y <= 2040) || !(m >= 1 && m <= 12)) e(5, 'mv', '입주 예정 년·월을 바르게 적어 주세요. (예: 2029년 10월)'); }
-  if (REG()) EV.forEach(x => { if (evAmt(x) && !evAny(x) && !evWhy(x)) e(x.st, x.k, `${x.no} ${x.n}의 증빙자료를 체크하거나, 없으면 미제출 사유를 적어 주세요.`); });
+  if (REG()) EV.forEach(x => { if (x.why && evAmt(x) && !evAny(x) && !evWhy(x)) e(x.st, x.k, `${x.no} ${x.n}의 증빙자료를 체크하거나, 없으면 미제출 사유를 적어 주세요.`); });
   if (D.mv === 'rent') w(5, 'mv', '공공분양 주택은 거주의무기간이 있을 수 있습니다. 입주자모집공고를 꼭 확인해 주세요.');
   return { L, C };
 }
@@ -1891,7 +1891,7 @@ function check() {
 /* ---------- 화면 그리기 ---------- */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 EV.forEach(x => { const an = document.querySelector(`[data-e="${x.k}"]`); if (!an) return;
-  an.insertAdjacentHTML('beforebegin', `<div class="evbox" data-show="_reg&${x.k}>0"><div class="evh">${x.no} 증빙자료 <small>규제지역 제출</small></div><p class="hint" style="margin:0">가져오신 서류에 체크해 주세요. 없으면 아래에 미제출 사유를 적어 주세요.</p><div class="chks">${x.docs.map((d, i) => `<label class="chk"><input type="checkbox" data-c="ev_${x.k}_${i}">${d}</label>`).join('')}</div><div class="evr" data-show="_evn_${x.k}"><span class="l">미제출 사유 <span class="req">필수</span></span><input class="tx" data-k="evR_${x.k}" placeholder="${esc(x.ex)}"></div></div>`); });
+  an.insertAdjacentHTML('beforebegin', `<div class="evbox" data-show="_reg&${x.k}>0"><div class="evh">${x.no} 증빙자료 <small>규제지역 제출</small></div><p class="hint" style="margin:0">${x.why ? '가져오신 서류에 체크해 주세요. 없으면 아래에 미제출 사유를 꼭 적어 주세요.' : '가져오신 서류에 체크해 주세요. 체크하지 않으면 \'해당없음\'으로 표시됩니다.'}</p><div class="chks">${x.docs.map((d, i) => `<label class="chk"><input type="checkbox" data-c="ev_${x.k}_${i}">${d}</label>`).join('')}</div>${x.why ? `<div class="evr" data-show="_evn_${x.k}"><span class="l">미제출 사유 <span class="req">필수</span></span><input class="tx" data-k="evR_${x.k}" placeholder="${esc(x.ex)}"></div>` : ''}</div>`); });
 const STEPS = ['기본 정보', '자기자금', '차입금', '조달자금 지급방식', '입주 계획', '확인 · 인쇄'];
 function showCond(expr) { // "co=co", "gift>0", "a|b"
   if (expr.includes('&')) return expr.split('&').every(x => showCond(x));
@@ -2326,7 +2326,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261211-1530'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261211-1535'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
