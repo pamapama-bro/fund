@@ -400,7 +400,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 /* ====== 엑셀 읽기·열 자동 인식 ====== */
 const ROLES = [
   ['dong', '동'], ['ho', '호'], ['dongho', '동호 (한 칸에 같이)'], ['name', '이름'], ['type', '타입·평형'],
-  ['price', '분양가'], ['opt', '옵션 금액 (항목)'], ['optTotal', '옵션 합계'], ['optName', '옵션 이름 (줄마다)'], ['optAmt', '옵션 금액 (줄마다)'],
+  ['price', '총 주택가격 (주택+추가품목+발코니)'], ['tel', '전화번호 (뒤 4자리만 저장)'], ['bal', '발코니 확장'], ['opt', '옵션 금액 (항목)'], ['optTotal', '옵션 합계'], ['optName', '옵션 이름 (줄마다)'], ['optAmt', '옵션 금액 (줄마다)'],
   ['show', '그냥 보여주기'], ['skip', '안 보이기']
 ];
 const RN = Object.fromEntries(ROLES);
@@ -411,6 +411,7 @@ function guessRole(h, colVals) {
   const s = norm(h); if (!s) return 'skip';
   const numeric = colVals.filter(v => num(v) != null).length, filled = colVals.filter(v => v !== '' && v != null).length;
   const isNum = filled > 0 && numeric / filled > .7;
+  if (/전화|연락처|휴대|핸드폰|폰번호|^hp$/i.test(s) && !/주민|주소|비상/.test(s)) return 'tel'; // 동명이인 구분용 (뒤 4자리만 저장)
   if (SENSITIVE.test(s)) return 'skip';
   if (/동호|동·호|동-호|세대번호|호실번호/.test(s)) return 'dongho';
   if (/^(동|동명|동번호|동수)$/.test(s) || (/동$/.test(s) && s.length <= 3 && !/계약|변동/.test(s))) return 'dong';
@@ -420,6 +421,7 @@ function guessRole(h, colVals) {
   if (/옵션.*(명|이름|품목|내용)|^품목|품목명|선택항목|항목명/.test(s)) return 'optName';
   if (/옵션.*(합계|계$|총)|(합계|총).*옵션/.test(s)) return isNum ? 'optTotal' : 'skip';
   if (/분양가|공급가|분양금액|공급금액|분양대금|공급대금|주택가격/.test(s) && !/옵션|확장/.test(s)) return isNum ? 'price' : 'skip';
+  if (/발코니|확장/.test(s) && !/옵션|추가/.test(s)) return isNum ? 'bal' : 'skip';
   if (OPT_WORDS.test(s)) return isNum ? 'opt' : 'skip';
   if (/^(금액|가격|옵션금액|옵션가)$/.test(s)) return isNum ? 'optAmt' : 'skip';
   return 'skip';
@@ -473,9 +475,10 @@ function splitDongho(v) {
 }
 
 /* ====== 자료 정리: 행 → 세대 ====== */
+function maskTel(v) { if (/\*/.test(String(v))) return String(v); let d = String(v == null ? '' : v).replace(/\D/g, ''); if (d.length < 4) return ''; if (d.length === 10 && d[0] === '1') d = '0' + d; return (d.length >= 10 && d.startsWith('01') ? d.slice(0, 3) + '-****-' : '****-') + d.slice(-4); }
 function buildUnits(site) {
   const R = site.roles, H = site.cols, idx = r => R.map((x, i) => x === r ? i : -1).filter(i => i >= 0);
-  const iD = idx('dong')[0], iH = idx('ho')[0], iDH = idx('dongho')[0], iN = idx('name')[0], iT = idx('type')[0], iP = idx('price'), iO = idx('opt'), iOT = idx('optTotal')[0], iON = idx('optName')[0], iOA = idx('optAmt')[0], iS = idx('show');
+  const iD = idx('dong')[0], iH = idx('ho')[0], iDH = idx('dongho')[0], iN = idx('name')[0], iT = idx('type')[0], iP = idx('price'), iO = idx('opt'), iB = idx('bal'), iTel = idx('tel')[0], iOT = idx('optTotal')[0], iON = idx('optName')[0], iOA = idx('optAmt')[0], iS = idx('show');
   const map = new Map(), out = [];
   site.rows.forEach(r => {
     let d = '', h = '';
@@ -483,12 +486,14 @@ function buildUnits(site) {
     if (!d || !h) return;
     const k = (+d) + '-' + (+h);
     let u = map.get(k);
-    if (!u) { u = { k, d: String(+d), h: String(+h), name: '', type: '', price: null, opts: [], optTotal: null, show: [] }; map.set(k, u); out.push(u); }
+    if (!u) { u = { k, d: String(+d), h: String(+h), name: '', type: '', price: null, tel: '', bal: 0, opts: [], optTotal: null, show: [] }; map.set(k, u); out.push(u); }
     if (iN != null && r[iN] !== '' && !u.name) u.name = String(r[iN]).trim();
+    if (iTel != null && r[iTel] !== '' && !u.tel) u.tel = maskTel(r[iTel]);
     if (iT != null && r[iT] !== '' && !u.type) u.type = String(r[iT]).trim();
     if (iP.length && u.price == null) { for (const i of iP) { const v = num(r[i]); if (v != null) { u.price = v; break; } } }
     iO.forEach(i => { const v = num(r[i]); if (v) u.opts.push([H[i], v]); });
     if (iON != null && iOA != null) { const nm = String(r[iON] || '').trim(), v = num(r[iOA]); if (nm && v) u.opts.push([nm, v]); }
+    iB.forEach(i => { const v = num(r[i]); if (v && !u.bal) u.bal = v; });
     if (iOT != null) { const v = num(r[iOT]); if (v != null) u.optTotal = v; }
     iS.forEach(i => { if (r[i] !== '' && !u.show.some(x => x[0] === H[i])) u.show.push([H[i], r[i]]); });
   });
@@ -502,7 +507,7 @@ function refreshUnits() { const s = curSite(); UNITS = s ? buildUnits(s) : []; }
 function search(q) {
   q = q.trim(); if (!q) return [];
   const g = digits(q), hasName = /[가-힣a-zA-Z]/.test(q.replace(/[동호\s\-·]/g, ''));
-  if (hasName) { const n = norm(q).replace(/\d+/g, ''); return UNITS.filter(u => norm(u.name).includes(n)); }
+  if (hasName) { const n = norm(q).replace(/[\d\-]+/g, ''), t4 = g.find(x => x.length === 4); return UNITS.filter(u => norm(u.name).includes(n) && (!t4 || (u.tel || '').endsWith(t4))); }
   if (g.length >= 2) return UNITS.filter(u => u.d === String(+g[0]) && u.h.startsWith(String(+g[1])));
   if (g.length === 1) {
     const s = g[0], [sd, sh] = splitDongho(s);
@@ -523,11 +528,12 @@ function drawSide() {
   const s = curSite(), on = !!KEYC && !!s;
   const d = new Date(); $('#phD').textContent = `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()} (${'일월화수목금토'[d.getDay()]})`;
   if (!on) { $('#stats').innerHTML = ''; $('#sideBox').innerHTML = KEYC ? '<b>현장 자료가 없습니다</b><br>현장 자료 · 설정에서 불러오세요.' : ''; return; }
-  const withOpt = UNITS.filter(u => u.opts.some(o => !/발코니|확장/.test(o[0])) || u.optTotal).length;
+  const tot = u => (u.price || 0) + (u.bal || 0) + (u.opts.length ? u.opts.reduce((a, b) => a + b[1], 0) : (u.optTotal || 0));
+  const over6 = UNITS.filter(u => u.price != null && tot(u) >= 6e8).length;
   $('#stats').innerHTML =
     `<div class="stc c1"><div><div class="k">전체 세대</div><div class="v">${UNITS.length}<small>세대</small></div><div class="s">${esc(s.name)}</div></div>${ICO.bld}</div>` +
-    `<div class="stc c2"><div><div class="k">옵션 선택</div><div class="v">${withOpt}<small>세대</small></div><div class="s">선택한 옵션이 있는 세대</div></div>${ICO.ok}</div>` +
-    `<div class="stc c3"><div><div class="k">옵션 없음</div><div class="v">${UNITS.length - withOpt}<small>세대</small></div><div class="s">분양가만 있는 세대</div></div>${ICO.none}</div>` +
+    `<div class="stc c2"><div><div class="k">6억 원 이상</div><div class="v">${over6}<small>세대</small></div><div class="s">총 주택가격 기준</div></div>${ICO.ok}</div>` +
+    `<div class="stc c3"><div><div class="k">6억 원 미만</div><div class="v">${UNITS.length - over6}<small>세대</small></div><div class="s">규제지역은 모두 작성</div></div>${ICO.none}</div>` +
     `<div class="stc c4"><div><div class="k">자동 삭제</div><div class="v">${s.exp ? (leftDays(s.exp) <= 0 ? '오늘' : 'D-' + leftDays(s.exp)) : '없음'}</div><div class="s">${s.exp ? ymd(s.exp) + '까지 사용' : '관리자 원본 자료'}</div></div>${ICO.clock}</div>`;
   $('#sideBox').innerHTML = `<b>${esc(s.name)}</b><br>${UNITS.length}세대 · ${new Date(s.at).toLocaleDateString('ko-KR')} 불러옴${s.exp ? '<br>자동 삭제 ' + esc(expText(s)) : ''}<br><span style="opacity:.75">3분 동안 안 쓰면 자동으로 잠깁니다.</span>`;
 }
@@ -552,7 +558,7 @@ function render() {
   if (!res.length) { m.innerHTML = `<div class="empty"><b>찾는 세대가 없습니다</b>동호나 이름을 다시 확인해 주세요.</div>`; return; }
   const show = res.slice(0, 50);
   m.innerHTML = `<div class="hint" style="margin:0 2px 8px">${res.length}건 · 눌러서 보기</div><div class="list">` +
-    show.map((u, i) => `<button class="it" type="button" data-i="${i}"><span class="dh">${esc(u.d)}동 ${esc(u.h)}호</span><span class="nm">${esc(u.name || '')}</span><span class="ar">›</span></button>`).join('') + '</div>' +
+    show.map((u, i) => `<button class="it" type="button" data-i="${i}"><span class="dh">${esc(u.d)}동 ${esc(u.h)}호</span><span class="nm">${esc(u.name || '')}${u.tel ? ` <small style="opacity:.65;font-weight:600">☎ ${esc(u.tel)}</small>` : ''}</span><span class="ar">›</span></button>`).join('') + '</div>' +
     (res.length > show.length ? `<div class="more">앞의 50건만 보입니다. 더 자세히 입력해 주세요.</div>` : '');
   m.querySelectorAll('.it').forEach(b => b.onclick = () => { SEL = show[+b.dataset.i]; render(); scrollTo(0, 0); });
 }
@@ -560,23 +566,26 @@ function money(v, big) { return `${fmt(v)}<span class="won">원</span><span clas
 function detail(u) {
   const optSum = u.opts.reduce((a, b) => a + b[1], 0);
   const optShow = u.opts.length ? optSum : (u.optTotal || 0);
-  const total = (u.price || 0) + optShow;
+  const parts = !!(u.bal || u.opts.length || u.optTotal); // 엑셀에 발코니·옵션 칸이 따로 있을 때만 나눠 보여줌
+  const total = (u.price || 0) + (u.bal || 0) + optShow;
   let h = `<button class="btn" id="back" type="button" style="margin-bottom:10px">‹ 검색 결과</button><div class="card">
-  <div class="hd"><div><div class="dh">${esc(u.d)}동 ${esc(u.h)}호</div><div class="nm">${esc(u.name || '이름 없음')}</div></div>${u.type ? `<span class="tp">${esc(u.type)}</span>` : ''}</div>
-  <div class="rows"><div class="rw"><span class="l">분양가</span><span class="v">${u.price != null ? money(u.price) : '<span class="hint">엑셀에 없음</span>'}</span></div></div>
-  <div class="sec">선택한 옵션</div><div class="rows">`;
-  if (u.opts.length) h += u.opts.map(o => `<div class="rw sub"><span class="l">${esc(o[0])}</span><span class="v">${fmt(o[1])}<span class="won">원</span></span></div>`).join('') + `<div class="rw"><span class="l">옵션 합계</span><span class="v">${money(optSum)}</span></div>`;
-  else if (u.optTotal) h += `<div class="rw"><span class="l">옵션 합계</span><span class="v">${money(u.optTotal)}</span></div>`;
-  else h += `<div class="rw"><span class="l">선택한 옵션 없음</span><span class="v">0<span class="won">원</span></span></div>`;
-  h += `</div>`;
+  <div class="hd"><div><div class="dh">${esc(u.d)}동 ${esc(u.h)}호</div><div class="nm">${esc(u.name || '이름 없음')}${u.tel ? `<span style="display:block;font-size:13px;font-weight:600;opacity:.7;margin-top:2px">☎ ${esc(u.tel)}</span>` : ''}</div></div>${u.type ? `<span class="tp">${esc(u.type)}</span>` : ''}</div>`;
+  if (parts) {
+    h += `<div class="rows"><div class="rw"><span class="l">주택가격</span><span class="v">${u.price != null ? money(u.price) : '<span class="hint">엑셀에 없음</span>'}</span></div>${u.bal ? `<div class="rw"><span class="l">발코니 확장</span><span class="v">${money(u.bal)}</span></div>` : ''}</div>
+  <div class="sec">추가품목 (옵션)</div><div class="rows">`;
+    if (u.opts.length) h += u.opts.map(o => `<div class="rw sub"><span class="l">${esc(o[0])}</span><span class="v">${fmt(o[1])}<span class="won">원</span></span></div>`).join('') + `<div class="rw"><span class="l">추가품목 합계</span><span class="v">${money(optSum)}</span></div>`;
+    else if (u.optTotal) h += `<div class="rw"><span class="l">추가품목 합계</span><span class="v">${money(u.optTotal)}</span></div>`;
+    else h += `<div class="rw"><span class="l">추가품목 없음</span><span class="v">0<span class="won">원</span></span></div>`;
+    h += `</div>`;
+  }
   if (u.show.length) h += `<div class="sec">기타</div><div class="rows">` + u.show.map(s => `<div class="rw sub"><span class="l">${esc(s[0])}</span><span class="v">${esc(typeof s[1] === 'number' ? fmt(s[1]) : s[1])}</span></div>`).join('') + `</div>`;
-  h += `<div class="tot"><span class="l">합계<small style="display:block;font-size:12px;font-weight:500;opacity:.75;margin-top:2px">주택가격 + 발코니 + 추가품목</small></span><span class="v">${money(total)}</span></div>`;
+  h += `<div class="tot"><span class="l">총 주택가격<small style="display:block;font-size:12px;font-weight:500;opacity:.75;margin-top:2px">주택 + 추가품목 + 발코니</small></span><span class="v">${u.price != null ? money(total) : '<span class="hint">엑셀에 없음</span>'}</span></div>`;
   if (u.price != null) h += total >= 6e8
     ? `<div class="six on"><b>✓ 6억 원 이상</b><span>자금조달계획서 작성 대상입니다</span></div>`
     : `<div class="six"><b>6억 원 미만</b><span>자금조달계획서 작성 대상이 아닙니다 <small>(규제지역 현장은 금액과 상관없이 작성)</small></span></div>`;
   h += `</div>`;
   if (u.opts.length && u.optTotal != null && Math.round(u.optTotal) !== Math.round(optSum)) h += `<div class="note">엑셀의 '옵션 합계'(${fmt(u.optTotal)}원)와 항목을 더한 값(${fmt(optSum)}원)이 다릅니다. 엑셀을 확인해 주세요.</div>`;
-  if (u.price == null) h += `<div class="note">이 세대의 분양가 칸이 비어 있습니다.</div>`;
+  if (u.price == null) h += `<div class="note">이 세대의 총 주택가격 칸이 비어 있습니다.</div>`;
   return h;
 }
 $('#q').addEventListener('input', () => { SEL = null; render(); });
@@ -603,7 +612,7 @@ $('#file').addEventListener('change', async e => {
     if (td.decode(buf.slice(0, 20)).startsWith(SITE_MAGIC)) { await importSiteFile(td.decode(buf)); return; }
     if (/\.txt$/i.test(f.name)) { await ask('현장 파일 모양이 아닙니다. 관리자에게 받은 …_분양조회.txt 파일이 맞는지 확인해 주세요.', '닫기', ''); return; }
     const t = readWorkbook(buf);
-    if (!t) { await ask('엑셀에서 머리글(동·호·분양가 같은 제목 줄)을 찾지 못했습니다.\n첫 줄 근처에 제목 줄이 있는지 확인해 주세요.', '닫기', ''); return; }
+    if (!t) { await ask('엑셀에서 머리글(동·호·이름·총 주택가격 같은 제목 줄)을 찾지 못했습니다.\n첫 줄 근처에 제목 줄이 있는지 확인해 주세요.', '닫기', ''); return; }
     const name = f.name.replace(/\.[^.]+$/, '').slice(0, 40);
     openMap({ id: 's' + Date.now(), name, cols: t.head, roles: t.roles, rows: t.rows, sheet: t.sheet, file: f.name });
   } catch (err) { await ask('엑셀 파일을 읽지 못했습니다.\n' + (err && err.message || ''), '닫기', ''); }
@@ -692,8 +701,7 @@ function drawMap() {
   $('#mapInfo').innerHTML = `${o.file ? esc(o.file) + ' · ' : ''}시트 '${esc(o.sheet || '')}' · 자료 ${o.rows.length}줄<br>각 열이 무엇인지 자동으로 맞췄습니다. 틀린 곳만 바꾸세요. <b>'안 보이기'</b> 열은 저장하지 않습니다.`;
   const has = r => o.roles.includes(r);
   const okDH = has('dongho') || (has('dong') && has('ho'));
-  $('#mapCheck').innerHTML = [[okDH, '동호'], [has('price'), '분양가'], [has('opt') || has('optAmt') || has('optTotal'), '옵션']].map(([ok, t]) => `<span class="pill${ok ? '' : ' no'}" style="margin-right:6px">${ok ? '✓' : '✕'} ${t}</span>`).join('');
-  $('#mapCheck').innerHTML += `<span class="pill" style="margin-right:6px;opacity:.75">${has('name') ? '✓ 이름' : '– 이름 (없어도 됨)'}</span>`;
+  $('#mapCheck').innerHTML = [[okDH, '동호'], [has('name'), '이름'], [has('price'), '총 주택가격'], [has('tel'), '전화번호']].map(([ok, t]) => `<span class="pill${ok ? '' : ' no'}" style="margin-right:6px">${ok ? '✓' : '✕'} ${t}</span>`).join('');
   $('#mapTbl').innerHTML = o.cols.map((c, i) => {
     const ex = o.rows.slice(0, 30).map(r => r[i]).find(v => v !== '' && v != null);
     return `<tr class="${o.roles[i] === 'skip' ? 'hide' : ''}"><td>${esc(c)}<span class="ex">${ex == null ? '' : esc(typeof ex === 'number' ? fmt(ex) : ex)}</span></td><td style="width:52%"><select data-i="${i}">${ROLES.map(([k, t]) => `<option value="${k}"${o.roles[i] === k ? ' selected' : ''}>${t}</option>`).join('')}</select></td></tr>`;
@@ -712,7 +720,7 @@ $('#mapOk').addEventListener('click', async () => {
   o.name = nm;
   // 개인정보 줄이기: '안 보이기' 열은 값 자체를 지우고 저장
   const keep = o.roles.map(r => r !== 'skip');
-  const site = { id: o.id, name: o.name, sheet: o.sheet, cols: o.cols.map((c, i) => keep[i] ? c : ''), roles: o.roles, rows: o.rows.map(r => r.map((v, i) => keep[i] ? v : '')), n: o.n, at: Date.now() };
+  const site = { id: o.id, name: o.name, sheet: o.sheet, cols: o.cols.map((c, i) => keep[i] ? c : ''), roles: o.roles, rows: o.rows.map(r => r.map((v, i) => !keep[i] ? '' : o.roles[i] === 'tel' ? maskTel(v) : v)), n: o.n, at: Date.now() };
   const i = SITES.findIndex(s => s.id === o.id); if (i >= 0) SITES[i] = site; else SITES.push(site);
   CUR = site.id; MAP = null; SEL = null; $('#q').value = ''; refreshUnits();
   await persist(); $('#mapS').hidden = true; $('#set').hidden = true; render(); toast(`'${site.name}' ${site.n}세대를 저장했습니다`);
