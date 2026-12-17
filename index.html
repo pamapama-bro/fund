@@ -20,6 +20,48 @@
   if (!t) return;
   window.FP_FILE = true;
   var req = function (method, path, body) { var x = new XMLHttpRequest(); x.open(method, path, false); x.setRequestHeader('X-Token', t); if (body) x.setRequestHeader('Content-Type', 'application/json'); x.send(body || null); return x; };
+  // 열기 비밀번호: 정해져 있지 않으면 정하기, 잠겨 있으면 비밀번호 받기 (확인 전에는 프로그램이 열리지 않음)
+  var clear = function () { try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (KEEP(k)) localStorage.removeItem(k); } } catch (e) { } };
+  var st = {}; try { var sx = req('GET', '/api/state'); if (sx.status === 200) st = JSON.parse(sx.responseText); } catch (e) { }
+  if (!st.hasPw || st.locked) {
+    clear(); try { window.stop(); } catch (e) { }
+    var setup = !st.hasPw;
+    document.documentElement.innerHTML = '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>자금조달계획서</title><style>'
+      + '@font-face{font-family:P;src:url(fonts/Pretendard-6SemiBold.woff2)}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eef2f8;font-family:P,"Malgun Gothic",sans-serif;color:#1b2a4a}'
+      + '.b{background:#fff;border-radius:18px;box-shadow:0 8px 30px #0002;padding:34px 36px;width:min(420px,90vw)}h1{font-size:24px;margin:0 0 8px}p{margin:0 0 18px;color:#555;line-height:1.55;font-size:15px}'
+      + 'input{width:100%;box-sizing:border-box;font-size:20px;padding:12px 14px;border:2px solid #c9d3e3;border-radius:10px;margin:0 0 10px;font-family:inherit}input:focus{outline:none;border-color:#2b5bd7}'
+      + 'button{width:100%;font-size:19px;padding:13px;border:0;border-radius:10px;background:#2b5bd7;color:#fff;font-family:inherit;cursor:pointer;margin-top:4px}button:disabled{opacity:.5}'
+      + '.e{color:#c62828;min-height:22px;font-size:15px;margin:2px 0 6px}.w{background:#fff4e5;border-radius:10px;padding:10px 12px;font-size:14px;color:#8a4b00;margin:0 0 14px;line-height:1.5}a{color:#2b5bd7;font-size:14px;cursor:pointer;display:inline-block;margin-top:14px}</style></head><body><form class="b" id="f"></form></body>';
+    var F = document.getElementById('f');
+    var draw = function (mode) {
+      var H = { set: ['열기 비밀번호 정하기', '이 PC의 프로그램을 열 때 쓰는 비밀번호입니다. 다른 사람이 파일을 가져가도 이 비밀번호 없이는 열리지 않습니다.', ['새 비밀번호 (6자 이상)', '한 번 더'], '정하고 시작하기'],
+        open: ['자금조달계획서', '열기 비밀번호를 넣어 주세요.', ['열기 비밀번호'], '열기'],
+        chg: ['열기 비밀번호 바꾸기', '지금 비밀번호와 새 비밀번호를 넣어 주세요.', ['지금 비밀번호', '새 비밀번호 (6자 이상)', '한 번 더'], '바꾸고 열기'] }[mode];
+      F.innerHTML = '<h1>' + H[0] + '</h1><p>' + H[1] + '</p>' + (mode !== 'open' ? '<div class="w">비밀번호를 잊으면 저장된 자료(현장·분양가·작성 기록)를 되살릴 수 없습니다. 따로 적어 안전한 곳에 보관해 주세요.</div>' : '')
+        + H[2].map(function (l, i) { return '<input type="password" id="i' + i + '" placeholder="' + l + '" autocomplete="off">'; }).join('') + '<div class="e" id="e"></div><button id="go">' + H[3] + '</button>'
+        + (mode === 'open' ? '<a id="sw">열기 비밀번호 바꾸기</a>' : mode === 'chg' ? '<a id="sw">돌아가기</a>' : '');
+      var sw = document.getElementById('sw'); if (sw) sw.onclick = function () { draw(mode === 'open' ? 'chg' : 'open'); };
+      document.getElementById('i0').focus();
+      F.onsubmit = function (ev) {
+        ev.preventDefault(); var v = H[2].map(function (_, i) { return document.getElementById('i' + i).value; }), E = document.getElementById('e'), B = document.getElementById('go');
+        var nw = mode === 'set' ? v[0] : mode === 'chg' ? v[1] : '', again = mode === 'set' ? v[1] : v[2];
+        if (mode !== 'open' && nw.length < 6) { E.textContent = '새 비밀번호는 6자 이상으로 해 주세요.'; return; }
+        if (mode !== 'open' && nw !== again) { E.textContent = '새 비밀번호가 서로 다릅니다.'; return; }
+        if (mode !== 'set' && !v[0]) { E.textContent = '비밀번호를 넣어 주세요.'; return; }
+        B.disabled = true; E.textContent = '확인 중…';
+        setTimeout(function () {
+          var r; try { r = req('POST', mode === 'open' ? '/api/unlock' : '/api/setpw', JSON.stringify({ Pw: mode === 'set' ? '' : v[0], New: nw })); } catch (e) { r = { status: 0 }; }
+          if (r.status === 204) { location.reload(); return; }
+          B.disabled = false; F.reset(); document.getElementById('i0').focus();
+          E.textContent = r.status === 403 ? '비밀번호가 맞지 않습니다.' : r.status === 429 ? '여러 번 틀려서 잠시 막혔습니다. 30초쯤 뒤에 다시 해 주세요.' : '확인하지 못했습니다. 프로그램을 다시 켜 주세요.';
+        }, 30);
+      };
+    };
+    draw(setup ? 'set' : 'open');
+    var pg0 = function () { try { fetch('/api/ping', { headers: { 'X-Token': t }, cache: 'no-store' }).catch(function () { }); } catch (e) { } };
+    pg0(); setInterval(pg0, 15000);
+    throw new Error('fp-lock');
+  }
   try {
     var x = req('GET', '/api/store');
     if (x.status === 200) { var d = JSON.parse(x.responseText || '{}');
@@ -2377,7 +2419,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261218-0845'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261218-0930'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
