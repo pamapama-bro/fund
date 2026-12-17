@@ -2377,7 +2377,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261217-1700'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261218-0845'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
@@ -2757,20 +2757,24 @@ function lhRow(r) {
    A~AH: 대량신고 양식과 같은 제목, 내용은 비움(직원 입력) / AI~AN: 동의여부·구분·고객명·동·호·전화번호
    AO~CA: 양식의 '자금조달계획 제출구분~입주예정시기' 37칸 / CB: 총 분양가격. 숫자는 쉼표 없이, 이름은 띄어쓰기 없이 */
 /* 첫 시트의 지정한 열에 연노랑 배경 (SheetJS 무료판은 색을 못 써서 저장 파일의 styles.xml에 직접 추가) */
-function paintCols(u8, cols) {
+function paintCols(u8, cols, dup) { // dup: 동·호가 겹치는 엑셀 줄 번호들 → 줄 전체 연한 빨강 (노란색보다 우선)
   const CFB = XLSX.CFB, z = CFB.read(u8, { type: 'array' }), get = n => CFB.find(z, n);
   const txt = e => new TextDecoder().decode(e.content), put = (e, v) => { e.content = new TextEncoder().encode(v); e.size = e.content.length; };
   const st = get('/xl/styles.xml'), sh = get('/xl/worksheets/sheet1.xml'); if (!st || !sh) return u8;
   let S = txt(st), xfId = -1;
   S = S.replace(/<fills count="(\d+)">([\s\S]*?)<\/fills>/, (m, c, inner) => `<fills count="${+c + 1}">${inner}<fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/><bgColor indexed="64"/></patternFill></fill></fills>`);
   const fillId = +S.match(/<fills count="(\d+)"/)[1] - 1;
-  S = S.replace(/<cellXfs count="(\d+)">([\s\S]*?)<\/cellXfs>/, (m, c, inner) => { xfId = +c; return `<cellXfs count="${+c + 1}">${inner}<xf numFmtId="0" fontId="0" fillId="${fillId}" borderId="0" xfId="0" applyFill="1"/></cellXfs>`; });
-  if (xfId < 0) return u8; put(st, S);
+  S = S.replace(/<fills count="(\d+)">([\s\S]*?)<\/fills>/, (m, c, inner) => `<fills count="${+c + 1}">${inner}<fill><patternFill patternType="solid"><fgColor rgb="FFFFC7CE"/><bgColor indexed="64"/></patternFill></fill></fills>`);
+  S = S.replace(/<cellXfs count="(\d+)">([\s\S]*?)<\/cellXfs>/, (m, c, inner) => { xfId = +c; return `<cellXfs count="${+c + 2}">${inner}<xf numFmtId="0" fontId="0" fillId="${fillId}" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="${fillId + 1}" borderId="0" xfId="0" applyFill="1"/></cellXfs>`; });
+  if (xfId < 0) return u8; put(st, S); const redId = xfId + 1, red = new Set((dup || []).map(String));
   const L = i => { let t = ''; i++; while (i) { const m = (i - 1) % 26; t = String.fromCharCode(65 + m) + t; i = (i - m - 1) / 26; } return t; };
   const want = new Set(cols.map(L));
-  put(sh, txt(sh).replace(/<c r="([A-Z]+)(\d+)"([^>]*?)(\/?)>/g, (m, col, row, at, sl) => want.has(col) && !/ s="/.test(at) ? `<c r="${col}${row}"${at} s="${xfId}"${sl}>` : m));
+  let X = txt(sh).replace(/<c r="([A-Z]+)(\d+)"([^>]*?)(\/?)>/g, (m, col, row, at, sl) => red.has(row) ? `<c r="${col}${row}"${at.replace(/ s="\d+"/, '')} s="${redId}"${sl}>` : want.has(col) && !/ s="/.test(at) ? `<c r="${col}${row}"${at} s="${xfId}"${sl}>` : m);
+  X = X.replace(/<row r="(\d+)"([^>]*?)>/g, (m, r, at) => red.has(r) ? `<row r="${r}"${at.replace(/ (s|customFormat)="\d+"/g, '')} s="${redId}" customFormat="1">` : m); // 빈 칸까지 빨강
+  put(sh, X);
   return CFB.write(z, { fileType: 'zip', type: 'array' });
 }
+let REC_DUP = [];
 const REC_MID = ['동의여부', '구분', '고객명', '동', '호', '전화번호'];
 function recSheet(a) {
   const H = logRow().map(x => x[0]);
@@ -2784,6 +2788,8 @@ function recSheet(a) {
     return [...Array(34).fill(''), ...mid, ...L.slice(34).map(v => v === 0 ? '' : v), tot];
   }).sort((x, y) => (+x[37] - +y[37]) || (+x[38] - +y[38]));
   const ws = XLSX.utils.aoa_to_sheet([R0, R1, ...rows]);
+  const cnt = {}; rows.forEach(r => { const k = r[37] !== '' && r[38] !== '' ? r[37] + '-' + r[38] : ''; if (k) cnt[k] = (cnt[k] || 0) + 1; });
+  REC_DUP = []; rows.forEach((r, i) => { const k = r[37] + '-' + r[38]; if (r[37] !== '' && r[38] !== '' && cnt[k] > 1) REC_DUP.push(i + 3); }); // 엑셀 줄 번호(머리 2줄 다음부터)
   ws['!merges'] = [...LH_MERGE.slice(0, 5).map(([r1, r2, c1, c2]) => ({ s: { r: r1, c: c1 }, e: { r: r2 - 1, c: c2 - 1 } })), { s: { r: 0, c: 34 }, e: { r: 0, c: 39 } }, { s: { r: 0, c: 40 }, e: { r: 0, c: 76 } }];
   ws['!cols'] = R1.map((h, i) => ({ wch: i < 34 ? 6 : Math.max(9, Math.min(22, String(h).length * 1.8)) }));
   ws['!freeze'] = { xSplit: 0, ySplit: 2 };
@@ -2851,7 +2857,7 @@ async function logMenu() {
     const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
     const fn = `자금조달_기록_${(typeof SCAN_MODE !== 'undefined' && SCAN_MODE) ? 'QR' : 'PC'}_${ymd}.xlsx`;
     let out = new Uint8Array(XLSX.write(wb, { type: 'array', bookType: 'xlsx' }));
-    try { out = paintCols(out, [34, 35, 36, 37, 38, 39, 77]); } catch (_) { } // 우리가 추가한 칸(AI~AN, BZ) 노란색
+    try { out = paintCols(out, [34, 35, 36, 37, 38, 39, 77], REC_DUP); } catch (_) { } // 우리가 추가한 칸(AI~AN, BZ) 노란색, 동·호 겹치는 줄은 연한 빨강
     const bl = new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), al = document.createElement('a');
     al.href = URL.createObjectURL(bl); al.download = fn; document.body.appendChild(al); al.click(); setTimeout(() => { URL.revokeObjectURL(al.href); al.remove(); }, 1500);
     await ask(`엑셀을 '다운로드' 폴더에 저장했습니다. (${a.length}건)\n엑셀로 옮긴 뒤에는 '기록 모두 지우기'로 PC 기록을 지워 두시는 것을 권합니다. (손님 개인정보)`, '확인');
