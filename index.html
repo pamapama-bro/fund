@@ -1,6 +1,45 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>/* PC 실행기(exe)로 열 때: 관리자 비밀번호·현장·분양가·작성 기록을 프로그램 폴더 안 '자료' 파일과 맞춤 (2026.12.17)
+   손님 휴대폰(깃허브)에서는 아무 일도 하지 않음 */
+(function () {
+  var KEEP = function (k) { return /^fundplan\./.test(k) && k !== 'fundplan.v1'; };
+  var m = location.protocol === 'file:' && /fpmigrate=(\d+)\.([0-9a-f]+)/.exec(location.hash);
+  if (m) { // 처음 한 번: 예전 방식으로 이 PC에 저장된 자료를 새 '자료' 파일로 옮김
+    var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (KEEP(k)) o[k] = localStorage.getItem(k); } } catch (e) { }
+    var go = function () { var q = location.search ? '&' + location.search.slice(1) : ''; location.replace('http://127.0.0.1:' + m[1] + '/' + encodeURIComponent(decodeURIComponent(location.pathname.split('/').pop())) + '?t=' + m[2] + q); };
+    try { window.stop(); } catch (e) { }
+    document.documentElement.innerHTML = '<body style="font-family:sans-serif;padding:40px;font-size:18px">자료를 옮기는 중입니다…</body>';
+    var sent = false; try { sent = navigator.sendBeacon('http://127.0.0.1:' + m[1] + '/api/migrate?t=' + m[2], new Blob([JSON.stringify(o)], { type: 'text/plain' })); } catch (e) { }
+    setTimeout(go, sent ? 600 : 50);
+    throw new Error('fp-migrate');
+  }
+  var h = location.hostname; if (location.protocol !== 'http:' || (h !== '127.0.0.1' && h !== 'localhost')) return;
+  var t = new URLSearchParams(location.search).get('t'); try { if (t) sessionStorage.setItem('fp.t', t); else t = sessionStorage.getItem('fp.t'); } catch (e) { }
+  if (!t) return;
+  window.FP_FILE = true;
+  var req = function (method, path, body) { var x = new XMLHttpRequest(); x.open(method, path, false); x.setRequestHeader('X-Token', t); if (body) x.setRequestHeader('Content-Type', 'application/json'); x.send(body || null); return x; };
+  try {
+    var x = req('GET', '/api/store');
+    if (x.status === 200) { var d = JSON.parse(x.responseText || '{}');
+      for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (KEEP(k) && !(k in d)) localStorage.removeItem(k); }
+      Object.keys(d).forEach(function (k) { if (KEEP(k)) localStorage.setItem(k, d[k]); }); }
+    else window.FP_FILE_ERR = x.status;
+  } catch (e) { window.FP_FILE_ERR = String(e); }
+  var S = Storage.prototype, si = S.setItem, ri = S.removeItem, timer = 0;
+  var push = function () { clearTimeout(timer); timer = 0; var o = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (KEEP(k)) o[k] = localStorage.getItem(k); }
+    try { if (req('POST', '/api/store', JSON.stringify(o)).status !== 204) throw 0; window.FP_SAVED = Date.now(); } catch (e) { window.FP_FILE_ERR = 'save'; } };
+  var soon = function () { if (!timer) timer = setTimeout(push, 250); };
+  S.setItem = function (k, v) { si.call(this, k, v); if (this === localStorage && KEEP(k)) soon(); };
+  S.removeItem = function (k) { ri.call(this, k); if (this === localStorage && KEEP(k)) soon(); };
+  window.FP_FLUSH = function () { if (timer) push(); };
+  addEventListener('pagehide', window.FP_FLUSH);
+  var ping = function () { try { fetch('/api/ping', { headers: { 'X-Token': t }, cache: 'no-store' }).catch(function () { }); } catch (e) { } };
+  ping(); setInterval(ping, 15000); document.addEventListener('visibilitychange', ping);
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2338,7 +2377,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261215-1040'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261217-1700'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
