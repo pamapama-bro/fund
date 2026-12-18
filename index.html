@@ -20,44 +20,98 @@
   if (!t) return;
   window.FP_FILE = true;
   var req = function (method, path, body) { var x = new XMLHttpRequest(); x.open(method, path, false); x.setRequestHeader('X-Token', t); if (body) x.setRequestHeader('Content-Type', 'application/json'); x.send(body || null); return x; };
-  // 열기 비밀번호: 정해져 있지 않으면 정하기, 잠겨 있으면 비밀번호 받기 (확인 전에는 프로그램이 열리지 않음)
+  // 열기 비밀번호·마스터(사용 기한·등록 PC)·해골 화면 — 확인 전에는 프로그램이 열리지 않음
   var clear = function () { try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (KEEP(k)) localStorage.removeItem(k); } } catch (e) { } };
   var st = {}; try { var sx = req('GET', '/api/state'); if (sx.status === 200) st = JSON.parse(sx.responseText); } catch (e) { }
-  if (!st.hasPw || st.locked) {
+  if (!st.hasPw || st.locked || st.skull) {
     clear(); try { window.stop(); } catch (e) { }
-    var setup = !st.hasPw;
+    var SK = '<svg viewBox="0 0 120 130" width="150" height="162" aria-hidden="true"><path fill="#f3f3f3" stroke="#111" stroke-width="4" d="M60 6C30 6 10 28 10 56c0 17 8 30 20 38v18c0 6 4 10 10 10h40c6 0 10-4 10-10V94c12-8 20-21 20-38C110 28 90 6 60 6z"/>'
+      + '<ellipse cx="40" cy="58" rx="14" ry="16" fill="#111"/><ellipse cx="80" cy="58" rx="14" ry="16" fill="#111"/><path fill="#111" d="M60 76l-9 16h18z"/>'
+      + '<g stroke="#111" stroke-width="4"><line x1="46" y1="104" x2="46" y2="122"/><line x1="60" y1="104" x2="60" y2="122"/><line x1="74" y1="104" x2="74" y2="122"/></g></svg>';
+    var skullMode = !!st.skull;
     document.documentElement.innerHTML = '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>자금조달계획서</title><style>'
-      + '@font-face{font-family:P;src:url(fonts/Pretendard-6SemiBold.woff2)}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eef2f8;font-family:P,"Malgun Gothic",sans-serif;color:#1b2a4a}'
-      + '.b{background:#fff;border-radius:18px;box-shadow:0 8px 30px #0002;padding:34px 36px;width:min(420px,90vw)}h1{font-size:24px;margin:0 0 8px}p{margin:0 0 18px;color:#555;line-height:1.55;font-size:15px}'
-      + 'input{width:100%;box-sizing:border-box;font-size:20px;padding:12px 14px;border:2px solid #c9d3e3;border-radius:10px;margin:0 0 10px;font-family:inherit}input:focus{outline:none;border-color:#2b5bd7}'
+      + '@font-face{font-family:P;src:url(fonts/Pretendard-6SemiBold.woff2)}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:' + (skullMode ? '#1a0b0b' : '#eef2f8') + ';font-family:P,"Malgun Gothic",sans-serif;color:#1b2a4a}'
+      + '.b{background:#fff;border-radius:18px;box-shadow:0 8px 30px #0003;padding:30px 34px;width:min(440px,90vw);max-height:92vh;overflow:auto}h1{font-size:24px;margin:0 0 8px}p{margin:0 0 16px;color:#555;line-height:1.55;font-size:15px}'
+      + 'input[type=password],input[type=text],input[type=date]{width:100%;box-sizing:border-box;font-size:19px;padding:11px 13px;border:2px solid #c9d3e3;border-radius:10px;margin:0 0 10px;font-family:inherit}input:focus{outline:none;border-color:#2b5bd7}'
       + 'button{width:100%;font-size:19px;padding:13px;border:0;border-radius:10px;background:#2b5bd7;color:#fff;font-family:inherit;cursor:pointer;margin-top:4px}button:disabled{opacity:.5}'
-      + '.e{color:#c62828;min-height:22px;font-size:15px;margin:2px 0 6px}.w{background:#fff4e5;border-radius:10px;padding:10px 12px;font-size:14px;color:#8a4b00;margin:0 0 14px;line-height:1.5}a{color:#2b5bd7;font-size:14px;cursor:pointer;display:inline-block;margin-top:14px}</style></head><body><form class="b" id="f"></form></body>';
-    var F = document.getElementById('f');
-    var draw = function (mode) {
-      var H = { set: ['열기 비밀번호 정하기', '이 PC의 프로그램을 열 때 쓰는 비밀번호입니다. 다른 사람이 파일을 가져가도 이 비밀번호 없이는 열리지 않습니다.', ['새 비밀번호 (6자 이상)', '한 번 더'], '정하고 시작하기'],
-        open: ['자금조달계획서', '열기 비밀번호를 넣어 주세요.', ['열기 비밀번호'], '열기'],
-        chg: ['열기 비밀번호 바꾸기', '지금 비밀번호와 새 비밀번호를 넣어 주세요.', ['지금 비밀번호', '새 비밀번호 (6자 이상)', '한 번 더'], '바꾸고 열기'] }[mode];
-      F.innerHTML = '<h1>' + H[0] + '</h1><p>' + H[1] + '</p>' + (mode !== 'open' ? '<div class="w">비밀번호를 잊으면 저장된 자료(현장·분양가·작성 기록)를 되살릴 수 없습니다. 따로 적어 안전한 곳에 보관해 주세요.</div>' : '')
-        + H[2].map(function (l, i) { return '<input type="password" id="i' + i + '" placeholder="' + l + '" autocomplete="off">'; }).join('') + '<div class="e" id="e"></div><button id="go">' + H[3] + '</button>'
-        + (mode === 'open' ? '<a id="sw">열기 비밀번호 바꾸기</a>' : mode === 'chg' ? '<a id="sw">돌아가기</a>' : '');
-      var sw = document.getElementById('sw'); if (sw) sw.onclick = function () { draw(mode === 'open' ? 'chg' : 'open'); };
-      document.getElementById('i0').focus();
-      F.onsubmit = function (ev) {
-        ev.preventDefault(); var v = H[2].map(function (_, i) { return document.getElementById('i' + i).value; }), E = document.getElementById('e'), B = document.getElementById('go');
-        var nw = mode === 'set' ? v[0] : mode === 'chg' ? v[1] : '', again = mode === 'set' ? v[1] : v[2];
-        if (mode !== 'open' && nw.length < 6) { E.textContent = '새 비밀번호는 6자 이상으로 해 주세요.'; return; }
-        if (mode !== 'open' && nw !== again) { E.textContent = '새 비밀번호가 서로 다릅니다.'; return; }
-        if (mode !== 'set' && !v[0]) { E.textContent = '비밀번호를 넣어 주세요.'; return; }
-        B.disabled = true; E.textContent = '확인 중…';
-        setTimeout(function () {
-          var r; try { r = req('POST', mode === 'open' ? '/api/unlock' : '/api/setpw', JSON.stringify({ Pw: mode === 'set' ? '' : v[0], New: nw })); } catch (e) { r = { status: 0 }; }
-          if (r.status === 204) { location.reload(); return; }
-          B.disabled = false; F.reset(); document.getElementById('i0').focus();
-          E.textContent = r.status === 403 ? '비밀번호가 맞지 않습니다.' : r.status === 429 ? '여러 번 틀려서 잠시 막혔습니다. 30초쯤 뒤에 다시 해 주세요.' : '확인하지 못했습니다. 프로그램을 다시 켜 주세요.';
-        }, 30);
-      };
+      + '.e{color:#c62828;min-height:22px;font-size:15px;margin:2px 0 6px}.w{background:#fff4e5;border-radius:10px;padding:10px 12px;font-size:14px;color:#8a4b00;margin:0 0 14px;line-height:1.5}'
+      + '.lk{color:#2b5bd7;font-size:14px;cursor:pointer;display:block;margin-top:12px}.sk{text-align:center}.sk h1{color:#b71c1c;font-size:26px}.code{font-size:26px;letter-spacing:3px;background:#f2f2f2;border-radius:8px;padding:6px 12px;display:inline-block;margin:0 0 14px}'
+      + '.pc{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee;font-size:15px}.pc span{flex:1}.lab{font-size:14px;color:#333;margin:12px 0 6px;display:block}.chk{display:flex;gap:6px;align-items:center;font-size:15px;margin:0 0 8px}'
+      + '</style></head><body><form class="b" id="f" autocomplete="off"></form></body>';
+    var F = document.getElementById('f'), esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var post = function (path, o) { try { return req('POST', path, JSON.stringify(o)); } catch (e) { return { status: 0, responseText: '' }; } };
+    var errText = function (r) { return r.status === 403 ? '비밀번호가 맞지 않습니다.' : r.status === 429 ? '여러 번 틀려서 잠시 막혔습니다. 30초쯤 뒤에 다시 해 주세요.' : r.status === 400 ? '입력한 내용을 확인해 주세요. (비밀번호 6자 이상, 날짜 형식)' : r.status === 451 ? '이 PC에서는 할 수 없습니다.' : '확인하지 못했습니다. 프로그램을 다시 켜 주세요.'; };
+    var dday = function (exp) { if (!exp) return ''; var d = Math.round((new Date(exp + 'T00:00:00') - new Date((st.today || '') + 'T00:00:00')) / 864e5); return ' (' + (d > 0 ? 'D-' + d : d === 0 ? '오늘까지' : '지남') + ')'; };
+    var inputs = function (labels) { return labels.map(function (l, i) { return '<input type="' + (l[1] || 'password') + '" id="i' + i + '" placeholder="' + l[0] + '">'; }).join(''); };
+    var val = function (i) { var x = document.getElementById('i' + i); return x ? x.value : ''; };
+    var busy = function (fn) { var E = document.getElementById('e'), B = document.getElementById('go'); B.disabled = true; E.textContent = '확인 중…'; setTimeout(function () { var m = fn(); B.disabled = false; if (m) { E.textContent = m; } }, 30); };
+    var screens = {
+      skull: function () {
+        var T = { unreg: ['등록되지 않은 PC입니다', '이 프로그램은 등록된 PC에서만 열립니다. 담당자의 마스터 비밀번호로 이 PC를 등록해야 합니다.'],
+          expired: ['사용 기한이 지났습니다', '사용 기한이 지나 이 PC의 자료를 모두 삭제했습니다. 이 프로그램도 곧 지워집니다.'],
+          clock: ['PC 날짜가 맞지 않습니다', 'PC의 날짜·시간이 실제와 다릅니다. 날짜·시간을 바르게 맞춘 뒤 다시 켜 주세요.'],
+          tamper: ['자료 파일을 열 수 없습니다', '자료 파일이 바뀌었거나 손상되었습니다. 담당자에게 문의해 주세요.'] }[st.skull] || ['열 수 없습니다', ''];
+        F.innerHTML = '<div class="sk">' + SK + '<h1>' + T[0] + '</h1><p>' + T[1] + '</p>' + (st.skull === 'unreg' ? '<div>PC 번호</div><div class="code">' + esc(st.pc) + '</div>' : '') + '</div>'
+          + (st.skull === 'unreg' ? inputs([['마스터 비밀번호'], ['이 PC 이름 (예: 상담 2번)', 'text']]) + '<div class="e" id="e"></div><button id="go">이 PC 등록하기</button>' : '');
+        if (st.skull !== 'unreg') return;
+        document.getElementById('i0').focus();
+        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () { if (!val(0)) return '마스터 비밀번호를 넣어 주세요.'; var r = post('/api/register', { Master: val(0), Name: val(1) }); if (r.status === 204) { location.reload(); return ''; } F.reset(); return errText(r); }); };
+      },
+      set: function () {
+        F.innerHTML = '<h1>열기 비밀번호 정하기</h1><p>이 프로그램을 열 때 쓰는 비밀번호입니다. 다른 사람이 파일을 가져가도 이 비밀번호 없이는 열리지 않습니다.</p><div class="w">비밀번호를 잊으면 저장된 자료(현장·분양가·작성 기록)를 되살릴 수 없습니다. 따로 적어 안전한 곳에 보관해 주세요.</div>'
+          + inputs([['새 비밀번호 (6자 이상)'], ['한 번 더']]) + '<div class="e" id="e"></div><button id="go">정하고 시작하기</button>';
+        document.getElementById('i0').focus();
+        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () { if (val(0).length < 6) return '6자 이상으로 해 주세요.'; if (val(0) !== val(1)) return '두 비밀번호가 서로 다릅니다.'; var r = post('/api/setpw', { New: val(0) }); if (r.status === 204) { location.reload(); return ''; } return errText(r); }); };
+      },
+      open: function () {
+        F.innerHTML = '<h1>자금조달계획서</h1><p>열기 비밀번호를 넣어 주세요.' + (st.exp ? '<br>사용 기한: ' + st.exp + dday(st.exp) : '') + '</p>' + inputs([['열기 비밀번호']]) + '<div class="e" id="e"></div><button id="go">열기</button>'
+          + '<a class="lk" id="l1">열기 비밀번호 바꾸기</a><a class="lk" id="l2">마스터 설정 (사용 기한 · 등록 PC)</a>';
+        document.getElementById('l1').onclick = screens.chg; document.getElementById('l2').onclick = screens.master;
+        document.getElementById('i0').focus();
+        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () { if (!val(0)) return '비밀번호를 넣어 주세요.'; var r = post('/api/unlock', { Pw: val(0) }); if (r.status === 204) { location.reload(); return ''; } F.reset(); if (r.status === 451) { location.reload(); return ''; } return errText(r); }); };
+      },
+      chg: function () {
+        F.innerHTML = '<h1>열기 비밀번호 바꾸기</h1><div class="w">새 비밀번호를 잊으면 자료를 되살릴 수 없습니다.</div>' + inputs([['지금 열기 비밀번호'], ['새 비밀번호 (6자 이상)'], ['한 번 더']]) + '<div class="e" id="e"></div><button id="go">바꾸고 열기</button><a class="lk" id="bk">돌아가기</a>';
+        document.getElementById('bk').onclick = screens.open; document.getElementById('i0').focus();
+        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () { if (val(1).length < 6) return '새 비밀번호는 6자 이상으로 해 주세요.'; if (val(1) !== val(2)) return '새 비밀번호가 서로 다릅니다.'; var r = post('/api/setpw', { Pw: val(0), New: val(1) }); if (r.status === 204) { location.reload(); return ''; } return errText(r); }); };
+      },
+      master: function () {
+        var first = !st.master;
+        F.innerHTML = '<h1>마스터 설정</h1><p>사용 기한과 등록 PC를 정합니다. ' + (first ? '처음이라 마스터 비밀번호를 새로 정합니다. 정하면 이 PC가 자동 등록되고, 그 뒤로는 등록된 PC에서만 열립니다.' : '') + '</p>'
+          + (first ? '<div class="w">마스터 비밀번호는 차장님만 아는 비밀번호로 해 주세요. 잊으면 새 PC 등록·기한 변경을 할 수 없습니다.</div>' : '')
+          + inputs(first ? [['열기 비밀번호'], ['새 마스터 비밀번호 (6자 이상)'], ['한 번 더']] : [['열기 비밀번호'], ['마스터 비밀번호']]) + '<div class="e" id="e"></div><button id="go">' + (first ? '정하기' : '확인') + '</button><a class="lk" id="bk">돌아가기</a>';
+        document.getElementById('bk').onclick = screens.open; document.getElementById('i0').focus();
+        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () {
+          if (first) { if (val(1).length < 6) return '마스터 비밀번호는 6자 이상으로 해 주세요.'; if (val(1) !== val(2)) return '마스터 비밀번호가 서로 다릅니다.'; }
+          var pw = val(0), ms = first ? val(1) : val(1), r = post('/api/master', first ? { Pw: pw, NewMaster: ms } : { Pw: pw, Master: ms });
+          if (r.status !== 200) { F.reset(); return errText(r); }
+          var d = JSON.parse(r.responseText || '{}'); if (d.need) return '마스터 비밀번호를 정해 주세요.';
+          screens.panel(pw, ms, d); return '';
+        }); };
+      },
+      panel: function (pw, ms, d) {
+        st.master = true;
+        F.innerHTML = '<h1>마스터 설정</h1><span class="lab">사용 기한 (이날까지 사용, 지나면 자료·프로그램 삭제)</span>'
+          + '<label class="chk"><input type="checkbox" id="nx"' + (d.exp ? '' : ' checked') + '> 기한 없음</label><input type="date" id="ex" value="' + esc(d.exp || '') + '"' + (d.exp ? '' : ' disabled') + '>'
+          + '<span class="lab">등록된 PC (지울 PC에 체크)</span>' + (d.pcs || []).map(function (p) { return '<div class="pc"><span>' + esc(p.name || '이름 없음') + ' · ' + esc(p.id) + ' · ' + esc(p.at) + (p.id === d.pc ? ' <b>(이 PC)</b>' : '') + '</span>' + (p.id === d.pc ? '' : '<input type="checkbox" data-rm="' + esc(p.id) + '">') + '</div>'; }).join('')
+          + '<span class="lab">마스터 비밀번호 바꾸기 (바꿀 때만)</span><input type="password" id="n1" placeholder="새 마스터 비밀번호"><input type="password" id="n2" placeholder="한 번 더">'
+          + '<div class="e" id="e"></div><button id="go">저장</button><a class="lk" id="bk">저장하지 않고 프로그램 열기</a>';
+        var nx = document.getElementById('nx'), ex = document.getElementById('ex'); nx.onchange = function () { ex.disabled = nx.checked; if (!nx.checked) ex.focus(); };
+        document.getElementById('bk').onclick = function () { location.reload(); };
+        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () {
+          var n1 = document.getElementById('n1').value, n2 = document.getElementById('n2').value, exp = nx.checked ? '' : ex.value;
+          if (!nx.checked && !exp) return '기한 날짜를 골라 주세요.';
+          if (exp && exp < (d.today || '')) return '기한은 오늘 이후로 정해 주세요.';
+          if (n1 && n1.length < 6) return '새 마스터 비밀번호는 6자 이상으로 해 주세요.'; if (n1 !== n2) return '새 마스터 비밀번호가 서로 다릅니다.';
+          var rm = Array.prototype.map.call(document.querySelectorAll('[data-rm]:checked'), function (c) { return c.getAttribute('data-rm'); });
+          var r = post('/api/master', { Pw: pw, Master: ms, NewMaster: n1, Exp: exp, Remove: rm, Apply: true });
+          if (r.status !== 200) return errText(r);
+          F.innerHTML = '<h1>저장했습니다</h1><p>' + (exp ? '사용 기한: ' + exp : '사용 기한 없음') + '<br>등록 PC ' + (JSON.parse(r.responseText).pcs || []).length + '대</p><button id="go" type="button">프로그램 열기</button>';
+          document.getElementById('go').onclick = function () { location.reload(); }; return '';
+        }); };
+      }
     };
-    draw(setup ? 'set' : 'open');
+    (st.skull ? screens.skull : !st.hasPw ? screens.set : screens.open)();
     var pg0 = function () { try { fetch('/api/ping', { headers: { 'X-Token': t }, cache: 'no-store' }).catch(function () { }); } catch (e) { } };
     pg0(); setInterval(pg0, 15000);
     throw new Error('fp-lock');
@@ -2419,7 +2473,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261218-0930'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261218-1100'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
