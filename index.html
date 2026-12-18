@@ -158,7 +158,10 @@
   S.setItem = function (k, v) { si.call(this, k, v); if (this === localStorage && KEEP(k)) soon(); };
   S.removeItem = function (k) { ri.call(this, k); if (this === localStorage && KEEP(k)) soon(); };
   window.FP_FLUSH = function () { if (timer) push(); };
-  var logout = function () { if (timer) push(); try { req('POST', '/api/logout', '{}'); } catch (e) { } SS('fp.sid', null); SS('fp.screen', 'open'); location.reload(); };
+  var logout = function () { // 로그아웃 = 저장하고 프로그램 창 닫기 (못 닫으면 잠금 화면)
+    if (timer) push(); try { req('POST', '/api/logout', '{}'); } catch (e) { } SS('fp.sid', null);
+    try { window.open('', '_self'); window.close(); } catch (e) { }
+    setTimeout(function () { SS('fp.screen', 'open'); location.reload(); }, 500); };
   document.addEventListener('DOMContentLoaded', function () { // 머리 줄에 '로그아웃' 버튼
     var rb = document.getElementById('resetBtn'); if (!rb) return;
     var b = document.createElement('button'); b.type = 'button'; b.id = 'lockBtn';
@@ -2509,7 +2512,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261218-1240'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261218-1250'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
