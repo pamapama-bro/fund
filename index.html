@@ -24,6 +24,7 @@
   // 열기 비밀번호·마스터(사용 기한·등록 PC)·해골 화면 — 확인 전에는 프로그램이 열리지 않음
   var clear = function () { try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (KEEP(k)) localStorage.removeItem(k); } } catch (e) { } };
   var st = {}; try { var sx = req('GET', '/api/state'); if (sx.status === 200) st = JSON.parse(sx.responseText); } catch (e) { }
+  var wq = new URLSearchParams(location.search).get('w'); if (wq && SS('fp.w') !== wq) { SS('fp.sid', null); SS('fp.w', wq); } // 실행파일로 새로 연 창 → 다시 비밀번호
   var want = SS('fp.screen'); SS('fp.screen', null);
   if (st.locked && st.auto && !st.skull && !want) { try { var ar = req('POST', '/api/auto', '{}'); if (ar.status === 200) { SS('fp.sid', JSON.parse(ar.responseText).sid); st.locked = false; } } catch (e) { } }
   if (!st.hasPw || st.locked || st.skull) {
@@ -2501,7 +2502,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261218-1220'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261218-1230'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
