@@ -19,10 +19,13 @@
   var t = new URLSearchParams(location.search).get('t'); try { if (t) sessionStorage.setItem('fp.t', t); else t = sessionStorage.getItem('fp.t'); } catch (e) { }
   if (!t) return;
   window.FP_FILE = true;
-  var req = function (method, path, body) { var x = new XMLHttpRequest(); x.open(method, path, false); x.setRequestHeader('X-Token', t); if (body) x.setRequestHeader('Content-Type', 'application/json'); x.send(body || null); return x; };
+  var SS = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { } };
+  var req = function (method, path, body) { var x = new XMLHttpRequest(); x.open(method, path, false); x.setRequestHeader('X-Token', t); var sd = SS('fp.sid'); if (sd) x.setRequestHeader('X-Sid', sd); if (body) x.setRequestHeader('Content-Type', 'application/json'); x.send(body || null); return x; };
   // 열기 비밀번호·마스터(사용 기한·등록 PC)·해골 화면 — 확인 전에는 프로그램이 열리지 않음
   var clear = function () { try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (KEEP(k)) localStorage.removeItem(k); } } catch (e) { } };
   var st = {}; try { var sx = req('GET', '/api/state'); if (sx.status === 200) st = JSON.parse(sx.responseText); } catch (e) { }
+  var want = SS('fp.screen'); SS('fp.screen', null);
+  if (st.locked && st.auto && !st.skull && !want) { try { var ar = req('POST', '/api/auto', '{}'); if (ar.status === 200) { SS('fp.sid', JSON.parse(ar.responseText).sid); st.locked = false; } } catch (e) { } }
   if (!st.hasPw || st.locked || st.skull) {
     clear(); try { window.stop(); } catch (e) { }
     var SK = '<svg viewBox="0 0 120 130" width="150" height="162" aria-hidden="true"><path fill="#f3f3f3" stroke="#111" stroke-width="4" d="M60 6C30 6 10 28 10 56c0 17 8 30 20 38v18c0 6 4 10 10 10h40c6 0 10-4 10-10V94c12-8 20-21 20-38C110 28 90 6 60 6z"/>'
@@ -40,6 +43,7 @@
       + '@font-face{font-family:PX;src:url(fonts/Pretendard-8ExtraBold.woff2)}body.dk{background:radial-gradient(ellipse at 50% 20%,#3a0505 0%,#1a0202 38%,#000 78%);color:#eee;align-items:flex-start}body.dk .b{background:none;box-shadow:none;width:min(560px,94vw);max-height:none;padding:56px 10px 30px}.skl{position:relative;width:150px;height:163px;margin:0 auto 8px;filter:drop-shadow(0 0 22px rgba(255,0,0,.35))}.skl img{position:absolute;inset:0;width:100%;height:100%}.skl .s1{animation:blink 2.6s infinite}@keyframes blink{0%,8%{opacity:1}11%{opacity:0}16%{opacity:1}20%{opacity:.25}24%,60%{opacity:1}66%{opacity:.55}72%,100%{opacity:1}}.skl::after{content:"";position:absolute;left:22%;right:22%;top:38%;height:22%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,0,0,.55),transparent 70%);filter:blur(8px);animation:blink 2.6s infinite;pointer-events:none}.ttl{font-family:PX,P,sans-serif;font-size:34px;color:#ff2d2d;margin:6px 0 8px;letter-spacing:-.5px;text-shadow:0 0 14px rgba(255,0,0,.8),0 0 30px rgba(255,0,0,.45)}.sub{color:#e8e8e8;font-size:15.5px;margin:0 0 22px}.sub b,.law b{color:#fff;font-family:PX,P,sans-serif}.rec{border:1px solid rgba(255,60,60,.45);border-radius:12px;background:rgba(20,0,0,.6);padding:14px 18px 6px;text-align:left;margin:0 auto 22px;max-width:400px;box-shadow:0 0 18px rgba(255,0,0,.12) inset}.rh{color:#ff4242;font-family:PX,P,sans-serif;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:8px}.rh i{width:9px;height:9px;border-radius:50%;background:#ff2020;box-shadow:0 0 8px #f00;animation:blink 1.4s infinite}.rr{display:flex;justify-content:space-between;padding:9px 0;border-top:1px dashed rgba(255,255,255,.12);font-size:14.5px}.rr span{color:#aaa}.rr b{color:#fff;font-family:PX,P,sans-serif}.law{color:#cfcfcf;font-size:13.5px;line-height:1.75;margin:0 0 22px}.law em{color:#ff4d4d;font-style:normal;font-family:PX,P,sans-serif}.ghost{width:auto;background:transparent;border:1px solid rgba(255,255,255,.45);color:#eee;border-radius:30px;padding:11px 22px;font-size:14.5px}.ghost:hover{border-color:#ff4d4d;color:#fff}.apv{max-width:360px;margin:0 auto;text-align:left}.ah{color:#ff5a5a;font-family:PX,P,sans-serif;margin:0 0 8px}body.dk input[type=password],body.dk input[type=text]{background:#140000;border-color:#5a1010;color:#fff}body.dk input:focus{border-color:#ff3b3b}body.dk button#go{background:#c91414}body.dk .e{color:#ff6b6b}.cp{color:#7a2a2a;font-size:12.5px;letter-spacing:1px;margin-top:26px}'
       + '</style></head><body><form class="b" id="f" autocomplete="off"></form></body>';
     var F = document.getElementById('f'), esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var go2 = function (r) { try { var j = JSON.parse(r.responseText || '{}'); if (j.sid) SS('fp.sid', j.sid); } catch (e) { } location.reload(); };
     var post = function (path, o) { try { return req('POST', path, JSON.stringify(o)); } catch (e) { return { status: 0, responseText: '' }; } };
     var errText = function (r) { return r.status === 403 ? '비밀번호가 맞지 않습니다.' : r.status === 429 ? '여러 번 틀려서 잠시 막혔습니다. 30초쯤 뒤에 다시 해 주세요.' : r.status === 400 ? '입력한 내용을 확인해 주세요. (비밀번호 6자 이상, 날짜 형식)' : r.status === 451 ? '이 PC에서는 할 수 없습니다.' : '확인하지 못했습니다. 프로그램을 다시 켜 주세요.'; };
     var dday = function (exp) { if (!exp) return ''; var d = Math.round((new Date(exp + 'T00:00:00') - new Date((st.today || '') + 'T00:00:00')) / 864e5); return ' (' + (d > 0 ? 'D-' + d : d === 0 ? '오늘까지' : '지남') + ')'; };
@@ -72,19 +76,19 @@
         F.innerHTML = '<h1>열기 비밀번호 정하기</h1><p>이 프로그램을 열 때 쓰는 비밀번호입니다. 다른 사람이 파일을 가져가도 이 비밀번호 없이는 열리지 않습니다.</p><div class="w">비밀번호를 잊으면 저장된 자료(현장·분양가·작성 기록)를 되살릴 수 없습니다. 따로 적어 안전한 곳에 보관해 주세요.</div>'
           + inputs([['새 비밀번호 (6자 이상)'], ['한 번 더']]) + '<div class="e" id="e"></div><button id="go">정하고 시작하기</button>';
         document.getElementById('i0').focus();
-        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () { if (val(0).length < 6) return '6자 이상으로 해 주세요.'; if (val(0) !== val(1)) return '두 비밀번호가 서로 다릅니다.'; var r = post('/api/setpw', { New: val(0) }); if (r.status === 204) { location.reload(); return ''; } return errText(r); }); };
+        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () { if (val(0).length < 6) return '6자 이상으로 해 주세요.'; if (val(0) !== val(1)) return '두 비밀번호가 서로 다릅니다.'; var r = post('/api/setpw', { New: val(0) }); if (r.status === 200) { go2(r); return ''; } return errText(r); }); };
       },
       open: function () {
         F.innerHTML = '<h1>자금조달계획서</h1><p>열기 비밀번호를 넣어 주세요.' + (st.exp ? '<br>사용 기한: ' + st.exp + dday(st.exp) : '') + '</p>' + inputs([['열기 비밀번호']]) + '<div class="e" id="e"></div><button id="go">열기</button>'
-          + '<a class="lk" id="l1">열기 비밀번호 바꾸기</a><a class="lk" id="l2">마스터 설정 (사용 기한 · 등록 PC)</a>';
+          + '<a class="lk" id="l1">열기 비밀번호 바꾸기</a><a class="lk" id="l2">마스터 설정 (사용 기한 · 등록 PC · 비밀번호 없이 열기)</a>';
         document.getElementById('l1').onclick = screens.chg; document.getElementById('l2').onclick = screens.master;
         document.getElementById('i0').focus();
-        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () { if (!val(0)) return '비밀번호를 넣어 주세요.'; var r = post('/api/unlock', { Pw: val(0) }); if (r.status === 204) { location.reload(); return ''; } F.reset(); if (r.status === 451) { location.reload(); return ''; } return errText(r); }); };
+        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () { if (!val(0)) return '비밀번호를 넣어 주세요.'; var r = post('/api/unlock', { Pw: val(0) }); if (r.status === 200) { go2(r); return ''; } F.reset(); if (r.status === 451) { location.reload(); return ''; } return errText(r); }); };
       },
       chg: function () {
         F.innerHTML = '<h1>열기 비밀번호 바꾸기</h1><div class="w">새 비밀번호를 잊으면 자료를 되살릴 수 없습니다.</div>' + inputs([['지금 열기 비밀번호'], ['새 비밀번호 (6자 이상)'], ['한 번 더']]) + '<div class="e" id="e"></div><button id="go">바꾸고 열기</button><a class="lk" id="bk">돌아가기</a>';
         document.getElementById('bk').onclick = screens.open; document.getElementById('i0').focus();
-        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () { if (val(1).length < 6) return '새 비밀번호는 6자 이상으로 해 주세요.'; if (val(1) !== val(2)) return '새 비밀번호가 서로 다릅니다.'; var r = post('/api/setpw', { Pw: val(0), New: val(1) }); if (r.status === 204) { location.reload(); return ''; } return errText(r); }); };
+        F.onsubmit = function (ev) { ev.preventDefault(); busy(function () { if (val(1).length < 6) return '새 비밀번호는 6자 이상으로 해 주세요.'; if (val(1) !== val(2)) return '새 비밀번호가 서로 다릅니다.'; var r = post('/api/setpw', { Pw: val(0), New: val(1) }); if (r.status === 200) { go2(r); return ''; } return errText(r); }); };
       },
       master: function () {
         var first = !st.master;
@@ -96,7 +100,7 @@
           if (first) { if (val(1).length < 6) return '마스터 비밀번호는 6자 이상으로 해 주세요.'; if (val(1) !== val(2)) return '마스터 비밀번호가 서로 다릅니다.'; }
           var pw = val(0), ms = first ? val(1) : val(1), r = post('/api/master', first ? { Pw: pw, NewMaster: ms } : { Pw: pw, Master: ms });
           if (r.status !== 200) { F.reset(); return errText(r); }
-          var d = JSON.parse(r.responseText || '{}'); if (d.need) return '마스터 비밀번호를 정해 주세요.';
+          var d = JSON.parse(r.responseText || '{}'); if (d.need) return '마스터 비밀번호를 정해 주세요.'; if (d.sid) SS('fp.sid', d.sid);
           screens.panel(pw, ms, d); return '';
         }); };
       },
@@ -104,6 +108,7 @@
         st.master = true;
         F.innerHTML = '<h1>마스터 설정</h1><span class="lab">사용 기한 (이날까지 사용, 지나면 자료·프로그램 삭제)</span>'
           + '<label class="chk"><input type="checkbox" id="nx"' + (d.exp ? '' : ' checked') + '> 기한 없음</label><input type="date" id="ex" value="' + esc(d.exp || '') + '"' + (d.exp ? '' : ' disabled') + '>'
+          + '<span class="lab">현장 설치용</span><label class="chk"><input type="checkbox" id="np"' + (d.nopw ? ' checked' : '') + '> 등록된 PC에서는 열기 비밀번호 없이 바로 열기</label>'
           + '<span class="lab">등록된 PC (지울 PC에 체크)</span>' + (d.pcs || []).map(function (p) { return '<div class="pc"><span>' + esc(p.name || '이름 없음') + ' · ' + esc(p.id) + ' · ' + esc(p.at) + (p.id === d.pc ? ' <b>(이 PC)</b>' : '') + '</span>' + (p.id === d.pc ? '' : '<input type="checkbox" data-rm="' + esc(p.id) + '">') + '</div>'; }).join('')
           + ((d.att || []).length ? '<span class="lab">승인되지 않은 접속 기록 (최근 ' + d.att.length + '건)</span><div style="max-height:160px;overflow:auto;font-size:13px;color:#555">' + d.att.slice().reverse().map(function (a) { return '<div class="pc"><span>' + esc(a.t) + ' · ' + esc(a.host) + ' (' + esc(a.pc) + ') · ' + esc(a.ip) + ' · ' + esc(a.loc) + '</span></div>'; }).join('') + '</div>' : '')
           + '<span class="lab">마스터 비밀번호 바꾸기 (바꿀 때만)</span><input type="password" id="n1" placeholder="새 마스터 비밀번호"><input type="password" id="n2" placeholder="한 번 더">'
@@ -116,18 +121,19 @@
           if (exp && exp < (d.today || '')) return '기한은 오늘 이후로 정해 주세요.';
           if (n1 && n1.length < 6) return '새 마스터 비밀번호는 6자 이상으로 해 주세요.'; if (n1 !== n2) return '새 마스터 비밀번호가 서로 다릅니다.';
           var rm = Array.prototype.map.call(document.querySelectorAll('[data-rm]:checked'), function (c) { return c.getAttribute('data-rm'); });
-          var r = post('/api/master', { Pw: pw, Master: ms, NewMaster: n1, Exp: exp, Remove: rm, Apply: true });
+          var np = document.getElementById('np').checked, r = post('/api/master', { Pw: pw, Master: ms, NewMaster: n1, Exp: exp, Remove: rm, Apply: true, NoPw: np });
           if (r.status !== 200) return errText(r);
-          F.innerHTML = '<h1>저장했습니다</h1><p>' + (exp ? '사용 기한: ' + exp : '사용 기한 없음') + '<br>등록 PC ' + (JSON.parse(r.responseText).pcs || []).length + '대</p><button id="go" type="button">프로그램 열기</button>';
+          F.innerHTML = '<h1>저장했습니다</h1><p>' + (exp ? '사용 기한: ' + exp : '사용 기한 없음') + '<br>등록 PC ' + (JSON.parse(r.responseText).pcs || []).length + '대<br>' + (np ? '등록 PC에서는 비밀번호 없이 열림' : '열 때마다 열기 비밀번호') + '</p><button id="go" type="button">프로그램 열기</button>';
           document.getElementById('go').onclick = function () { location.reload(); }; return '';
         }); };
       }
     };
-    (st.skull ? screens.skull : !st.hasPw ? screens.set : screens.open)();
+    (st.skull ? screens.skull : !st.hasPw ? screens.set : want === 'master' ? screens.master : screens.open)();
     var pg0 = function () { try { fetch('/api/ping', { headers: { 'X-Token': t }, cache: 'no-store' }).catch(function () { }); } catch (e) { } };
     pg0(); setInterval(pg0, 15000);
     throw new Error('fp-lock');
   }
+  var pend = SS('fp.pending'); if (pend) { try { if (req('POST', '/api/store', pend).status === 204) SS('fp.pending', null); } catch (e) { } }
   try {
     var x = req('GET', '/api/store');
     if (x.status === 200) { var d = JSON.parse(x.responseText || '{}');
@@ -137,13 +143,16 @@
   } catch (e) { window.FP_FILE_ERR = String(e); }
   var S = Storage.prototype, si = S.setItem, ri = S.removeItem, timer = 0;
   var push = function () { clearTimeout(timer); timer = 0; var o = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (KEEP(k)) o[k] = localStorage.getItem(k); }
-    try { if (req('POST', '/api/store', JSON.stringify(o)).status !== 204) throw 0; window.FP_SAVED = Date.now(); } catch (e) { window.FP_FILE_ERR = 'save'; } };
+    var body = JSON.stringify(o), st2 = 0; try { st2 = req('POST', '/api/store', body).status; } catch (e) { }
+    if (st2 === 204) { window.FP_SAVED = Date.now(); return; }
+    window.FP_FILE_ERR = 'save'; if (st2 === 423) { SS('fp.pending', body); SS('fp.sid', null); location.reload(); } };
   var soon = function () { if (!timer) timer = setTimeout(push, 250); };
   S.setItem = function (k, v) { si.call(this, k, v); if (this === localStorage && KEEP(k)) soon(); };
   S.removeItem = function (k) { ri.call(this, k); if (this === localStorage && KEEP(k)) soon(); };
   window.FP_FLUSH = function () { if (timer) push(); };
+  addEventListener('keydown', function (ev) { if (ev.ctrlKey && ev.shiftKey && (ev.key === 'M' || ev.key === 'm')) { ev.preventDefault(); if (timer) push(); SS('fp.screen', 'master'); SS('fp.sid', null); location.reload(); } }); // 마스터 설정 열기
   addEventListener('pagehide', window.FP_FLUSH);
-  var ping = function () { try { fetch('/api/ping', { headers: { 'X-Token': t }, cache: 'no-store' }).catch(function () { }); } catch (e) { } };
+  var ping = function () { try { fetch('/api/ping', { headers: { 'X-Token': t, 'X-Sid': SS('fp.sid') || '' }, cache: 'no-store' }).catch(function () { }); } catch (e) { } };
   ping(); setInterval(ping, 15000); document.addEventListener('visibilitychange', ping);
 })();
 </script>
@@ -2485,7 +2494,7 @@ fzShow();
 })();
 /* ---------- 현장 · 입주일 ----------
    손님용 링크: APP_URL#s-<16진수(JSON [현장명, 년, 월])> → 그 현장 입주 시기를 고정 */
-const APP_VER = '20261218-1130'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
+const APP_VER = '20261218-1210'; // 고칠 때마다 올림 (휴대폰↔노트북 버전 차이 확인용)
 const APP_URL = 'https://pamapama-bro.github.io/fund/';
 const SKEY = 'fundplan.sites';
 const toHex = s => Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('');
